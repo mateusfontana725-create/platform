@@ -68,6 +68,17 @@ window.MATERIAS = [
     resumoPdf: null,
     quiz: null,
     quizOffline: null
+  },
+  {
+    id: 'salvamento-aquatico',
+    nome: 'Salvamento Aquático',
+    sigla: 'SA',
+    descricao: 'Afogamento, vigilância, marés, ondas, correntes, sinais e bandeiras e graus de afogamento.',
+    cor: '#0369a1',
+    resumo: 'resumo/salvamento-aquatico.html',
+    resumoPdf: 'resumo/salvamento-aquatico.pdf',
+    quiz: 'data/salvamento-aquatico.js',
+    quizOffline: 'offline/salvamento-aquatico-quiz.html'
   }
 ];
 

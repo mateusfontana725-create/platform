@@ -41,6 +41,7 @@ A matéria é cadastrada em um único lugar: `assets/materias.js`, sempre **no f
 9. Ao final, responder de forma curta: o que entrou, quantas questões, o que ficou em branco (resumo ou quiz "em breve") e o link do arquivo offline.
 
 ## Estado atual
+- **Salvamento Aquático:** resumo em HTML e PDF (12 seções) e quiz com 74 questões objetivas, feitas a partir dos 5 PPTX do curso (Introdução, O Ambiente Aquático, Sinais e Símbolos, Suporte Básico de Vida 1 e 2), lidos também pelas imagens dos slides. Assuntos: afogamento e prevenção, reconhecer a vítima, vigilância, marés, ondas e praias, correntes, sinais e bandeiras, graus e atendimento (algoritmo de Szpilman). Nível conceitual e prático, sem números de pouca utilidade. Os gestos dos sinais terra-mar "apoio em terra" e "apoio na água" estão só nas fotos e foram descritos de forma genérica. Arquivo offline gerado.
 - **Salvamento Veicular:** resumo em HTML e PDF e quiz com 62 questões objetivas, todas feitas a partir do resumo (POP-SAR-3201.1), em 8 assuntos (objetivos e conceitos, EPIs e FEAs, guarnição e pré-socorro, fases, funções de cada um, planos/reunião/zonas, erros e fatores complicadores, glossário). Arquivo offline gerado.
 - **EPR (Equipamento de Proteção Respiratória):** quiz com 50 questões e arquivo offline. Sem resumo.
 - **Espaço Confinado e Silos:** resumo em PDF. Sem quiz.

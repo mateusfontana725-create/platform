@@ -1,0 +1,2144 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz · Salvamento Aquático · Estudos Fontana</title>
+<style>
+/* Estudos Fontana · estilos compartilhados
+ * Paleta: fundo claro neutro, tinta grafite, cor principal petróleo, destaque âmbar.
+ * Cada matéria entra com a própria cor (--cor) só em detalhes (selo, faixa, ícones). */
+:root{
+  --bg:#f3f4f1; --surface:#ffffff; --surface-2:#f0f1ed; --surface-3:#e6e8e3;
+  --fg:#1b1f23; --muted:#626a72; --line:#dfe2dc; --line-2:#cdd2cb;
+  --ink:#16202a; --ink-fg:#f4f6f3;
+  --brand:#0f5f63; --brand-2:#0b4a4d; --brand-soft:#e2efee; --brand-fg:#ffffff;
+  --accent:#d98a04; --accent-soft:#fdf1da;
+  --info:#1d4f91; --info-soft:#e8eff9;
+  --ok:#17803d; --ok-bg:#e3f4e8; --ok-line:#7cc493;
+  --bad:#b42318; --bad-bg:#fdecea; --bad-line:#eea39b;
+  --shadow:0 1px 2px rgba(22,32,42,.05),0 4px 16px rgba(22,32,42,.06);
+  --shadow-lg:0 2px 4px rgba(22,32,42,.06),0 12px 32px rgba(22,32,42,.10);
+  --radius:14px; --radius-sm:10px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111518; --surface:#192024; --surface-2:#1f272c; --surface-3:#28323a;
+    --fg:#e8ece9; --muted:#9aa5ab; --line:#2b353b; --line-2:#3a464d;
+    --ink:#0b0f12; --ink-fg:#eef2ef;
+    --brand:#4fb7b4; --brand-2:#6fcac6; --brand-soft:#173335; --brand-fg:#06201f;
+    --accent:#f2b23a; --accent-soft:#3a2c10;
+    --info:#86b3f0; --info-soft:#18263a;
+    --ok:#5fd18a; --ok-bg:#12301e; --ok-line:#2f7a4a;
+    --bad:#ff8a7d; --bad-bg:#3a1915; --bad-line:#8a3a30;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 16px rgba(0,0,0,.25);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111518; --surface:#192024; --surface-2:#1f272c; --surface-3:#28323a;
+  --fg:#e8ece9; --muted:#9aa5ab; --line:#2b353b; --line-2:#3a464d;
+  --ink:#0b0f12; --ink-fg:#eef2ef;
+  --brand:#4fb7b4; --brand-2:#6fcac6; --brand-soft:#173335; --brand-fg:#06201f;
+  --accent:#f2b23a; --accent-soft:#3a2c10;
+  --info:#86b3f0; --info-soft:#18263a;
+  --ok:#5fd18a; --ok-bg:#12301e; --ok-line:#2f7a4a;
+  --bad:#ff8a7d; --bad-bg:#3a1915; --bad-line:#8a3a30;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 16px rgba(0,0,0,.25);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--font);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+a{color:var(--brand)}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(1.55rem,4vw,2.1rem);letter-spacing:-.02em} h2{font-size:1.2rem} h3{font-size:1.05rem}
+p{margin:0 0 .9em}
+.wrap{max-width:1040px;margin:0 auto;padding-top:0;padding-bottom:48px;min-width:0}
+
+/* cabeçalho: faixa grafite de ponta a ponta */
+.site-header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--ink-fg);
+  padding-top:env(safe-area-inset-top,0px);
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* pinta a faixa de ponta a ponta sem alargar a página */
+.site-header{box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
+.site-header .in{max-width:1040px;margin:0 auto;height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:750;letter-spacing:-.01em;min-width:0;font-size:16.5px}
+.brand .logo{width:32px;height:32px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:#1b1300;font-size:13px;font-weight:850;flex:0 0 auto;letter-spacing:.02em}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-link{font-size:14px;color:rgba(244,246,243,.82);text-decoration:none;padding:7px 12px;border-radius:9px;border:1px solid rgba(244,246,243,.18);white-space:nowrap;font-weight:600}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.08)}
+
+/* trilha */
+.crumbs{font-size:14px;color:var(--muted);margin:18px 0 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--fg);text-decoration:underline}
+.crumbs .sep{opacity:.45}
+
+/* topo das páginas */
+.hero{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4vw,34px);margin:20px 0 22px;box-shadow:var(--shadow);overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--cor,var(--brand))}
+.hero h1{margin-bottom:.3em}
+.hero p{margin:0;color:var(--muted);max-width:62ch}
+.hero .hero-sigla{display:inline-grid;place-items:center;min-width:46px;height:46px;padding:0 10px;border-radius:12px;font-weight:850;font-size:15px;letter-spacing:.02em;
+  color:var(--cor,var(--brand));background:color-mix(in srgb,var(--cor,var(--brand)) 12%,var(--surface));margin-bottom:14px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:var(--muted)}
+.hero-stats b{color:var(--fg);font-size:15px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:750}
+.section-title{margin:28px 0 12px;font-size:1.05rem;display:flex;align-items:baseline;gap:8px}
+.section-title .count{font-size:13px;color:var(--muted);font-weight:600}
+
+/* lista de matérias */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;min-width:0;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.card:hover{border-color:var(--line-2);box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.card .topo{display:flex;align-items:center;gap:12px;min-width:0}
+.card .sigla{flex:0 0 auto;min-width:46px;height:46px;padding:0 8px;border-radius:12px;display:grid;place-items:center;font-weight:850;font-size:14px;letter-spacing:.02em;
+  color:var(--cor,var(--brand));background:color-mix(in srgb,var(--cor,var(--brand)) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--cor,var(--brand)) 22%,transparent)}
+.card h2,.card h3{font-size:1.06rem;margin:0;line-height:1.25}
+.card p{color:var(--muted);font-size:14.5px;margin:0;line-height:1.45}
+.card .seta{margin-left:auto;color:var(--muted);font-size:18px;flex:0 0 auto}
+.card.embreve{opacity:.72}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line-2)}
+.chip.on{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+.chip.on::before{background:var(--brand)}
+.chip.off{opacity:.9}
+
+/* botões */
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{appearance:none;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);font:inherit;font-weight:650;font-size:15px;padding:10px 18px;border-radius:var(--radius-sm);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;justify-content:center;transition:background .15s,border-color .15s,filter .15s}
+.btn:hover{border-color:var(--fg);background:var(--surface-2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
+.btn.primary:hover{background:var(--brand-2);border-color:var(--brand-2)}
+.btn[disabled],.btn.disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.btn:focus-visible,.card:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,3vw,28px);min-width:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* seleção de modo na matéria */
+.modos{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mbloco{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mbloco .mode{flex:1}
+.mode{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0;transition:border-color .15s,box-shadow .15s}
+a.mode:hover{border-color:var(--line-2);box-shadow:var(--shadow-lg)}
+.mode .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--cor,var(--brand)) 12%,var(--surface));color:var(--cor,var(--brand))}
+.mode .ico svg{width:22px;height:22px}
+.mode h2{margin:4px 0 0;font-size:1.15rem}
+.mode p{margin:0;color:var(--muted);font-size:14.5px}
+.mode .ir{margin-top:auto;padding-top:6px;font-weight:700;font-size:14.5px;color:var(--brand)}
+.mode.off{opacity:.6;box-shadow:none;background:var(--surface-2)}
+.btn.dl{font-size:14px;min-height:42px;padding:8px 12px;width:100%;background:transparent}
+
+/* busca */
+.busca-box{position:relative;margin:0 0 14px}
+.busca-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.busca{width:100%;box-sizing:border-box;margin:0;padding:12px 14px 12px 42px;font:inherit;font-size:16px;color:var(--fg);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius-sm);min-width:0}
+.busca::placeholder{color:var(--muted)}
+.busca:focus{outline:3px solid color-mix(in srgb,var(--brand) 35%,transparent);outline-offset:0;border-color:var(--brand)}
+
+/* resumo */
+.resumo-wrap{max-width:900px;margin:0 auto}
+.resumo-wrap .top{border-radius:var(--radius) var(--radius) 0 0}
+.resumo-wrap .tab-wrap{overflow-x:auto}
+
+/* ---------- telas pequenas ---------- */
+@media (max-width:640px){
+  .site-header .in{height:52px}
+  .brand{font-size:15.5px}
+  .brand .logo{width:28px;height:28px;font-size:12px}
+  .nav-link{padding:6px 10px;font-size:13px}
+  .hero{padding:18px;margin:14px 0 14px}
+  .hero p{font-size:14.5px}
+  .hero .hero-sigla{min-width:40px;height:40px;margin-bottom:10px;font-size:14px}
+  .section-title{margin:18px 0 10px}
+  .crumbs{margin:14px 0 10px}
+  .card{padding:14px;gap:8px}
+  .card .sigla{min-width:42px;height:42px;font-size:13px}
+  .mode{padding:14px;gap:6px}
+  .mode .ico{width:38px;height:38px}
+  .mode h2{font-size:1.05rem}
+  .mode p{font-size:13.5px}
+}
+@media (max-width:360px){ .modos{grid-template-columns:1fr} }
+@media (max-height:700px){ .hero p.longo{display:none} }
+
+/* Motor de quiz do Estudos Fontana · layout que cabe na tela (celular, tablet e computador)
+ * Alternativas SEMPRE em lista vertical (A, B, C, D um embaixo do outro), em qualquer tamanho de tela. */
+.progress{height:6px;background:var(--surface-3);border-radius:999px;overflow:hidden}
+.progress > i{display:block;height:100%;width:0;background:var(--brand);border-radius:999px;transition:width .35s ease}
+
+/* ---------- modo quiz: ocupa a altura da tela, só o miolo rola se faltar espaço ---------- */
+body.modo-quiz{padding:0;overflow:hidden}
+body.modo-quiz .wrap{padding:0;max-width:none;margin:0}
+.qapp{height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
+.qhead{flex:0 0 auto;background:var(--ink);color:var(--ink-fg)}
+.qhead .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:9px max(12px,env(safe-area-inset-left,0px))}
+.iconbtn{flex:0 0 auto;min-width:40px;height:40px;border-radius:10px;border:1px solid rgba(244,246,243,.18);background:transparent;color:inherit;
+  font:inherit;font-size:15px;font-weight:700;display:grid;place-items:center;cursor:pointer;text-decoration:none;padding:0 10px}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn.txt{font-size:14px;padding:0 12px}
+.iconbtn:hover{background:rgba(255,255,255,.08)}
+.qprog{flex:1;min-width:0}
+.qinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin-bottom:6px;white-space:nowrap;color:rgba(244,246,243,.75)}
+.qinfo b{color:#fff;font-size:14px}
+.qinfo .placar{display:flex;gap:10px}
+.qinfo .placar .c{color:#7fdc9f}
+.qinfo .placar .e{color:#ff9d92}
+.qhead .progress{background:rgba(255,255,255,.14)}
+.qhead .progress > i{background:var(--accent)}
+
+.qmain{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px max(14px,env(safe-area-inset-left,0px)) 14px max(14px,env(safe-area-inset-right,0px))}
+.qgrid{display:flex;flex-direction:column;gap:12px;min-height:100%;max-width:1000px;margin:0 auto}
+.qgrid.sem-fig{max-width:760px}
+.qleft,.qright{min-width:0}
+.qfoot{flex:0 0 auto;background:var(--surface);border-top:1px solid var(--line)}
+.qfoot .in{max-width:1000px;margin:0 auto;display:flex;gap:10px;padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px))}
+.qfoot .btn{flex:1 1 0;min-height:46px;padding:10px 12px}
+.qfoot .btn.primary{flex:1.5 1 0}
+
+/* cabeçalho da questão: assunto + botão de dica */
+.qmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.badge::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:2px;background:var(--cor,var(--brand))}
+.badge.instrutor{color:#7a4a00;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:999px;padding:3px 10px;letter-spacing:.03em}
+.badge.instrutor::before{display:none}
+@media (prefers-color-scheme:dark){.badge.instrutor{color:var(--accent)}}
+.badge span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dicabtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);
+  font:inherit;font-weight:650;font-size:13.5px;cursor:pointer}
+.dicabtn svg{width:16px;height:16px;color:var(--accent)}
+.dicabtn:hover{border-color:var(--accent)}
+.dicabtn[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent)}
+
+.enunc-row{display:block}
+.enunc{font-size:clamp(1.05rem,2.3vw,1.28rem);font-weight:650;margin:0;line-height:1.38;letter-spacing:-.005em;text-wrap:pretty}
+.dica{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.4;margin-top:10px}
+.dica strong{color:color-mix(in srgb,var(--accent) 65%,var(--fg))}
+
+/* figura: altura acompanha a tela */
+.figwrap{text-align:center;margin-bottom:10px}
+.figbox{background:#fff;border-radius:12px;border:1px solid var(--line);overflow:hidden;height:clamp(110px,27dvh,340px);width:100%}
+.figbox svg{display:block;width:100%;height:100%}
+.figbtn{font:inherit;font-size:12.5px;font-weight:650;color:var(--brand);background:none;border:0;padding:4px 2px;cursor:pointer}
+@keyframes pulso{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+.pulso{transform-box:fill-box;transform-origin:center;animation:pulso 1.6s ease-out infinite}
+
+/* ---------- alternativas: lista vertical ---------- */
+.opts{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.opt{appearance:none;display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--surface);color:var(--fg);
+  border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 10px 10px;font:inherit;font-size:15.5px;line-height:1.38;cursor:pointer;min-height:50px;
+  box-shadow:0 1px 1px rgba(22,32,42,.03);transition:border-color .12s,background .12s}
+.opt:hover:not([disabled]){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 4%,var(--surface))}
+.opt:hover:not([disabled]) .letra{border-color:var(--brand);color:var(--brand)}
+.opt:active:not([disabled]){transform:scale(.995)}
+.opt .letra{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--surface-2);border:1.5px solid var(--line-2);display:grid;place-items:center;
+  font-weight:750;font-size:13.5px;color:var(--muted)}
+.opt .txt{min-width:0;flex:1;overflow-wrap:anywhere}
+.opt .marca{flex:0 0 auto;font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt[disabled]{cursor:default}
+/* depois de responder */
+.opt.certa{border-color:var(--ok);background:var(--ok-bg)}
+.opt.certa .letra{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.certa .marca{color:var(--ok)}
+.opt.errada{border-color:var(--bad);background:var(--bad-bg)}
+.opt.errada .letra{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.errada .marca{color:var(--bad)}
+.opt.apagada{opacity:.78;box-shadow:none}
+
+/* feedback e explicações, abaixo das alternativas */
+.fb{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;font-size:15px;line-height:1.35;font-weight:650;margin-top:12px}
+.fb .ic{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.ok .ic{background:var(--ok)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb.bad .ic{background:var(--bad)}
+.fb .sub{font-weight:500;color:var(--fg)}
+.tabs{display:flex;gap:4px;margin:12px 0 8px;padding:4px;background:var(--surface-3);border-radius:11px}
+.tabs button{flex:1;font:inherit;font-size:14px;font-weight:650;padding:8px;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(22,32,42,.12)}
+.exps{display:grid;gap:8px}
+.exp{display:none;border-left:4px solid var(--info);background:var(--info-soft);border-radius:4px 12px 12px 4px;padding:10px 14px;margin:0}
+.exp.ativo{display:block}
+.exp h3{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--info);margin:0 0 3px}
+.exp p{margin:0;font-size:15px;line-height:1.5}
+.exp.simples{border-left-color:var(--accent);background:var(--accent-soft)}
+.exp.simples h3{color:color-mix(in srgb,var(--accent) 70%,var(--fg))}
+
+.txtform{display:flex;gap:8px;flex-wrap:wrap}
+.txtform input{flex:1 1 180px;min-width:0;font:inherit;font-size:16px;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--fg)}
+.txtform input:focus{outline:3px solid color-mix(in srgb,var(--brand) 35%,transparent);outline-offset:0;border-color:var(--brand)}
+.txtform .btn{min-height:46px}
+.fb .resp{font-weight:500;color:var(--fg)}
+
+/* ---------- painéis sobrepostos (figura inteira, mapa) ---------- */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(8,12,15,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.ov .fechar{min-height:40px;padding:8px 14px}
+.ov .inner{width:min(100%,920px);max-height:80dvh;overflow:auto;border-radius:12px;background:#fff}
+.ov .inner svg{display:block;width:100%;height:auto}
+.ov .dicas{color:#cbd5e1;font-size:13px;margin-bottom:10px;text-align:center}
+.ov > .fechar:only-of-type{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px}
+.sheetbox{background:var(--surface);color:var(--fg);border-radius:16px;padding:16px;width:min(100%,560px);max-height:86dvh;overflow:auto;box-shadow:var(--shadow-lg)}
+.sheethead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mapagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.mapagrid button{height:42px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+.mapagrid button.certo{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.mapagrid button.errado{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.mapagrid button.pulada{border-style:dashed;border-color:var(--accent)}
+.mapagrid button.atual{box-shadow:0 0 0 3px var(--brand)}
+.legenda{font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--line-2)}
+.legenda .l-c{background:var(--ok-bg);border-color:var(--ok-line)}
+.legenda .l-e{background:var(--bad-bg);border-color:var(--bad-line)}
+.legenda .l-p{border-style:dashed;border-color:var(--accent)}
+
+/* ---------- início e resultado ---------- */
+.qwrap{max-width:760px;margin:0 auto;min-width:0}
+.qwrap .panel{margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;min-width:0}
+.stat b{display:block;font-size:1.55rem;line-height:1.1;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+.pct{font-size:clamp(2.6rem,9vw,3.6rem);font-weight:800;line-height:1;color:var(--brand);margin:6px 0 4px;letter-spacing:-.03em}
+.assunto{margin:12px 0}
+.assunto .lin{display:flex;justify-content:space-between;font-size:14px;gap:10px;margin-bottom:5px}
+.assunto .lin span:last-child{color:var(--muted);white-space:nowrap}
+.assunto .barra{height:8px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.assunto .barra i{display:block;height:100%;background:var(--brand);border-radius:999px}
+.ul-clean{margin:8px 0 0;padding:0;list-style:none;font-size:15px;display:grid;gap:8px}
+.ul-clean li{position:relative;padding-left:22px}
+.ul-clean li::before{content:"";position:absolute;left:4px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.msg{text-align:center;padding:26px 10px}
+.assuntos-lista{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.assuntos-lista span{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+
+/* ---------- tablet e computador ---------- */
+@media (min-width:600px){
+  .figbox{height:clamp(160px,34dvh,420px)}
+  .qmain{padding:20px 24px}
+  .qhead .in{padding-left:24px;padding-right:24px}
+  .qfoot .in{padding-left:24px;padding-right:24px}
+  .opt{font-size:16px;padding:12px 16px 12px 12px;min-height:54px}
+  .qgrid.sem-fig .qleft{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+}
+/* questões com figura em telas largas ou deitadas: figura à esquerda, pergunta e alternativas à direita */
+@media (min-width:820px), (orientation:landscape) and (min-width:600px){
+  .qgrid:not(.sem-fig){flex-direction:row;align-items:flex-start;gap:24px}
+  .qgrid:not(.sem-fig) .qleft{flex:1 1 46%}
+  .qgrid:not(.sem-fig) .qright{flex:1 1 54%}
+  .figbox{height:clamp(150px,52dvh,520px)}
+  .qmain{display:flex}
+  .qgrid{width:100%;margin:auto}
+}
+/* telas largas mostram as duas explicações ao mesmo tempo, sem abas */
+@media (min-width:1000px){
+  .tabs{display:none}
+  .exps{margin-top:10px}
+  .exp{display:block}
+}
+@media (min-width:600px) and (max-width:999px) and (orientation:portrait){
+  .qgrid{flex-direction:column}
+  .qleft,.qright{flex:none}
+}
+@media (max-width:420px){
+  .qfoot .btn{font-size:14px;padding:10px 8px}
+  .qinfo .placar{gap:8px}
+}
+
+/* ---------- respondida: em telas que não comportam tudo, só a escolhida e a correta continuam ---------- */
+/* compactação progressiva, aplicada pelo motor só quando a questão não cabe na tela. As alternativas nunca somem: só encolhem (o aluno precisa ler a certa e as outras) */
+.qgrid.resp.compacta .opts{gap:4px}
+.qgrid.resp.compacta .opt{min-height:34px;padding:4px 10px 4px 8px;font-size:14px;line-height:1.28}
+.qgrid.resp.compacta .opt .letra{width:24px;height:24px;font-size:12px}
+.qgrid.compacta .figbox{height:clamp(64px,16dvh,150px)}
+.qgrid.compacta .figbtn{display:none}
+.qgrid.resp.compacta2 .opt{min-height:28px;padding-top:2px;padding-bottom:2px;font-size:13.2px}
+.qgrid.resp.compacta2 .figbox{height:52px}
+.qgrid.compacta2:not(.resp) .figbox{height:clamp(60px,12dvh,110px)}
+.qgrid.compacta2:not(.resp) .opt{min-height:36px;padding-top:3px;padding-bottom:3px}
+.qgrid.compacta2:not(.resp) .opts{gap:5px}
+.qgrid.compacta2:not(.resp) .dica{padding:5px 10px;font-size:13px;margin-top:6px}
+.qgrid.resp.compacta3 .qmeta,.qgrid.resp.compacta3 .dica{display:none}
+.qgrid.compacta3:not(.resp) .badge{visibility:hidden}
+.qgrid.compacta3:not(.resp) .qmeta{margin-bottom:2px}
+.qgrid.compacta3:not(.resp) .enunc{font-size:.95rem;line-height:1.3}
+/* último recurso (enunciados muito longos em tela baixa): fonte e espaços menores */
+.qgrid.compacta4.compacta3 .enunc{font-size:.9rem;line-height:1.26}
+.qgrid.compacta4.compacta3 .opts{gap:4px}
+.qgrid.compacta4.compacta3 .opt{min-height:30px;padding:3px 8px 3px 6px;font-size:12.8px;line-height:1.24;gap:8px;border-radius:9px}
+.qgrid.compacta4.compacta3 .opt .letra{width:21px;height:21px;font-size:11px}
+.qgrid.compacta4.compacta3 .dica{padding:4px 9px;font-size:12.5px;margin-top:4px;line-height:1.3}
+.qgrid.compacta4.compacta3 .qmeta{margin-bottom:2px}
+.qgrid.compacta4.compacta3 .fb{padding:4px 10px;margin-top:5px;font-size:12.8px}
+.qgrid.compacta4.compacta3 .tabs{margin:5px 0 4px}
+.qgrid.compacta4.compacta3 .tabs button{padding:4px}
+.qgrid.compacta4.compacta3 .exp{padding:5px 10px}
+.qgrid.compacta4.compacta3 .exp p{font-size:12.8px;line-height:1.32}
+@media (max-width:599px){ .opt .marca{display:none} }
+@media (max-height:900px) and (max-width:819px){
+  .qgrid.resp .figbox{height:clamp(56px,11dvh,120px)}
+  .qgrid.resp .figbtn{display:none}
+}
+
+/* ---------- telas baixas (celulares pequenos, teclado aberto) ---------- */
+@media (max-height:700px){
+  .qmain{padding-top:10px;padding-bottom:10px}
+  .qgrid.resp .figbox{height:52px}
+  .qgrid.resp .enunc{font-size:.98rem}
+  .opt{min-height:44px;padding:7px 12px 7px 9px;font-size:14.5px}
+  .opt .letra{width:26px;height:26px;font-size:12.5px}
+  .opts{gap:6px}
+  .fb{padding:8px 12px;margin-top:8px;font-size:14px}
+  .tabs{margin:8px 0 6px}
+  .tabs button{padding:6px}
+  .exp{padding:8px 12px}
+  .exp p{font-size:14.2px;line-height:1.42}
+  .qgrid.sem-fig .qleft{padding:14px 16px}
+}
+@media (max-height:640px){
+  .figbox{height:clamp(90px,22dvh,200px)}
+  .qmeta{margin-bottom:6px}
+  .enunc{font-size:1rem}
+  .qfoot .btn{min-height:42px}
+}
+@media (max-width:380px) and (max-height:700px){
+  .dica{font-size:13px;padding:6px 10px;margin-top:6px}
+  .enunc{font-size:.97rem;line-height:1.33}
+  .opt{min-height:40px;padding:5px 10px 5px 8px;font-size:14px;gap:10px}
+  .exp p{font-size:13.8px}
+}
+/* celular deitado e telas muito baixas */
+@media (max-height:500px){
+  .qhead .in{padding-top:4px;padding-bottom:4px}
+  .iconbtn{height:34px;min-width:34px}
+  .qinfo{margin-bottom:3px}
+  .qfoot .in{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+  .qfoot .btn{min-height:38px;padding-top:6px;padding-bottom:6px}
+  .qmain{padding-top:8px;padding-bottom:8px}
+  .figbox{height:clamp(80px,36dvh,200px)}
+  .figbtn{display:none}
+  .qmeta{margin-bottom:4px}
+  .dicabtn{height:28px}
+  .enunc{font-size:1rem}
+  .opt{min-height:34px;padding:3px 10px 3px 7px;font-size:14px}
+  .opt .letra{width:24px;height:24px;font-size:12px}
+  .opts{gap:5px}
+  .fb{padding:6px 10px;font-size:13.5px;margin-top:6px}
+  .fb .ic{width:22px;height:22px}
+  .tabs{margin:6px 0}
+  .tabs button{padding:5px}
+  .exp{padding:6px 10px}
+  .exp p{font-size:13.8px;line-height:1.35}
+  .exp h3{margin-bottom:1px}
+  .txtform input,.txtform .btn{min-height:40px;padding-top:6px;padding-bottom:6px}
+  .qgrid.sem-fig .qleft{padding:10px 14px}
+}
+/* celular deitado: enunciado à esquerda, alternativas (em lista) e explicação à direita */
+@media (max-height:500px) and (min-width:600px){
+  .qgrid.sem-fig{flex-direction:row;align-items:flex-start;gap:16px;max-width:none}
+  .qgrid.sem-fig .qleft{flex:1 1 40%}
+  .qgrid.sem-fig .qright{flex:1 1 60%}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>window.QUIZ_OFFLINE = true; window.MATERIAS = [{"id":"salvamento-aquatico","nome":"Salvamento Aquático","sigla":"SA","descricao":"Afogamento, vigilância, marés, ondas, correntes, sinais e bandeiras e graus de afogamento.","cor":"#0369a1"}];</script>
+<script>
+// Banco de questões: Salvamento Aquático. Baseado nos slides do curso e no resumo da matéria.
+window.QUIZ_DATA = {
+ "id": "salvamento-aquatico",
+ "titulo": "Salvamento Aquático",
+ "figuras": {},
+ "questoes": [
+  {
+   "tipo": "escolha",
+   "assunto": "Afogamento: conceito e prevenção",
+   "enunciado": "Segundo a OMS, o que é afogamento?",
+   "opcoes": [
+    "Qualquer morte que acontece dentro da água, por qualquer causa.",
+    "Aspiração de líquido não corporal por imersão ou submersão.",
+    "Engolir água do mar e passar mal logo depois do banho.",
+    "Perda de consciência causada pelo frio intenso da água."
+   ],
+   "correta": 1,
+   "resposta": "Aspiração de líquido não corporal por imersão ou submersão.",
+   "dica": "A definição fala do que entra no pulmão e de como isso acontece.",
+   "explicacao": "A OMS (2002) define afogamento como a aspiração de líquido não corporal causada por imersão (face na água) ou submersão (abaixo da linha da água). Não depende de haver morte.",
+   "emOutrasPalavras": "É quando entra água no pulmão porque o rosto ficou na água ou a pessoa afundou."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Afogamento: conceito e prevenção",
+   "enunciado": "Qual a diferença entre imersão e submersão?",
+   "opcoes": [
+    "Na imersão a pessoa está consciente; na submersão, desmaiou.",
+    "Na imersão é água doce; na submersão é água salgada.",
+    "Na imersão é na piscina; na submersão é no mar ou em rio.",
+    "Imersão: face na água. Submersão: corpo abaixo da linha da água."
+   ],
+   "correta": 3,
+   "resposta": "Imersão: face na água. Submersão: corpo abaixo da linha da água.",
+   "dica": "Pense em quanto do corpo está dentro da água.",
+   "explicacao": "Imersão é ter a face na água. Submersão é estar abaixo da linha da água. Os dois podem causar a aspiração que define o afogamento.",
+   "emOutrasPalavras": "Imersão: rosto na água. Submersão: afundou inteiro."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Afogamento: conceito e prevenção",
+   "enunciado": "Por que o material diz que o afogamento é 100% evitável?",
+   "opcoes": [
+    "Porque ele resulta de uma falha na cadeia de prevenção.",
+    "Porque todas as vítimas sobrevivem com o atendimento certo.",
+    "Porque ele só acontece em locais sem guarda-vidas.",
+    "Porque basta saber nadar para nunca se afogar."
+   ],
+   "correta": 0,
+   "resposta": "Porque ele resulta de uma falha na cadeia de prevenção.",
+   "dica": "O material diz que não é um acidente inevitável.",
+   "explicacao": "O afogamento é tratado como falha na cadeia de prevenção, que pode ser revertida com protocolos táticos de prevenção e vigilância.",
+   "emOutrasPalavras": "Quase sempre alguma coisa podia ter impedido: atenção, aviso, vigilância."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Afogamento: conceito e prevenção",
+   "enunciado": "Qual é o primeiro elo da cadeia de sobrevivência do afogamento?",
+   "opcoes": [
+    "Suporte de vida.",
+    "Remover da água.",
+    "Prevenção.",
+    "Fornecer flutuação."
+   ],
+   "correta": 2,
+   "resposta": "Prevenção.",
+   "dica": "Vem antes de qualquer resgate.",
+   "explicacao": "A cadeia começa pela prevenção, seguida de reconhecer o afogado e pedir ajuda (193), fornecer flutuação, remover da água e dar suporte de vida.",
+   "emOutrasPalavras": "Antes de salvar, evitar que aconteça."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Afogamento: conceito e prevenção",
+   "enunciado": "Um leigo vê alguém se afogando. Pela cadeia de sobrevivência, o que ele deve fazer antes de tentar tirar a vítima?",
+   "opcoes": [
+    "Entrar logo na água nadando até a vítima.",
+    "Esperar a vítima chegar à areia sozinha.",
+    "Pedir que liguem 193 e jogar algo que flutue.",
+    "Correr até o posto mais próximo e só voltar com a equipe."
+   ],
+   "correta": 2,
+   "resposta": "Pedir que liguem 193 e jogar algo que flutue.",
+   "dica": "Reconhecer e pedir ajuda, depois dar flutuação.",
+   "explicacao": "Depois de reconhecer o afogamento, pede-se ajuda (193) e fornece-se flutuação para evitar a submersão. Só se remove da água se for seguro para quem ajuda.",
+   "emOutrasPalavras": "Chama o 193 e joga algo que boie. Entrar na água sem preparo pode virar duas vítimas."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Afogamento: conceito e prevenção",
+   "enunciado": "Qual a situação do afogamento entre crianças, segundo o material?",
+   "opcoes": [
+    "É a 2ª maior causa de morte entre 1 e 4 anos.",
+    "É a causa de morte mais rara nessa idade.",
+    "Só atinge crianças maiores, que já entram sozinhas no mar.",
+    "Acontece quase só em praias de mar aberto."
+   ],
+   "correta": 0,
+   "resposta": "É a 2ª maior causa de morte entre 1 e 4 anos.",
+   "dica": "O material pede vigilância redobrada com crianças.",
+   "explicacao": "O afogamento é a segunda maior causa de morte em crianças de 1 a 4 anos, por isso a vigilância deve ser redobrada.",
+   "emOutrasPalavras": "Criança pequena morre muito afogada. Precisa de olho o tempo todo."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Afogamento: conceito e prevenção",
+   "enunciado": "Qual destas é uma medida de prevenção da cadeia de sobrevivência?",
+   "opcoes": [
+    "Deixar as crianças nadarem sozinhas para ganharem confiança.",
+    "Nadar longe dos postos para evitar a multidão.",
+    "Entrar na água logo depois de beber, para refrescar.",
+    "Manter crianças a um braço de distância na água."
+   ],
+   "correta": 3,
+   "resposta": "Manter crianças a um braço de distância na água.",
+   "dica": "Pense em vigilância próxima.",
+   "explicacao": "A prevenção inclui manter crianças a um braço de distância, nadar onde há guarda-vidas e restringir o acesso a piscinas.",
+   "emOutrasPalavras": "Criança perto, ao alcance da mão."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Reconhecer a vítima",
+   "enunciado": "Como costuma se comportar a vítima em \"luta pela vida\"?",
+   "opcoes": [
+    "Grita por socorro e acena com os dois braços.",
+    "Fica vertical, agita os braços e normalmente não pede ajuda.",
+    "Nada de lado, devagar, mas avançando para a areia com calma.",
+    "Flutua de costas, parada e tranquila."
+   ],
+   "correta": 1,
+   "resposta": "Fica vertical, agita os braços e normalmente não pede ajuda.",
+   "dica": "O afogamento real costuma ser silencioso.",
+   "explicacao": "Na luta pela vida a vítima fica vertical, agita os braços pressionando a água para baixo, faz hiperextensão do pescoço e normalmente não consegue pedir ajuda.",
+   "emOutrasPalavras": "Quem está se afogando de verdade fica em pé na água, batendo os braços, calado."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Reconhecer a vítima",
+   "enunciado": "Por que a vítima em luta pela vida normalmente não grita?",
+   "opcoes": [
+    "Porque tem vergonha de chamar a atenção.",
+    "Porque toda a força vai para manter a boca fora da água.",
+    "Porque ainda não percebeu que está em perigo.",
+    "Porque já está inconsciente e flutuando."
+   ],
+   "correta": 1,
+   "resposta": "Porque toda a força vai para manter a boca fora da água.",
+   "dica": "Respirar vem antes de falar.",
+   "explicacao": "No pânico silencioso a prioridade é respirar: os braços empurram a água e a cabeça vai para trás. Não sobra ar nem força para pedir socorro.",
+   "emOutrasPalavras": "Ela só consegue tentar respirar. Gritar não dá."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Reconhecer a vítima",
+   "enunciado": "Um banhista nada devagar, inclinado, mas está avançando e acena pedindo ajuda. Ele é:",
+   "opcoes": [
+    "um caso de afogamento ativo, em luta pela vida.",
+    "um afogamento secundário, de causa externa.",
+    "um caso de óbito, sem chance de reanimação.",
+    "um nadador cansado, em situação de risco."
+   ],
+   "correta": 3,
+   "resposta": "um nadador cansado, em situação de risco.",
+   "dica": "Ele ainda progride e consegue se comunicar.",
+   "explicacao": "O nadador cansado tem dificuldade de voltar a um local seguro, mas ainda progride e pode gritar ou acenar. A ação do GV é um resgate preventivo rápido.",
+   "emOutrasPalavras": "Está cansado, mas ainda nada. Tira logo antes de piorar."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Reconhecer a vítima",
+   "enunciado": "O que caracteriza o afogamento secundário?",
+   "opcoes": [
+    "Uma causa externa: choque térmico, mal súbito, drogas ou álcool.",
+    "A vítima cansar por nadar tempo demais contra a corrente, sem parar.",
+    "A vítima entrar em pânico por não saber nadar.",
+    "A vítima ser arrastada por uma corrente de retorno."
+   ],
+   "correta": 0,
+   "resposta": "Uma causa externa: choque térmico, mal súbito, drogas ou álcool.",
+   "dica": "Algo de fora causou o problema.",
+   "explicacao": "O afogamento secundário tem causa externa: choque térmico, congestão, parada cardíaca, drogas ou álcool. A vítima costuma ser passiva ou ficar inconsciente.",
+   "emOutrasPalavras": "Algo aconteceu com a pessoa (passou mal, bebeu) e por isso ela afundou."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Reconhecer a vítima",
+   "enunciado": "Qual é a ação do guarda-vidas diante de um afogamento ativo?",
+   "opcoes": [
+    "Esperar para ver se a vítima volta sozinha.",
+    "Avisar pelo apito e continuar a vigilância.",
+    "Intervenção imediata, pelo risco de submersão.",
+    "Pedir apoio e só entrar quando a equipe chegar."
+   ],
+   "correta": 2,
+   "resposta": "Intervenção imediata, pelo risco de submersão.",
+   "dica": "A vítima está a segundos de afundar.",
+   "explicacao": "No afogamento ativo há falha de flutuação e pânico. O risco de submersão é alto, então a intervenção deve ser imediata.",
+   "emOutrasPalavras": "Viu alguém em luta pela vida? Vai na hora."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Reconhecer a vítima",
+   "enunciado": "Qual destes é sinal de que um banhista está em apuros?",
+   "opcoes": [
+    "Mergulhar e voltar à tona logo em seguida.",
+    "Nadar com braçadas longas e regulares.",
+    "Ondas quebrando sobre a cabeça, sem ele \"furar\".",
+    "Boiar de costas em local raso e calmo, perto dos outros banhistas."
+   ],
+   "correta": 2,
+   "resposta": "Ondas quebrando sobre a cabeça, sem ele \"furar\".",
+   "dica": "Quem nada bem passa por baixo da onda.",
+   "explicacao": "O banhista que não fura as ondas e as recebe na cabeça está perdendo o controle. Outros sinais: braçada baixa, pernada ineficaz, cabelo nos olhos e luta contra corrente.",
+   "emOutrasPalavras": "Se a onda está batendo na cara e ele não mergulha, algo está errado."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Reconhecer a vítima",
+   "enunciado": "O que indica a \"braçada baixa\"?",
+   "opcoes": [
+    "Cotovelos na água e cabeça fora: nado sem eficiência.",
+    "Nado de competição, com o corpo bem alinhado.",
+    "Técnica correta e recomendada para atravessar a arrebentação.",
+    "Banhista descansando sem perigo nenhum."
+   ],
+   "correta": 0,
+   "resposta": "Cotovelos na água e cabeça fora: nado sem eficiência.",
+   "dica": "O braço não sai da água.",
+   "explicacao": "Na braçada baixa os cotovelos ficam dentro da água e a cabeça fora. Junto com a pernada ineficaz, mostra que o corpo está verticalizando.",
+   "emOutrasPalavras": "O braço não sai da água: ele não está conseguindo nadar."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Reconhecer a vítima",
+   "enunciado": "Por que o aceno de mão exige cuidado do guarda-vidas?",
+   "opcoes": [
+    "Porque é sempre sinal de vítima já inconsciente.",
+    "Porque significa que o banhista quer sair da praia.",
+    "Porque só é feito por guarda-vidas, nunca por banhistas.",
+    "É sinal natural de problema, mas pode ser alarme falso."
+   ],
+   "correta": 3,
+   "resposta": "É sinal natural de problema, mas pode ser alarme falso.",
+   "dica": "Às vezes a pessoa só está chamando alguém.",
+   "explicacao": "O aceno é um sinal natural de problema, mas muitas vezes o banhista está só cumprimentando ou chamando alguém. Por isso exige confirmação, sem ser ignorado.",
+   "emOutrasPalavras": "Pode ser socorro, pode ser só um tchau. Olhe com atenção."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Vigilância",
+   "enunciado": "Como é a varredura em \"padrão carta\"?",
+   "opcoes": [
+    "Olhar só o ponto onde há mais banhistas no momento.",
+    "Da esquerda para a direita, do mais distante para o mais perto.",
+    "Da areia para o fundo, sempre em linha reta.",
+    "Olhar aleatoriamente, mudando de lado."
+   ],
+   "correta": 1,
+   "resposta": "Da esquerda para a direita, do mais distante para o mais perto.",
+   "dica": "É como ler uma folha de papel.",
+   "explicacao": "No padrão carta a área é lida como uma carta: da esquerda para a direita e de cima para baixo, do ponto mais distante para o mais próximo da areia.",
+   "emOutrasPalavras": "Varre a praia como quem lê: linha por linha, do fundo para perto."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Vigilância",
+   "enunciado": "Na estratégia \"rastreando\", o guarda-vidas:",
+   "opcoes": [
+    "conta o total de banhistas da área.",
+    "segue com o olhar quem mergulha até ver que emergiu.",
+    "divide a praia em pequenos grupos de banhistas.",
+    "olha apenas para as pedras e para os molhes."
+   ],
+   "correta": 1,
+   "resposta": "segue com o olhar quem mergulha até ver que emergiu.",
+   "dica": "Tem a ver com quem desaparece da superfície.",
+   "explicacao": "Rastrear é acompanhar com o olhar os banhistas que mergulham, para confirmar que voltaram à superfície.",
+   "emOutrasPalavras": "Mergulhou? Fica olhando até a pessoa voltar."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Vigilância",
+   "enunciado": "Qual o objetivo da estratégia \"agrupando\"?",
+   "opcoes": [
+    "Juntar todos os banhistas em um único lugar da praia, perto do posto.",
+    "Deixar um guarda-vidas cuidando de cada família.",
+    "Escolher o grupo mais barulhento para vigiar.",
+    "Contar banhistas em grupos pequenos e notar mudanças."
+   ],
+   "correta": 3,
+   "resposta": "Contar banhistas em grupos pequenos e notar mudanças.",
+   "dica": "Se um grupo tinha 4 e agora tem 3, algo mudou.",
+   "explicacao": "Ao agrupar, o GV conta os banhistas em grupos pequenos e monitora cada um. Uma mudança no número pode indicar alguém em dificuldade.",
+   "emOutrasPalavras": "Conta de pouquinho em pouquinho. Sumiu um? Atenção."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Vigilância",
+   "enunciado": "O que são os \"pontos críticos\" (hotspots)?",
+   "opcoes": [
+    "Locais de maior risco: correntes, pedras e foz de rios.",
+    "Postos de guarda-vidas com maior movimento de pessoas e veículos.",
+    "Trechos de areia onde faz mais calor no verão.",
+    "Áreas de lazer com quiosques e ambulantes."
+   ],
+   "correta": 0,
+   "resposta": "Locais de maior risco: correntes, pedras e foz de rios.",
+   "dica": "São os lugares onde os acidentes costumam acontecer.",
+   "explicacao": "Pontos críticos são correntes de retorno, pedras, molhes, trapiches e desembocaduras de rios. Devem ser fonte de atenção constante.",
+   "emOutrasPalavras": "Lugares perigosos da praia: corrente, pedra, foz de rio."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Vigilância",
+   "enunciado": "O que o material chama de \"pré-eventos\"?",
+   "opcoes": [
+    "Eventos organizados na praia no verão.",
+    "Treinamentos feitos antes de cada turno.",
+    "Sinais de que um incidente está para acontecer.",
+    "Ocorrências já atendidas no dia anterior."
+   ],
+   "correta": 2,
+   "resposta": "Sinais de que um incidente está para acontecer.",
+   "dica": "O GV tenta agir antes do problema.",
+   "explicacao": "Pré-eventos são indícios de que algo vai dar errado, como banhistas agrupados perto de um ponto de risco. O GV deve se antecipar a eles.",
+   "emOutrasPalavras": "Ver o problema chegando antes de ele acontecer."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Vigilância",
+   "enunciado": "Por que o posto de guarda-vidas fica elevado?",
+   "opcoes": [
+    "Para que os banhistas vejam melhor as bandeiras.",
+    "Para proteger o equipamento da maré alta.",
+    "Para ter ângulo de visão que enxergue dentro da água.",
+    "Para facilitar a comunicação por rádio com a base e com as viaturas."
+   ],
+   "correta": 2,
+   "resposta": "Para ter ângulo de visão que enxergue dentro da água.",
+   "dica": "Tem a ver com a visão.",
+   "explicacao": "O posto elevado garante o ângulo necessário para penetrar a superfície da água com o olhar e cobrir melhor a área.",
+   "emOutrasPalavras": "Mais alto, você vê mais e enxerga dentro da água."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Vigilância",
+   "enunciado": "Na \"equação da sobrevivência\", qual etapa ganha mais tempo?",
+   "opcoes": [
+    "Antecipação: mapear os hotspots com a visão.",
+    "Ação física: nadar o mais rápido possível.",
+    "Reconhecimento: identificar o pânico silencioso.",
+    "Atendimento: classificar o grau do afogamento."
+   ],
+   "correta": 0,
+   "resposta": "Antecipação: mapear os hotspots com a visão.",
+   "dica": "Quanto mais cedo, maior o ganho.",
+   "explicacao": "Antecipação ganha minutos, reconhecimento ganha segundos e a ação física salva a vida. O salvamento é sobretudo antecipação visual.",
+   "emOutrasPalavras": "Quem vê antes ganha mais tempo que quem nada rápido."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Vigilância",
+   "enunciado": "Segundo o material, o salvamento aquático é sobretudo:",
+   "opcoes": [
+    "um teste de força física.",
+    "uma prova de velocidade no nado.",
+    "um trabalho de resistência no frio.",
+    "uma questão de antecipação visual."
+   ],
+   "correta": 3,
+   "resposta": "uma questão de antecipação visual.",
+   "dica": "\"Onde a visão falha, a força chega tarde\".",
+   "explicacao": "O material afirma que o salvamento aquático não é principalmente força física: é antecipação visual. Encontrar a vítima antes que desapareça é a habilidade principal.",
+   "emOutrasPalavras": "Ver primeiro vale mais que nadar forte."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "Qual a diferença entre maré astronômica e maré meteorológica?",
+   "opcoes": [
+    "A astronômica só ocorre no inverno; a meteorológica, no verão.",
+    "A astronômica é previsível; a meteorológica, não.",
+    "A astronômica é causada pelo vento; a meteorológica, pela Lua.",
+    "A astronômica só existe em rios; a meteorológica, no mar."
+   ],
+   "correta": 1,
+   "resposta": "A astronômica é previsível; a meteorológica, não.",
+   "dica": "Uma depende de Lua e Sol; a outra, de vento e pressão.",
+   "explicacao": "A maré astronômica vem da interação Lua-Sol-Terra e é prevista em tábuas. A meteorológica vem dos ventos e da pressão atmosférica, como a ressaca, e é difícil de prever.",
+   "emOutrasPalavras": "A da Lua dá para prever. A do vento (ressaca) não."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "Quantas marés cheias e baixas há em um dia?",
+   "opcoes": [
+    "Uma cheia e uma baixa.",
+    "Duas cheias e duas baixas.",
+    "Três cheias e três baixas.",
+    "Uma cheia e duas baixas."
+   ],
+   "correta": 1,
+   "resposta": "Duas cheias e duas baixas.",
+   "dica": "O material cita o dia terrestre.",
+   "explicacao": "No dia terrestre há 2 preamares e 2 baixa-mares, por causa dos bulbos de maré formados pela Lua e pela rotação.",
+   "emOutrasPalavras": "O mar sobe e desce duas vezes por dia."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "O \"mar de ressaca\" é exemplo de maré:",
+   "opcoes": [
+    "astronômica.",
+    "de sizígia.",
+    "de quadratura.",
+    "meteorológica."
+   ],
+   "correta": 3,
+   "resposta": "meteorológica.",
+   "dica": "É causado por vento e pressão.",
+   "explicacao": "A ressaca é uma maré meteorológica: causada pelos ventos e pela pressão atmosférica, aleatória e de difícil previsão.",
+   "emOutrasPalavras": "Ressaca vem do tempo ruim, não da Lua."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "O que é preamar?",
+   "opcoes": [
+    "O nível máximo, no fim da enchente.",
+    "O nível mínimo da água, no fim da vazante.",
+    "O período de calmaria entre as marés.",
+    "A diferença de altura entre a maré alta e a maré baixa do dia."
+   ],
+   "correta": 0,
+   "resposta": "O nível máximo, no fim da enchente.",
+   "dica": "É o ponto mais alto.",
+   "explicacao": "Preamar é o nível máximo, alcançado ao final da enchente. O mínimo é a baixa-mar, a calmaria é o estofo e a variação é a amplitude.",
+   "emOutrasPalavras": "Preamar: maré no máximo."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "O período de transição entre as marés, quase sem movimento, chama-se:",
+   "opcoes": [
+    "vazante.",
+    "enchente.",
+    "estofo.",
+    "amplitude."
+   ],
+   "correta": 2,
+   "resposta": "estofo.",
+   "dica": "É o momento de calmaria.",
+   "explicacao": "Estofo é a transição entre as marés. Enchente vai da baixa-mar à preamar; vazante, da preamar à baixa-mar.",
+   "emOutrasPalavras": "Estofo: aquela pausa quando a maré vira."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "Quando a maré passa da preamar para a baixa-mar, ela está:",
+   "opcoes": [
+    "enchendo (enchente).",
+    "no estofo.",
+    "vazando (vazante).",
+    "no zero hidrográfico."
+   ],
+   "correta": 2,
+   "resposta": "vazando (vazante).",
+   "dica": "A água está indo embora.",
+   "explicacao": "Vazante é o período da preamar para a baixa-mar. O contrário é a enchente.",
+   "emOutrasPalavras": "A água está baixando: vazante."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "Em que fase da Lua a maré tem a maior amplitude?",
+   "opcoes": [
+    "Lua cheia e Lua nova (sizígia).",
+    "Quarto crescente e quarto minguante.",
+    "Somente no quarto crescente.",
+    "A amplitude é igual em qualquer fase."
+   ],
+   "correta": 0,
+   "resposta": "Lua cheia e Lua nova (sizígia).",
+   "dica": "É quando Sol e Lua estão alinhados.",
+   "explicacao": "Na sizígia (Lua cheia ou nova) as forças de Sol e Lua se somam e a amplitude é máxima (águas vivas). Na quadratura elas concorrem e a amplitude é mínima.",
+   "emOutrasPalavras": "Lua cheia ou nova: o mar sobe e desce mais."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "Qual destes é um risco ligado às marés?",
+   "opcoes": [
+    "Aumentar a temperatura da água na praia.",
+    "Formar ondas maiores apenas à noite.",
+    "Mudar a cor das bandeiras dos postos automaticamente, a cada hora.",
+    "Encobrir pedras que antes estavam à vista."
+   ],
+   "correta": 3,
+   "resposta": "Encobrir pedras que antes estavam à vista.",
+   "dica": "O nível da água muda.",
+   "explicacao": "A variação do nível expõe ou encobre perigos submersos. Também acelera águas costeiras, muda a lâmina d'água e dificulta o retorno.",
+   "emOutrasPalavras": "Na maré cheia, a pedra que você via some debaixo d'água."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "Para que serve a tábua de marés?",
+   "opcoes": [
+    "Medir a temperatura da água ao longo do dia.",
+    "Prever as marés, sobretudo para a navegação.",
+    "Registrar os afogamentos da praia.",
+    "Indicar a cor da bandeira em cada posto."
+   ],
+   "correta": 1,
+   "resposta": "Prever as marés, sobretudo para a navegação.",
+   "dica": "É uma previsão.",
+   "explicacao": "A tábua de marés traz a previsão de horários e alturas das marés para determinados pontos. É publicada pela Marinha do Brasil.",
+   "emOutrasPalavras": "Uma tabela que diz a que horas o mar vai subir e descer."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ondas e praias",
+   "enunciado": "Como as ondas são formadas?",
+   "opcoes": [
+    "Pela atração da Lua sobre o fundo do mar.",
+    "Pelo vento, que transfere energia para a água.",
+    "Pelo movimento dos barcos perto da costa.",
+    "Pela diferença de temperatura entre a areia e o mar."
+   ],
+   "correta": 1,
+   "resposta": "Pelo vento, que transfere energia para a água.",
+   "dica": "Pense em pista de vento.",
+   "explicacao": "As ondas nascem da transferência de energia do vento para a água. O tamanho depende da intensidade, da duração e da área (pista de vento).",
+   "emOutrasPalavras": "Vento sopra na água e faz a onda."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ondas e praias",
+   "enunciado": "Por que a onda quebra ao chegar perto da praia?",
+   "opcoes": [
+    "A água rasa fica mais quente e a onda perde força.",
+    "O vento muda de direção perto da areia e acaba derrubando a onda.",
+    "A maré baixa puxa a onda de volta para o mar.",
+    "O fundo freia a base e o topo segue, até tombar."
+   ],
+   "correta": 3,
+   "resposta": "O fundo freia a base e o topo segue, até tombar.",
+   "dica": "Ela \"sente o fundo\".",
+   "explicacao": "Quando a profundidade chega à metade do comprimento de onda, a base sofre atrito com o fundo, o topo avança mais rápido, a onda empina e arrebenta.",
+   "emOutrasPalavras": "Ela tropeça no fundo e cai para frente."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ondas e praias",
+   "enunciado": "O que é a \"série\" de ondas?",
+   "opcoes": [
+    "Um grupo de ondas maiores que o padrão.",
+    "A sequência de bandeiras ao longo da praia.",
+    "O intervalo calmo entre as marés.",
+    "A fila de banhistas esperando para entrar no mar."
+   ],
+   "correta": 0,
+   "resposta": "Um grupo de ondas maiores que o padrão.",
+   "dica": "Surge do encontro de trens de ondas.",
+   "explicacao": "Trens de ondas de tempestades diferentes se encontram e podem se somar. Assim, entre as ondas-padrão aparecem grupos de ondas maiores: a série.",
+   "emOutrasPalavras": "De vez em quando vem um grupo de ondas maiores: é a série."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ondas e praias",
+   "enunciado": "Como o guarda-vidas deve passar pela arrebentação?",
+   "opcoes": [
+    "Ficar em pé e enfrentar a onda de frente.",
+    "Esperar a maior onda da série chegar para pegar impulso e passar.",
+    "Furar a onda bem fundo e avançar entre as séries.",
+    "Nadar paralelo à areia até as ondas acabarem."
+   ],
+   "correta": 2,
+   "resposta": "Furar a onda bem fundo e avançar entre as séries.",
+   "dica": "Embaixo há menos turbulência.",
+   "explicacao": "Quanto mais fundo se fura a onda, menor a zona turbilhonada. Depois, nada-se na espuma em direção à vítima no intervalo entre as séries.",
+   "emOutrasPalavras": "Mergulha fundo na onda e aproveita a calmaria para avançar."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ondas e praias",
+   "enunciado": "Por que as ondas costumam chegar quase paralelas à praia?",
+   "opcoes": [
+    "Porque o vento sempre sopra paralelo à praia, de norte para sul.",
+    "Porque a Lua puxa as ondas na mesma direção.",
+    "Porque se curvam ao sentir o fundo perto da costa.",
+    "Porque as correntes de retorno as alinham."
+   ],
+   "correta": 2,
+   "resposta": "Porque se curvam ao sentir o fundo perto da costa.",
+   "dica": "O fenômeno se chama refração.",
+   "explicacao": "Pela refração, as ondas se curvam em direção à costa ao sentir o fundo e chegam praticamente paralelas à praia, mesmo vindo de direções variadas.",
+   "emOutrasPalavras": "Elas entortam no raso e chegam de frente para a areia."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ondas e praias",
+   "enunciado": "A onda que quebra de forma abrupta e violenta, formando um tubo, é a:",
+   "opcoes": [
+    "mergulhante.",
+    "deslizante.",
+    "ascendente.",
+    "de maré cheia."
+   ],
+   "correta": 0,
+   "resposta": "mergulhante.",
+   "dica": "É a que forma o \"tubo\".",
+   "explicacao": "A mergulhante (tubular) quebra de forma abrupta e violenta, em fundo de inclinação moderada a alta. A deslizante quebra suave e longe; a ascendente quase não quebra.",
+   "emOutrasPalavras": "Onda que forma tubo e bate forte: mergulhante."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ondas e praias",
+   "enunciado": "Como é a praia dissipativa (rasa)?",
+   "opcoes": [
+    "Areia grossa, fundo abrupto e ondas de tombo.",
+    "Fundo de pedra, sem arrebentação nenhuma e com água sempre turva.",
+    "Água sempre parada, sem ondas nem correntes.",
+    "Areia fina, fundo suave e muitas valas."
+   ],
+   "correta": 3,
+   "resposta": "Areia fina, fundo suave e muitas valas.",
+   "dica": "É a praia mais rasa.",
+   "explicacao": "Na dissipativa a areia é fina e a inclinação muito suave. A arrebentação é longa e com ondas deslizantes. O impacto é menor, mas há muitas valas extensas.",
+   "emOutrasPalavras": "Praia rasa e comprida: onda fraca, mas cheia de vala."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ondas e praias",
+   "enunciado": "Qual o principal risco da praia refletiva (de tombo)?",
+   "opcoes": [
+    "Valas longas e rasas perto da areia.",
+    "Trauma cervical e submersão imediata.",
+    "Ondas fracas que quebram muito longe.",
+    "Correntes de maré em canais de rio."
+   ],
+   "correta": 1,
+   "resposta": "Trauma cervical e submersão imediata.",
+   "dica": "Fundo abrupto e ondas fortes.",
+   "explicacao": "A praia refletiva tem areia grossa e inclinação abrupta, com ondas mergulhantes e ascendentes. O risco é de trauma cervical e de submersão imediata.",
+   "emOutrasPalavras": "Praia de tombo: fundo cai rápido e a onda joga você de cabeça."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ondas e praias",
+   "enunciado": "O que é uma cava (valão)?",
+   "opcoes": [
+    "Um canal perpendicular à praia que leva a água para fora.",
+    "Depressão do fundo paralela à areia, que cria degraus.",
+    "Uma pedra submersa perto dos molhes.",
+    "Uma onda que quebra duas vezes antes da areia."
+   ],
+   "correta": 1,
+   "resposta": "Depressão do fundo paralela à areia, que cria degraus.",
+   "dica": "Compare com a corrente de retorno, que é perpendicular.",
+   "explicacao": "O valão é uma depressão escavada paralela à praia, entre a areia e o banco. Cria degraus falsos: a pessoa anda no raso e de repente afunda.",
+   "emOutrasPalavras": "Um buraco comprido do lado da areia. Você está em pé e de repente perde o pé."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ondas e praias",
+   "enunciado": "Qual é o risco dos buracos (alagamares) no fundo?",
+   "opcoes": [
+    "Formação de ondas gigantes de tempos em tempos.",
+    "Aumento da temperatura da água na beira.",
+    "Corte nos pés por conchas e mariscos escondidos na areia do fundo.",
+    "Submersão súbita de quem anda no raso."
+   ],
+   "correta": 3,
+   "resposta": "Submersão súbita de quem anda no raso.",
+   "dica": "Quem caminha no raso pode perder o pé.",
+   "explicacao": "Os alagamares são depressões irregulares no fundo. São perigosos para crianças e pessoas de baixa estatura caminhando na parte rasa.",
+   "emOutrasPalavras": "Buraco escondido no raso: a criança some de repente."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ondas e praias",
+   "enunciado": "A brisa terral sopra:",
+   "opcoes": [
+    "da terra para o mar, normalmente de manhã.",
+    "do mar para a terra, normalmente à tarde.",
+    "ao longo da praia, de norte para sul.",
+    "só durante tempestades de raios, vindo de qualquer lado."
+   ],
+   "correta": 0,
+   "resposta": "da terra para o mar, normalmente de manhã.",
+   "dica": "\"Terral\" vem da terra.",
+   "explicacao": "O ar vai da região mais fria para a mais quente. O terral sopra da terra para o mar, em geral pela manhã; o maral sopra do mar para a terra, em geral à tarde.",
+   "emOutrasPalavras": "Terral sai da terra, de manhã. Maral vem do mar, à tarde."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ondas e praias",
+   "enunciado": "Com raios na praia, o que se recomenda?",
+   "opcoes": [
+    "Manter todos na água, que protege da descarga.",
+    "Abrigar todos sob guarda-sóis e árvores.",
+    "Orientar, sinalizar a praia e abrigar-se em prédios ou carros.",
+    "Ignorar se ainda não estiver chovendo forte."
+   ],
+   "correta": 2,
+   "resposta": "Orientar, sinalizar a praia e abrigar-se em prédios ou carros.",
+   "dica": "O material dá três ações.",
+   "explicacao": "Diante de raios, a recomendação é orientar as pessoas, sinalizar a praia e proteger-se em edificações ou veículos.",
+   "emOutrasPalavras": "Raio: tira o povo da água e manda para dentro de prédio ou carro."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Correntes",
+   "enunciado": "Como se reconhece uma corrente de retorno?",
+   "opcoes": [
+    "Água mais clara e cheia de espuma branca.",
+    "Ondas maiores quebrando no meio dela.",
+    "Faixa de água escura e sem espuma entre as ondas.",
+    "Trecho raso onde dá para ficar em pé."
+   ],
+   "correta": 2,
+   "resposta": "Faixa de água escura e sem espuma entre as ondas.",
+   "dica": "É o canal mais fundo, onde a onda quase não quebra.",
+   "explicacao": "A corrente de retorno fica entre bancos de areia, onde as ondas quebram e fazem espuma. No canal, mais fundo, a onda quase não quebra e a água fica mais escura.",
+   "emOutrasPalavras": "Aquela faixa escura e lisa, sem espuma, no meio das ondas."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Correntes",
+   "enunciado": "Um banhista é puxado por uma corrente de retorno. O que ele deve fazer?",
+   "opcoes": [
+    "Nadar paralelo à praia até sair do canal e depois voltar.",
+    "Nadar com força direto contra a corrente.",
+    "Mergulhar até o fundo e esperar a corrente parar.",
+    "Ficar parado para economizar energia até ela levar à areia."
+   ],
+   "correta": 0,
+   "resposta": "Nadar paralelo à praia até sair do canal e depois voltar.",
+   "dica": "A corrente é estreita.",
+   "explicacao": "Não se nada contra a corrente. O escape é nadar paralelo à praia até sair do canal e voltar pela área dos bancos, onde as ondas ajudam.",
+   "emOutrasPalavras": "Não brigue com a vala: nade de lado e depois volte."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Correntes",
+   "enunciado": "Que outros nomes recebe a corrente de retorno?",
+   "opcoes": [
+    "Deriva, maral ou terral.",
+    "Preamar, estofo ou vazante.",
+    "Série, tubo, refração ou arrebentação.",
+    "Puxada, boca de saída ou vala."
+   ],
+   "correta": 3,
+   "resposta": "Puxada, boca de saída ou vala.",
+   "dica": "São nomes populares na praia.",
+   "explicacao": "A corrente de retorno também é chamada de puxada, boca de saída ou vala.",
+   "emOutrasPalavras": "Na praia o povo chama de vala ou puxada."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Correntes",
+   "enunciado": "A corrente de deriva litorânea corre:",
+   "opcoes": [
+    "perpendicular à praia, levando o banhista direto para fora do mar.",
+    "paralela à praia, por causa das ondas que chegam oblíquas.",
+    "apenas dentro de canais, na enchente da maré.",
+    "no alto-mar, guiada pelos ventos predominantes."
+   ],
+   "correta": 1,
+   "resposta": "paralela à praia, por causa das ondas que chegam oblíquas.",
+   "dica": "Ela \"arrasta\" o banhista ao longo da areia.",
+   "explicacao": "Como as ondas chegam ao continente de forma oblíqua, criam um fluxo paralelo à praia. No Paraná, com ondulação do Sul, ele costuma ir para o Norte.",
+   "emOutrasPalavras": "Ela leva você de lado, ao longo da praia."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Correntes",
+   "enunciado": "No Paraná, para que lado costuma ir a corrente de deriva litorânea?",
+   "opcoes": [
+    "Para o Sul.",
+    "Para o Norte.",
+    "Para o alto-mar.",
+    "Muda a cada hora."
+   ],
+   "correta": 1,
+   "resposta": "Para o Norte.",
+   "dica": "A ondulação predominante vem do Sul.",
+   "explicacao": "No litoral do PR a ondulação predominante vem do quadrante Sul, gerando quase sempre uma deriva litorânea em direção ao Norte.",
+   "emOutrasPalavras": "A onda vem do Sul, então empurra para o Norte."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Correntes",
+   "enunciado": "A corrente que se forma no Canal de Guaratuba na enchente e na vazante é a:",
+   "opcoes": [
+    "corrente de retorno.",
+    "corrente oceânica.",
+    "deriva litorânea.",
+    "corrente de maré."
+   ],
+   "correta": 3,
+   "resposta": "corrente de maré.",
+   "dica": "Acontece em canais, conforme a maré.",
+   "explicacao": "A corrente de maré é o fluxo de água em canais durante a enchente ou a vazante, como no Canal de Guaratuba.",
+   "emOutrasPalavras": "Canal + maré mudando = corrente de maré."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Correntes",
+   "enunciado": "As correntes oceânicas são importantes principalmente para:",
+   "opcoes": [
+    "buscas e salvamentos de pessoas em alto-mar.",
+    "escolher a posição das bandeiras na areia, a cada manhã.",
+    "definir a cor da água nas valas.",
+    "prever o horário da maré cheia."
+   ],
+   "correta": 0,
+   "resposta": "buscas e salvamentos de pessoas em alto-mar.",
+   "dica": "Elas acontecem longe da costa.",
+   "explicacao": "As correntes oceânicas resultam da interação do oceano com os ventos predominantes e são importantes em buscas e salvamentos em alto-mar.",
+   "emOutrasPalavras": "Servem para saber para onde alguém perdido no mar pode ter ido."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Sinais e bandeiras",
+   "enunciado": "Na água, o guarda-vidas cruza os braços em \"X\" acima da cabeça. Isso significa:",
+   "opcoes": [
+    "tudo em ordem.",
+    "necessito de ajuda urgente.",
+    "vítima desaparecida.",
+    "compreendido."
+   ],
+   "correta": 2,
+   "resposta": "vítima desaparecida.",
+   "dica": "É um sinal mar-terra de alerta máximo.",
+   "explicacao": "Os braços cruzados acima da cabeça são o sinal mar-terra de vítima desaparecida.",
+   "emOutrasPalavras": "X com os braços: perdi a vítima de vista."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Sinais e bandeiras",
+   "enunciado": "O que significam 2 silvos curtos de apito?",
+   "opcoes": [
+    "Resgate em andamento.",
+    "Fim do turno de vigilância.",
+    "Advertência ao banhista.",
+    "Vítima desaparecida."
+   ],
+   "correta": 2,
+   "resposta": "Advertência ao banhista.",
+   "dica": "É um aviso, não um resgate.",
+   "explicacao": "Dois silvos curtos advertem o banhista. Um silvo longo indica resgate ou afogamento em andamento.",
+   "emOutrasPalavras": "Dois apitos curtos: ei, cuidado aí."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Sinais e bandeiras",
+   "enunciado": "Um silvo longo de apito indica:",
+   "opcoes": [
+    "resgate ou afogamento em andamento.",
+    "advertência a um banhista distraído.",
+    "troca de guarda-vidas no posto.",
+    "praia liberada para o banho."
+   ],
+   "correta": 0,
+   "resposta": "resgate ou afogamento em andamento.",
+   "dica": "É o sinal mais sério.",
+   "explicacao": "O silvo longo sinaliza resgate ou afogamento em andamento. Os dois silvos curtos são advertência.",
+   "emOutrasPalavras": "Apito longo: tem gente sendo resgatada."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Sinais e bandeiras",
+   "enunciado": "O que indica a bandeira vermelha e amarela?",
+   "opcoes": [
+    "Mar perigoso: proibido entrar na água.",
+    "Praia interditada por ressaca.",
+    "Área sem guarda-vidas no momento.",
+    "Área vigiada: nade entre as bandeiras."
+   ],
+   "correta": 3,
+   "resposta": "Área vigiada: nade entre as bandeiras.",
+   "dica": "Ela marca o limite da área vigiada.",
+   "explicacao": "As bandeiras vermelhas e amarelas delimitam a área protegida por guarda-vidas. O banhista deve nadar entre elas.",
+   "emOutrasPalavras": "Nade entre as duas bandeiras vermelhas e amarelas."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Sinais e bandeiras",
+   "enunciado": "Bandeira preta na praia significa:",
+   "opcoes": [
+    "mar perigoso, com corrente forte e ondas grandes.",
+    "área não protegida por guarda-vidas.",
+    "boas condições de banho.",
+    "entre com atenção."
+   ],
+   "correta": 1,
+   "resposta": "área não protegida por guarda-vidas.",
+   "dica": "Fala da presença do guarda-vidas.",
+   "explicacao": "A bandeira preta indica área não protegida por guarda-vidas. Vermelha é mar perigoso, amarela é atenção e verde é boas condições.",
+   "emOutrasPalavras": "Preta: ali não tem ninguém cuidando."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Sinais e bandeiras",
+   "enunciado": "Qual é o significado da bandeira amarela?",
+   "opcoes": [
+    "Mar perigoso.",
+    "Entre com atenção.",
+    "Boas condições de banho.",
+    "Praia interditada."
+   ],
+   "correta": 1,
+   "resposta": "Entre com atenção.",
+   "dica": "É o meio-termo entre verde e vermelho.",
+   "explicacao": "Pela Portaria 002/2015, a bandeira amarela significa entre com atenção. A verde indica boas condições e a vermelha, mar perigoso.",
+   "emOutrasPalavras": "Amarela: pode entrar, mas com cuidado."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Sinais e bandeiras",
+   "enunciado": "Em que situações a praia é sinalizada como interditada?",
+   "opcoes": [
+    "Maré baixa e mar calmo.",
+    "Muitos banhistas e pouco espaço na faixa de areia.",
+    "Água fria no começo da manhã.",
+    "Ressaca, vendaval ou tempestade de raios."
+   ],
+   "correta": 3,
+   "resposta": "Ressaca, vendaval ou tempestade de raios.",
+   "dica": "São condições extremas de tempo.",
+   "explicacao": "A bandeira vermelha de praia interditada é usada em ressaca, vendaval ou tempestade de raios.",
+   "emOutrasPalavras": "Tempo muito ruim: praia fechada."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Sinais e bandeiras",
+   "enunciado": "Os sinais \"Atenção\" e \"Compreendido\" são sinais:",
+   "opcoes": [
+    "terra-mar, feitos do posto para quem está na água.",
+    "mar-terra, feitos pela vítima para o posto.",
+    "de apito, com silvos curtos e longos.",
+    "de bandeira, fixados na areia em frente a cada posto de guarda-vidas."
+   ],
+   "correta": 0,
+   "resposta": "terra-mar, feitos do posto para quem está na água.",
+   "dica": "Quem faz o sinal está em terra.",
+   "explicacao": "Atenção, compreendido, apoio em terra e apoio na água são sinais terra-mar. Necessito de ajuda, necessidade de apoio e vítima desaparecida são mar-terra.",
+   "emOutrasPalavras": "Terra-mar: do posto para o colega na água."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "Qual é a \"regra de ouro\" ao posicionar a vítima na areia?",
+   "opcoes": [
+    "Deixar a cabeça mais baixa para escorrer a água.",
+    "Deixar as pernas bem elevadas acima do corpo.",
+    "Manter a cabeça no mesmo nível do tronco.",
+    "Sentar a vítima para ela respirar melhor."
+   ],
+   "correta": 2,
+   "resposta": "Manter a cabeça no mesmo nível do tronco.",
+   "dica": "Nem cabeça para baixo, nem para cima.",
+   "explicacao": "A regra de ouro é manter a cabeça no mesmo nível do tronco. Em praias inclinadas, coloca-se a vítima paralela à água.",
+   "emOutrasPalavras": "Deita reta, com a cabeça na altura do corpo."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "Por que não se deve tentar tirar a água do pulmão da vítima?",
+   "opcoes": [
+    "Porque a água ajuda a proteger o pulmão.",
+    "Porque só o médico pode fazer esse procedimento.",
+    "Porque isso só faz perder tempo no atendimento.",
+    "Porque a água sai sozinha em poucos segundos."
+   ],
+   "correta": 2,
+   "resposta": "Porque isso só faz perder tempo no atendimento.",
+   "dica": "O tempo é o que importa.",
+   "explicacao": "O algoritmo é claro: não perca tempo tentando retirar água do pulmão. A prioridade é a avaliação e a ventilação.",
+   "emOutrasPalavras": "Esquece a água. Vai direto para avaliar e ventilar."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "A vítima inconsciente não respira. O que fazer primeiro?",
+   "opcoes": [
+    "5 ventilações de resgate e checar o pulso carotídeo.",
+    "Iniciar logo 30 compressões sem ventilar.",
+    "Virar a vítima de bruços.",
+    "Colocar O₂ nasal e aguardar a ambulância."
+   ],
+   "correta": 0,
+   "resposta": "5 ventilações de resgate e checar o pulso carotídeo.",
+   "dica": "No afogamento falta oxigênio.",
+   "explicacao": "Na rota inconsciente, desobstrui-se a via aérea e avalia-se a respiração. Sem respiração, fazem-se 5 ventilações iniciais e checa-se o pulso carotídeo.",
+   "emOutrasPalavras": "Não respira? Dá 5 sopros e sente o pulso no pescoço."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "Vítima sem tosse e sem espuma, respirando bem. Qual é a classificação?",
+   "opcoes": [
+    "Grau 1: repouso e aquecimento.",
+    "Grau 2: oxigênio nasal.",
+    "Grau 3: máscara e CTI.",
+    "Resgate: liberar no local."
+   ],
+   "correta": 3,
+   "resposta": "Resgate: liberar no local.",
+   "dica": "Não há sinal nenhum.",
+   "explicacao": "Sem tosse, sem espuma e sem dificuldade respiratória é Resgate: avalia-se e libera-se a vítima no próprio local, sem atendimento médico.",
+   "emOutrasPalavras": "Está bem: libera."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "Vítima com tosse, mas sem espuma. Qual é a conduta?",
+   "opcoes": [
+    "Oxigênio nasal a 5 L/min e observação no hospital por 6 a 24 horas.",
+    "Repouso, aquecimento e calma, sem oxigênio.",
+    "Máscara de oxigênio a 15 L/min.",
+    "Ventilação a cada 5 ou 6 segundos."
+   ],
+   "correta": 1,
+   "resposta": "Repouso, aquecimento e calma, sem oxigênio.",
+   "dica": "É o Grau 1.",
+   "explicacao": "Tosse sem espuma é Grau 1. A conduta é repouso, aquecimento corporal e tranquilização; não precisa de oxigênio nem de hospital.",
+   "emOutrasPalavras": "Só tosse: esquenta, acalma e deixa descansar."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "Vítima com pouca espuma na boca. Qual é o grau e a conduta?",
+   "opcoes": [
+    "Grau 1: repouso, sem oxigênio.",
+    "Grau 2: O₂ nasal a 5 L/min e observação.",
+    "Grau 3: máscara a 15 L/min.",
+    "Grau 5: apenas ventilação."
+   ],
+   "correta": 1,
+   "resposta": "Grau 2: O₂ nasal a 5 L/min e observação.",
+   "dica": "Pouca espuma é o primeiro grau com oxigênio.",
+   "explicacao": "Pouca espuma é Grau 2: O₂ por cânula nasal a 5 L/min, aquecimento, posição lateral direita e observação hospitalar de 6 a 24 h.",
+   "emOutrasPalavras": "Pouca espuma: oxigênio no nariz e vai para observação."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "O que separa o Grau 3 do Grau 4?",
+   "opcoes": [
+    "A tosse: presente no 3 e ausente no 4.",
+    "A respiração: presente no 3 e ausente no 4.",
+    "O pulso carotídeo: presente no 3 e ausente no 4.",
+    "O pulso radial: presente no 3 e ausente no 4."
+   ],
+   "correta": 3,
+   "resposta": "O pulso radial: presente no 3 e ausente no 4.",
+   "dica": "Os dois têm muita espuma.",
+   "explicacao": "Os dois têm muita espuma. No Grau 3 o pulso radial está presente; no Grau 4 está ausente, o que mostra circulação comprometida.",
+   "emOutrasPalavras": "Muita espuma e sem pulso no punho é mais grave: Grau 4."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "Qual o oxigênio indicado nos Graus 3 e 4?",
+   "opcoes": [
+    "15 L/min por máscara facial.",
+    "5 L/min por cânula nasal simples.",
+    "Nenhum, só ar ambiente.",
+    "2 L/min por cateter nasal."
+   ],
+   "correta": 0,
+   "resposta": "15 L/min por máscara facial.",
+   "dica": "É a dose alta da escada.",
+   "explicacao": "Graus 3 e 4 recebem O₂ por máscara a 15 L/min. Grau 2 recebe 5 L/min nasal; Resgate e Grau 1, nada.",
+   "emOutrasPalavras": "Muita espuma: máscara no máximo, 15 litros."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "Vítima não respira, mas tem pulso central. O que fazer?",
+   "opcoes": [
+    "RCP completa com 30 compressões e 2 ventilações.",
+    "Colocar em PLS e oferecer O₂ nasal.",
+    "Só ventilar, sem compressão torácica (Grau 5).",
+    "Liberar a vítima após o primeiro sopro."
+   ],
+   "correta": 2,
+   "resposta": "Só ventilar, sem compressão torácica (Grau 5).",
+   "dica": "O coração ainda está batendo.",
+   "explicacao": "Parada respiratória com pulso é Grau 5: uma ventilação a cada 5 ou 6 segundos (10 a 12 por minuto), sem comprimir o tórax. Voltando a respirar, trata-se como Grau 4.",
+   "emOutrasPalavras": "Tem pulso? Só sopra. Não massageia."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "No Grau 5, qual é o ritmo da ventilação?",
+   "opcoes": [
+    "1 a cada 2 segundos, cerca de 30 por minuto.",
+    "1 a cada 15 segundos (4 por minuto).",
+    "1 a cada 5 ou 6 segundos.",
+    "2 a cada 30 compressões."
+   ],
+   "correta": 2,
+   "resposta": "1 a cada 5 ou 6 segundos.",
+   "dica": "Fica em torno de 10 por minuto.",
+   "explicacao": "No Grau 5 faz-se 1 ventilação a cada 5 ou 6 segundos, o que dá 10 a 12 por minuto.",
+   "emOutrasPalavras": "Um sopro a cada 5 ou 6 segundos."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "Qual a relação compressão e ventilação no Grau 6?",
+   "opcoes": [
+    "30x2 com 1 socorrista ou 15x2 com 2 socorristas.",
+    "15x2 com 1 socorrista ou 30x2 com 2 socorristas.",
+    "Só compressões, sem ventilação.",
+    "Só ventilação, a cada 5 segundos."
+   ],
+   "correta": 0,
+   "resposta": "30x2 com 1 socorrista ou 15x2 com 2 socorristas.",
+   "dica": "Muda conforme o número de socorristas.",
+   "explicacao": "No Grau 6 (PCR) a RCP é imediata: 30x2 com um socorrista ou 15x2 com dois, revezando a cada 2 minutos ou 5 ciclos.",
+   "emOutrasPalavras": "Sozinho: 30 por 2. Em dupla: 15 por 2."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "Depois de reanimar com sucesso uma vítima de Grau 6, ela deve ser tratada como:",
+   "opcoes": [
+    "Resgate.",
+    "Grau 1.",
+    "Grau 2.",
+    "Grau 4."
+   ],
+   "correta": 3,
+   "resposta": "Grau 4.",
+   "dica": "É o mesmo destino do Grau 5 após voltar a respirar.",
+   "explicacao": "Após sucesso na reanimação, a vítima de Grau 6 é tratada como Grau 4: máscara a 15 L/min, PLS e ambulância urgente.",
+   "emOutrasPalavras": "Voltou? Trata como Grau 4, porque ainda está grave."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "Quando não se deve iniciar a RCP no afogado?",
+   "opcoes": [
+    "Sempre que a vítima estiver sem pulso radial.",
+    "Submersão acima de 1 hora e sinais como rigidez e livores.",
+    "Quando a vítima tiver muita espuma na boca.",
+    "Se ficou submersa por 5 minutos."
+   ],
+   "correta": 1,
+   "resposta": "Submersão acima de 1 hora e sinais como rigidez e livores.",
+   "dica": "Há sinais evidentes de morte.",
+   "explicacao": "Com submersão acima de 1 hora e sinais como rigidez, livores ou putrefação, considera-se óbito: não se inicia RCP e aciona-se o IML.",
+   "emOutrasPalavras": "Muito tempo embaixo d'água e sinais claros de morte: não faz RCP, chama o IML."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "Em qual posição se coloca a vítima de Grau 2, 3 ou 4?",
+   "opcoes": [
+    "De bruços, com a cabeça para baixo.",
+    "De lado, sobre o lado direito (PLS).",
+    "Sentada, encostada em algo firme.",
+    "De costas, com as pernas elevadas."
+   ],
+   "correta": 1,
+   "resposta": "De lado, sobre o lado direito (PLS).",
+   "dica": "Facilita drenar fluidos e protege as vias aéreas.",
+   "explicacao": "A PLS em decúbito lateral direito é usada nos graus 2, 3, 4 e no 5 após voltar a respirar. Facilita a drenagem de fluidos e protege as vias aéreas.",
+   "emOutrasPalavras": "De lado, virada para a direita."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Graus e atendimento",
+   "enunciado": "Na vítima consciente, quais sinais definem o grau?",
+   "opcoes": [
+    "Cor da pele, idade e tempo na água.",
+    "Pressão arterial, temperatura e glicemia.",
+    "Respiração, pulso carotídeo e reação das pupilas à luz.",
+    "Tosse, quantidade de espuma e pulso radial."
+   ],
+   "correta": 3,
+   "resposta": "Tosse, quantidade de espuma e pulso radial.",
+   "dica": "São sinais fáceis de ver na praia.",
+   "explicacao": "Na rota consciente avaliam-se a tosse, a presença e a quantidade de espuma na boca ou nariz e, com muita espuma, o pulso radial.",
+   "emOutrasPalavras": "Olhe a tosse, a espuma e o pulso do punho."
+  }
+ ]
+};
+
+</script>
+<script>
+/*
+ * Motor de quiz do Estudos Fontana.
+ * Lê o banco carregado em window.QUIZ_DATA (ver data/*.js). Não depende do conteúdo:
+ * qualquer matéria nova usa o mesmo motor, só troca o arquivo de dados.
+ *
+ * Formato de cada questão:
+ *   tipo: "escolha" (opcoes + correta: índice) ou "texto" (aceitos: lista de respostas aceitas)
+ *   assunto, enunciado, resposta (texto exibido como correta)
+ *   alvo (opcional): { fig, s:[x,y], t:[x,y], vista?:[x,y,w,h] } para marcar a figura com seta
+ *   dica, explicacao, emOutrasPalavras
+ */
+(function () {
+  'use strict';
+
+  var app = document.getElementById('app');
+  var params = new URLSearchParams(location.search);
+  var mId = params.get('m');
+  // Modo offline: o arquivo baixado já traz tudo embutido (window.QUIZ_OFFLINE) e não tem links para o resto da plataforma.
+  var OFF = !!window.QUIZ_OFFLINE;
+  var M = OFF ? (window.MATERIAS || [])[0] : (mId && window.achaMateria ? window.achaMateria(mId) : null);
+
+  var D = null;       // dados carregados
+  var ordem = [];     // índices das questões em D.questoes, na ordem da rodada
+  var R = {};         // resposta por índice de questão: { estado, escolha, texto }
+  var dicaAberta = {};
+  var pos = 0;        // posição atual em ordem
+  var tela = 'inicio';
+  var rodada = 0;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function embaralha(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    // questões com `origem` (ex.: do instrutor) vão sempre para o fim, na ordem original
+    var vem = function (x) { return D.questoes[x] && D.questoes[x].origem; };
+    return a.filter(function (x) { return !vem(x); }).concat(a.filter(vem).sort(function (x, y) { return x - y; }));
+  }
+
+  // ---- comparação de respostas digitadas (sem acento, sem palavras de ligação)
+  var STOP = ['de', 'do', 'da', 'dos', 'das', 'ou', 'em', 'com', 'tipo', 'para', 'uma', 'nos', 'nas', 'por'];
+  function tokens(s) {
+    return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .split(/[^a-z0-9]+/).filter(function (t) { return t.length >= 3 && STOP.indexOf(t) < 0; });
+  }
+  function aceita(entrada, aliases) {
+    var inT = tokens(entrada);
+    if (!inT.length) return false;
+    return (aliases || []).some(function (a) {
+      var at = tokens(a);
+      return at.length && at.every(function (t) { return inT.indexOf(t) >= 0; });
+    });
+  }
+
+  // ---- figura com seta (coordenadas da imagem original)
+  function vistaDe(alvo, fig, cheia) {
+    if (cheia || alvo.fig !== 'f1') return [0, 0, fig.w, fig.h];
+    if (alvo.vista) return alvo.vista.slice();
+    var xs = [alvo.s[0], alvo.t[0]], ys = [alvo.s[1], alvo.t[1]];
+    var w = Math.max(480, Math.max.apply(null, xs) - Math.min.apply(null, xs) + 220), h = w * 0.62;
+    var cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, cy = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
+    var x = Math.min(Math.max(0, cx - w / 2), fig.w - w), y = Math.min(Math.max(0, cy - h / 2), fig.h - h);
+    return [x, y, w, h];
+  }
+  function figuraSVG(alvo, cheia) {
+    var fig = D.figuras[alvo.fig];
+    var v = vistaDe(alvo, fig, cheia), vx = v[0], vy = v[1], vw = v[2], vh = v[3];
+    var sw = cheia ? vw / 220 : vw / 140, hl = sw * 3.4, hw = sw * 1.8;
+    var sx = alvo.s[0], sy = alvo.s[1], tx = alvo.t[0], ty = alvo.t[1];
+    var ux = tx - sx, uy = ty - sy, L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
+    var Lmin = vw * 0.13;
+    if (L < Lmin) { sx = tx - ux * Lmin; sy = ty - uy * Lmin; }
+    var m = sw * 1.5;
+    sx = Math.min(vx + vw - m, Math.max(vx + m, sx)); sy = Math.min(vy + vh - m, Math.max(vy + m, sy));
+    var nx = -uy, ny = ux, bx = tx - ux * hl, by = ty - uy * hl;
+    var pts = tx + ',' + ty + ' ' + (bx + nx * hw) + ',' + (by + ny * hw) + ' ' + (bx - nx * hw) + ',' + (by - ny * hw);
+    return '<svg viewBox="' + vx + ' ' + vy + ' ' + vw + ' ' + vh + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura com seta apontando para a peça">' +
+      '<image href="' + fig.src + '" x="0" y="0" width="' + fig.w + '" height="' + fig.h + '" preserveAspectRatio="none"/>' +
+      '<circle class="pulso" cx="' + tx + '" cy="' + ty + '" r="' + (sw * 1.2) + '" fill="none" stroke="#e11d48" stroke-width="' + (sw * 0.6) + '"/>' +
+      '<line x1="' + sx + '" y1="' + sy + '" x2="' + bx + '" y2="' + by + '" stroke="#fff" stroke-width="' + (sw * 2.2) + '" stroke-linecap="round"/>' +
+      '<polygon points="' + pts + '" fill="#fff" stroke="#fff" stroke-width="' + (sw * 1.2) + '" stroke-linejoin="round"/>' +
+      '<line x1="' + sx + '" y1="' + sy + '" x2="' + bx + '" y2="' + by + '" stroke="#e11d48" stroke-width="' + sw + '" stroke-linecap="round"/>' +
+      '<polygon points="' + pts + '" fill="#e11d48"/>' +
+      '<circle cx="' + sx + '" cy="' + sy + '" r="' + (sw * 0.9) + '" fill="#e11d48" stroke="#fff" stroke-width="' + (sw * 0.4) + '"/>' +
+      '</svg>';
+  }
+  function abrirFigura(alvo) {
+    var ov = document.createElement('div');
+    ov.className = 'ov';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = '<div class="dicas">Figura inteira. Role para ver os detalhes.</div>' +
+      '<button class="btn fechar" type="button">Fechar ✕</button><div class="inner">' + figuraSVG(alvo, true) + '</div>';
+    function fecha() { ov.remove(); document.removeEventListener('keydown', tecla); }
+    function tecla(e) { if (e.key === 'Escape') fecha(); }
+    ov.querySelector('.fechar').addEventListener('click', fecha);
+    ov.addEventListener('click', function (e) { if (e.target === ov) fecha(); });
+    document.addEventListener('keydown', tecla);
+    document.body.appendChild(ov);
+    ov.querySelector('.fechar').focus();
+  }
+
+  // ---- estado
+  function novaRodada(indices) {
+    R = {};
+    dicaAberta = {};
+    ordem = indices.slice();
+    pos = 0;
+    rodada++;
+  }
+  function estadoDe(di) { return (R[di] && R[di].estado) || 'pendente'; }
+  function respondida(di) { var e = estadoDe(di); return e === 'certo' || e === 'errado'; }
+  function contagem() {
+    var c = { certo: 0, errado: 0, pulada: 0, pendente: 0 };
+    ordem.forEach(function (di) { c[estadoDe(di)]++; });
+    return c;
+  }
+
+  // ---- telas
+  function tituloQuiz() { return D ? D.titulo : (M ? M.nome : 'Quiz'); }
+  function cabecalho(extra) {
+    var crumb = OFF
+      ? '<span>' + esc(M.nome) + '</span><span class="sep">›</span><span>Quiz</span>'
+      : M
+      ? '<a href="index.html">Início</a><span class="sep">›</span><a href="materia.html?m=' + encodeURIComponent(M.id) + '">' + esc(M.nome) + '</a><span class="sep">›</span><span>Quiz</span>'
+      : '<a href="index.html">Início</a><span class="sep">›</span><span>Quiz</span>';
+    return '<header class="site-header"><div class="in">' +
+      (OFF ? '<span class="brand"><span class="logo">EF</span><span>Estudos Fontana</span></span>'
+           : '<a class="brand" href="index.html"><span class="logo">EF</span><span>Estudos Fontana</span></a>') +
+      (OFF ? '' : (extra || '<a class="nav-link" href="index.html">Todas as matérias</a>')) +
+      '</div></header>' +
+      '<nav class="crumbs" aria-label="Trilha">' + crumb + '</nav>';
+  }
+
+  function telaInicio() {
+    var escolha = D.questoes.filter(function (q) { return q.tipo === 'escolha'; }).length;
+    var texto = D.questoes.length - escolha;
+    var nomesAssuntos = [];
+    D.questoes.forEach(function (q) { if (q.assunto && nomesAssuntos.indexOf(q.assunto) < 0) nomesAssuntos.push(q.assunto); });
+    app.innerHTML = cabecalho() +
+      '<div class="qwrap"><section class="panel">' +
+      '<p class="eyebrow">Quiz</p>' +
+      '<h1>' + esc(D.titulo) + '</h1>' +
+      '<div class="stats">' +
+        '<div class="stat"><b>' + D.questoes.length + '</b><span>questões</span></div>' +
+        '<div class="stat"><b>' + nomesAssuntos.length + '</b><span>assuntos</span></div>' +
+        (texto
+          ? '<div class="stat"><b>' + texto + '</b><span>para digitar</span></div>'
+          : '<div class="stat"><b>A–D</b><span>objetivas</span></div>') +
+      '</div>' +
+      '<ul class="ul-clean">' +
+        '<li>Toque em <b>Dica</b> para receber uma pista, sem a resposta.</li>' +
+        '<li>Ao responder, veja a <b>explicação</b> e a versão <b>em outras palavras</b>.</li>' +
+        '<li>Use <b>Pular</b> para passar sem responder. As questões ficam marcadas no mapa.</li>' +
+        '<li>No teclado: setas para navegar, números para escolher e Enter para confirmar.</li>' +
+      '</ul>' +
+      (nomesAssuntos.length > 1 ? '<p class="eyebrow" style="margin-top:18px">Assuntos</p><div class="assuntos-lista">' +
+        nomesAssuntos.map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' : '') +
+      '<div class="btns" style="margin-top:20px"><button class="btn primary" id="comecar" type="button">Começar</button>' +
+      (M && !OFF ? '<a class="btn" href="materia.html?m=' + encodeURIComponent(M.id) + '">Voltar à matéria</a>' : '') +
+      (M && !OFF && M.quizOffline ? '<a class="btn" href="' + M.quizOffline + '" download>↓ Baixar quiz (.html)</a>' : '') + '</div>' +
+      '</section></div>';
+    document.getElementById('comecar').addEventListener('click', function () {
+      novaRodada(embaralha(D.questoes.map(function (_, i) { return i; })));
+      tela = 'quiz';
+      render();
+    });
+  }
+
+  var abas = {};      // aba de explicação aberta por questão ("exp" ou "simples")
+
+  function feedbackHTML(di) {
+    var q = D.questoes[di], r = R[di];
+    var aba = abas[di] || 'exp';
+    var h = '';
+    var letraCerta = q.tipo === 'escolha' ? String.fromCharCode(65 + q.correta) : '';
+    if (r.estado === 'certo') {
+      h += '<div class="fb ok"><span class="ic">✓</span><span>Resposta correta!' +
+        (q.tipo === 'escolha' ? '' : ' <span class="sub">' + esc(q.resposta) + '</span>') + '</span></div>';
+    } else if (q.tipo === 'escolha') {
+      h += '<div class="fb bad"><span class="ic">✗</span><span>Resposta incorreta. <span class="sub">Você marcou <b>' + String.fromCharCode(65 + r.escolha) +
+        '</b>; a correta é a <b>' + letraCerta + '</b>.</span></span></div>';
+    } else {
+      h += '<div class="fb bad"><span class="ic">✗</span><span>Resposta incorreta.' +
+        '<span class="resp" style="display:block">Você respondeu: ' + esc(r.texto) + '</span>' +
+        '<span class="resp" style="display:block">Correta: <b>' + esc(q.resposta) + '</b></span></span></div>';
+    }
+    h += '<div class="tabs" role="tablist">' +
+      '<button type="button" role="tab" data-aba="exp" aria-selected="' + (aba === 'exp') + '">Explicação</button>' +
+      '<button type="button" role="tab" data-aba="simples" aria-selected="' + (aba === 'simples') + '">Em outras palavras</button></div>';
+    h += '<div class="exps">';
+    h += '<div class="exp painel' + (aba === 'exp' ? ' ativo' : '') + '" data-painel="exp"><h3>Explicação</h3><p>' + esc(q.explicacao) + '</p></div>';
+    h += '<div class="exp simples painel' + (aba === 'simples' ? ' ativo' : '') + '" data-painel="simples"><h3>Em outras palavras</h3><p>' + esc(q.emOutrasPalavras) + '</p></div>';
+    return h + '</div>';
+  }
+
+  function opcoesHTML(di) {
+    var q = D.questoes[di], r = R[di], resp = respondida(di);
+    var h = '<ol class="opts" aria-label="Alternativas">';
+    q.opcoes.forEach(function (op, i) {
+      var cls = 'opt', marca = '';
+      if (resp) {
+        if (i === q.correta) { cls += ' certa'; marca = '<span class="marca">Correta</span>'; }
+        else if (i === r.escolha) { cls += ' errada'; marca = '<span class="marca">Sua resposta</span>'; }
+        else cls += ' apagada';
+      }
+      h += '<li' + (cls.indexOf('apagada') >= 0 ? ' class="apagada"' : cls.indexOf('errada') >= 0 ? ' class="errada"' : '') + '><button class="' + cls + '" type="button" data-op="' + i + '"' + (resp ? ' disabled' : '') + '>' +
+        '<span class="letra">' + (resp && i === q.correta ? '✓' : resp && i === r.escolha ? '✗' : String.fromCharCode(65 + i)) + '</span>' +
+        '<span class="txt">' + esc(op) + '</span>' + marca + '</button></li>';
+    });
+    return h + '</ol>';
+  }
+
+  function respostaHTML(di) {
+    var q = D.questoes[di];
+    if (q.tipo === 'escolha') return opcoesHTML(di) + (respondida(di) ? feedbackHTML(di) : '');
+    if (respondida(di)) return feedbackHTML(di);
+    return '<form class="txtform" id="formtexto" autocomplete="off"><input id="entrada" type="text" placeholder="Digite o nome da peça" ' +
+      'aria-label="Resposta" autocapitalize="sentences" spellcheck="false" enterkeyhint="done">' +
+      '<button class="btn primary" type="submit">Confirmar</button></form>';
+  }
+
+  function quizHTML(di) {
+    var q = D.questoes[di];
+    var resp = respondida(di);
+    var total = ordem.length, ultima = pos === total - 1;
+    var h = '<div class="qgrid' + (resp ? ' resp' : '') + (q.alvo ? '' : ' sem-fig') + '"><section class="qleft">';
+    var ICO_DICA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></svg>';
+    h += '<div class="qmeta"><span class="badge' + (q.origem ? ' instrutor' : '') + '"><span>' + esc(q.assunto) + '</span></span>' +
+      '<button class="dicabtn" type="button" aria-label="Mostrar dica" aria-expanded="' + (dicaAberta[di] ? 'true' : 'false') + '" data-dica="' + di + '">' + ICO_DICA + 'Dica</button></div>';
+    if (q.alvo) {
+      h += '<div class="figwrap"><div class="figbox ' + (q.alvo.fig === 'f1' ? 'grande' : 'pequena') + '">' + figuraSVG(q.alvo, false) + '</div>' +
+        '<button class="figbtn" type="button" data-ampliar="' + di + '">🔍 Ver figura inteira</button></div>';
+    }
+    h += '<h2 class="enunc">' + esc(q.enunciado) + '</h2>';
+    h += '<div class="dica" id="dica-' + di + '"' + (dicaAberta[di] ? '' : ' hidden') + '><strong>Dica:</strong> ' + esc(q.dica) + '</div>';
+    h += '</section><section class="qright" aria-live="polite">' + respostaHTML(di) + '</section></div>';
+    return h;
+  }
+
+  function rodapeHTML() {
+    var di = ordem[pos], resp = respondida(di), ultima = pos === ordem.length - 1;
+    return '<div class="in"><button class="btn" type="button" id="ant"' + (pos === 0 ? ' disabled' : '') + '>← Anterior</button>' +
+      (resp
+        ? '<button class="btn primary" type="button" id="prox">' + (ultima ? 'Ver resultado' : 'Próxima →') + '</button>'
+        : '<button class="btn" type="button" id="pular">' + (ultima ? 'Pular e finalizar' : 'Pular →') + '</button>') + '</div>';
+  }
+
+  function telaQuiz() {
+    var c = contagem(), total = ordem.length;
+    var feitas = c.certo + c.errado;
+    var pct = total ? Math.round(feitas / total * 100) : 0;
+    var voltar = M ? 'materia.html?m=' + encodeURIComponent(M.id) : 'index.html';
+    var SVG = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    var icoVoltar = SVG('<path d="M15 18l-6-6 6-6"/>');
+    var icoMapa = SVG('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>');
+    app.innerHTML =
+      '<div class="qapp"' + (M && M.cor ? ' style="--cor:' + esc(M.cor) + '"' : '') + '>' +
+      '<header class="qhead"><div class="in">' +
+        (OFF ? '<button class="iconbtn" type="button" id="sair" aria-label="Voltar ao início do quiz">' + icoVoltar + '</button>'
+             : '<a class="iconbtn" href="' + voltar + '" aria-label="Sair do quiz">' + icoVoltar + '</a>') +
+        '<div class="qprog"><div class="qinfo"><span><b>Questão ' + (pos + 1) + '</b> de ' + total + '</span>' +
+        '<span class="placar"><span class="c">✓ ' + c.certo + '</span><span class="e">✗ ' + c.errado + '</span></span></div>' +
+        '<div class="progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div></div>' +
+        '<button class="iconbtn" type="button" id="abrirmapa" aria-label="Mapa de questões">' + icoMapa + '</button>' +
+        '<button class="iconbtn txt" type="button" id="finalizar">Encerrar</button>' +
+      '</div></header>' +
+      '<main class="qmain" id="qmain">' + quizHTML(ordem[pos]) + '</main>' +
+      '<footer class="qfoot" id="qfoot">' + rodapeHTML() + '</footer>' +
+      '</div>';
+    ligaEventosQuiz();
+    var m = document.getElementById('qmain'); if (m) m.scrollTop = 0;
+    compacta();
+  }
+
+  // se a questão não cabe na tela (dica aberta, explicação longa), aperta o layout em etapas.
+  // Respondida: as alternativas erradas ficam esmaecidas, mas nunca somem; se faltar altura, encolhem e a tela rola.
+  function compacta() {
+    var m = document.getElementById('qmain'), g = m && m.querySelector('.qgrid');
+    if (!g) return;
+    var niveis = ['compacta', 'compacta2', 'compacta3', 'compacta4'];
+    niveis.forEach(function (c) { g.classList.remove(c); });
+    for (var i = 0; i < niveis.length && m.scrollHeight > m.clientHeight + 1; i++) g.classList.add(niveis[i]);
+  }
+  var tReset;
+  window.addEventListener('resize', function () { clearTimeout(tReset); tReset = setTimeout(compacta, 120); });
+
+  function abrirMapa() {
+    var ov = document.createElement('div');
+    ov.className = 'ov sheet';
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Mapa de questões');
+    var g = '';
+    ordem.forEach(function (di, k) {
+      g += '<button type="button" data-ir="' + k + '" class="' + estadoDe(di) + (k === pos ? ' atual' : '') + '" aria-label="Questão ' + (k + 1) + '">' + (k + 1) + '</button>';
+    });
+    ov.innerHTML = '<div class="sheetbox"><div class="sheethead"><b>Mapa de questões</b><button class="btn fechar" type="button">Fechar ✕</button></div>' +
+      '<div class="mapagrid">' + g + '</div>' +
+      '<div class="legenda"><span><i class="l-c"></i>acerto</span><span><i class="l-e"></i>erro</span><span><i class="l-p"></i>pulada</span><span><i></i>pendente</span></div></div>';
+    function fecha() { ov.remove(); document.removeEventListener('keydown', tecla); }
+    function tecla(e) { if (e.key === 'Escape') fecha(); }
+    ov.querySelector('.fechar').addEventListener('click', fecha);
+    ov.addEventListener('click', function (e) { if (e.target === ov) fecha(); });
+    ov.querySelectorAll('[data-ir]').forEach(function (b) {
+      b.addEventListener('click', function () { pos = parseInt(b.getAttribute('data-ir'), 10); fecha(); render(); });
+    });
+    document.addEventListener('keydown', tecla);
+    document.body.appendChild(ov);
+    ov.querySelector('.fechar').focus();
+  }
+
+  function ligaEventosQuiz() {
+    app.querySelectorAll('[data-op]').forEach(function (b) {
+      b.addEventListener('click', function () { escolhe(parseInt(b.getAttribute('data-op'), 10)); });
+    });
+    var form = document.getElementById('formtexto');
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = document.getElementById('entrada').value;
+      if (!v.trim()) { document.getElementById('entrada').focus(); return; }
+      respondeTexto(v);
+    });
+    var pular = document.getElementById('pular');
+    if (pular) pular.addEventListener('click', pulaQuestao);
+    var prox = document.getElementById('prox');
+    if (prox) prox.addEventListener('click', proxima);
+    var ant = document.getElementById('ant');
+    if (ant) ant.addEventListener('click', anterior);
+    document.getElementById('finalizar').addEventListener('click', mostraResultado);
+    var sair = document.getElementById('sair');
+    if (sair) sair.addEventListener('click', function () { tela = 'inicio'; render(); });
+    document.getElementById('abrirmapa').addEventListener('click', abrirMapa);
+    app.querySelectorAll('[data-dica]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = parseInt(b.getAttribute('data-dica'), 10);
+        dicaAberta[k] = !dicaAberta[k];
+        b.setAttribute('aria-expanded', dicaAberta[k] ? 'true' : 'false');
+        var box = document.getElementById('dica-' + k);
+        if (box) box.hidden = !dicaAberta[k];
+        compacta();
+      });
+    });
+    app.querySelectorAll('[data-ampliar]').forEach(function (b) {
+      b.addEventListener('click', function () { abrirFigura(D.questoes[parseInt(b.getAttribute('data-ampliar'), 10)].alvo); });
+    });
+    app.querySelectorAll('[data-aba]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var di = ordem[pos], a = b.getAttribute('data-aba');
+        abas[di] = a;
+        app.querySelectorAll('[data-aba]').forEach(function (x) { x.setAttribute('aria-selected', String(x.getAttribute('data-aba') === a)); });
+        app.querySelectorAll('[data-painel]').forEach(function (x) { x.classList.toggle('ativo', x.getAttribute('data-painel') === a); });
+        compacta();
+      });
+    });
+    var entrada = document.getElementById('entrada');
+    if (entrada) entrada.focus({ preventScroll: true });
+  }
+
+  function escolhe(i) {
+    var di = ordem[pos];
+    var q = D.questoes[di];
+    if (respondida(di)) return;
+    var certo = i === q.correta;
+    R[di] = { estado: certo ? 'certo' : 'errado', escolha: i, texto: '' };
+    render();
+  }
+  function respondeTexto(v) {
+    var di = ordem[pos];
+    var q = D.questoes[di];
+    if (respondida(di)) return;
+    var certo = aceita(v, q.aceitos);
+    R[di] = { estado: certo ? 'certo' : 'errado', escolha: -1, texto: v };
+    render();
+  }
+  function pulaQuestao() {
+    var di = ordem[pos];
+    if (!respondida(di)) R[di] = { estado: 'pulada', escolha: -1, texto: '' };
+    proxima();
+  }
+  function proxima() {
+    if (pos < ordem.length - 1) { pos++; render(); }
+    else mostraResultado();
+  }
+  function anterior() {
+    if (pos > 0) { pos--; render(); }
+  }
+
+  function mostraResultado() {
+    tela = 'resultado';
+    document.body.classList.remove('modo-quiz');
+    var c = contagem(), total = ordem.length;
+    var pct = total ? Math.round(c.certo / total * 100) : 0;
+    var msg = pct >= 80 ? 'Muito bem! Seu domínio está forte.' : pct >= 60 ? 'Bom caminho. Revise os erros com as explicações.' : 'Vale revisar com calma. Use as explicações para entender cada ponto.';
+    // desempenho por assunto
+    var grupos = {};
+    ordem.forEach(function (di) {
+      var a = D.questoes[di].assunto;
+      grupos[a] = grupos[a] || { total: 0, certo: 0 };
+      grupos[a].total++;
+      if (estadoDe(di) === 'certo') grupos[a].certo++;
+    });
+    var assuntos = Object.keys(grupos).map(function (a) {
+      var g = grupos[a], p = g.total ? Math.round(g.certo / g.total * 100) : 0;
+      return '<div class="assunto"><div class="lin"><span>' + esc(a) + '</span><span>' + g.certo + ' de ' + g.total + '</span></div>' +
+        '<div class="barra"><i style="width:' + p + '%"></i></div></div>';
+    }).join('');
+    var erros = c.errado + c.pulada;
+    app.innerHTML = cabecalho() +
+      '<div class="qwrap"><section class="panel" style="text-align:center">' +
+      '<p class="eyebrow">Resultado</p>' +
+      '<div class="pct">' + pct + '%</div>' +
+      '<p style="margin:0 0 6px"><b>Você acertou ' + c.certo + ' de ' + total + '.</b></p>' +
+      '<p class="muted" style="margin:0 auto;max-width:48ch">' + msg + '</p>' +
+      '<div class="stats" style="margin-top:18px">' +
+        '<div class="stat"><b style="color:var(--ok)">' + c.certo + '</b><span>acertos</span></div>' +
+        '<div class="stat"><b style="color:var(--bad)">' + c.errado + '</b><span>erros</span></div>' +
+        '<div class="stat"><b>' + c.pulada + '</b><span>puladas</span></div>' +
+      '</div>' +
+      '<div style="text-align:left;margin-top:8px">' + assuntos + '</div>' +
+      '<div class="btns" style="justify-content:center;margin-top:18px">' +
+        '<button class="btn primary" type="button" id="refazer">Refazer quiz</button>' +
+        (erros ? '<button class="btn" type="button" id="revisar">Revisar erros e puladas (' + erros + ')</button>' : '') +
+        (M && !OFF ? '<a class="btn" href="materia.html?m=' + encodeURIComponent(M.id) + '">Voltar à matéria</a>' : '') +
+      '</div>' +
+      '</section></div>';
+    document.getElementById('refazer').addEventListener('click', function () {
+      novaRodada(embaralha(D.questoes.map(function (_, i) { return i; })));
+      tela = 'quiz'; render();
+    });
+    var rev = document.getElementById('revisar');
+    if (rev) rev.addEventListener('click', function () {
+      var ruins = ordem.filter(function (di) { return estadoDe(di) !== 'certo'; });
+      novaRodada(embaralha(ruins));
+      tela = 'quiz'; render();
+    });
+  }
+
+  function render() {
+    document.body.classList.toggle('modo-quiz', tela === 'quiz');
+    if (tela === 'inicio') telaInicio();
+    else if (tela === 'quiz') telaQuiz();
+    else if (tela === 'resultado') mostraResultado();
+  }
+
+  // ---- teclado (fora de campos de texto)
+  document.addEventListener('keydown', function (e) {
+    if (tela !== 'quiz' || document.querySelector('.ov')) return;
+    var ativo = document.activeElement;
+    if (ativo && (ativo.tagName === 'INPUT' || ativo.tagName === 'TEXTAREA')) return;
+    var di = ordem[pos];
+    if (e.key === 'ArrowRight') { proxima(); }
+    else if (e.key === 'ArrowLeft') { anterior(); }
+    else if (/^[1-4]$/.test(e.key) && di !== undefined && D.questoes[di].tipo === 'escolha') {
+      var op = app.querySelector('[data-op="' + (parseInt(e.key, 10) - 1) + '"]');
+      if (op && !op.disabled) escolhe(parseInt(e.key, 10) - 1);
+    }
+    else if (e.key === 'Enter' && respondida(di)) { proxima(); }
+  });
+
+  // ---- carregamento
+  function semQuiz(texto) {
+    app.innerHTML = cabecalho() + '<div class="qwrap"><section class="panel msg">' +
+      '<h1>' + esc(texto) + '</h1><p class="muted">Volte à matéria para ver as opções disponíveis.</p>' +
+      '<div class="btns" style="justify-content:center"><a class="btn primary" href="' + (M ? 'materia.html?m=' + encodeURIComponent(M.id) : 'index.html') + '">Voltar</a></div></section></div>';
+  }
+
+  if (!M) { semQuiz('Matéria não encontrada'); return; }
+  if (OFF && window.QUIZ_DATA) { D = window.QUIZ_DATA; tela = 'inicio'; render(); return; }
+  document.title = 'Quiz · ' + M.nome + ' · Estudos Fontana';
+  if (!M.quiz) { semQuiz('Quiz em breve'); return; }
+
+  app.innerHTML = cabecalho() + '<div class="qwrap"><div class="panel msg"><p class="muted">Carregando quiz…</p></div></div>';
+  var s = document.createElement('script');
+  s.src = M.quiz;
+  s.onload = function () {
+    if (!window.QUIZ_DATA || !window.QUIZ_DATA.questoes || !window.QUIZ_DATA.questoes.length) { semQuiz('Quiz indisponível'); return; }
+    D = window.QUIZ_DATA;
+    tela = 'inicio';
+    render();
+  };
+  s.onerror = function () { semQuiz('Não foi possível carregar o quiz'); };
+  document.head.appendChild(s);
+})();
+
+</script>
+</body>
+</html>
