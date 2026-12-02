@@ -79,6 +79,17 @@ window.MATERIAS = [
     resumoPdf: 'resumo/salvamento-aquatico.pdf',
     quiz: 'data/salvamento-aquatico.js',
     quizOffline: 'offline/salvamento-aquatico-quiz.html'
+  },
+  {
+    id: 'scip',
+    nome: 'Prevenção contra Incêndio (SCIP)',
+    sigla: 'SCIP',
+    descricao: 'CSCIP e NPTs 007 a 011: compartimentação, isolamento, TRRF, CMAR e saídas de emergência, com exercícios de tabela.',
+    cor: '#c2410c',
+    resumo: 'resumo/scip.html',
+    resumoPdf: 'resumo/scip.pdf',
+    quiz: 'data/scip.js',
+    quizOffline: 'offline/scip-quiz.html'
   }
 ];
 
