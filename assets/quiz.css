@@ -45,6 +45,16 @@ body.modo-quiz .wrap{padding:0;max-width:none;margin:0}
 .dicabtn svg{width:16px;height:16px;color:var(--accent)}
 .dicabtn:hover{border-color:var(--accent)}
 .dicabtn[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent)}
+/* botões das normas (questões que pedem consulta a tabela) */
+.normas{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 10px}
+.normas-t{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.normabtn{height:28px;padding:0 10px;font-size:12.5px;text-decoration:none}
+.normabtn small{font-weight:500;color:var(--muted);font-size:11.5px}
+.normabtn svg{width:14px;height:14px;color:var(--brand)}
+.normabtn:hover{border-color:var(--brand)}
+.normabtn.off{cursor:default;font-weight:600;height:auto;min-height:26px;padding:3px 9px}
+.qgrid.compacta3 .normas{margin-bottom:4px}
+.qgrid.resp.compacta3 .normas{display:none}
 
 .enunc-row{display:block}
 .enunc{font-size:clamp(1.05rem,2.3vw,1.28rem);font-weight:650;margin:0;line-height:1.38;letter-spacing:-.005em;text-wrap:pretty}

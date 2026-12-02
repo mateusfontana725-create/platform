@@ -3,6 +3,40 @@ window.QUIZ_DATA = {
  "id": "scip",
  "titulo": "Prevenção contra Incêndio (SCIP)",
  "figuras": {},
+ "normas": {
+  "cscip": {
+   "nome": "CSCIP",
+   "arq": "normas/cscip.pdf"
+  },
+  "npt003": {
+   "nome": "NPT 003",
+   "arq": "normas/npt-003.pdf"
+  },
+  "npt007": {
+   "nome": "NPT 007",
+   "arq": "normas/npt-007.pdf"
+  },
+  "npt008": {
+   "nome": "NPT 008",
+   "arq": "normas/npt-008.pdf"
+  },
+  "npt009": {
+   "nome": "NPT 009",
+   "arq": "normas/npt-009.pdf"
+  },
+  "npt010": {
+   "nome": "NPT 010",
+   "arq": "normas/npt-010.pdf"
+  },
+  "npt011": {
+   "nome": "NPT 011",
+   "arq": "normas/npt-011.pdf"
+  },
+  "npt014": {
+   "nome": "NPT 014",
+   "arq": "normas/npt-014.pdf"
+  }
+ },
  "questoes": [
   {
    "tipo": "escolha",
@@ -34,7 +68,14 @@ window.QUIZ_DATA = {
    "resposta": "moderado.",
    "dica": "Leve vai até 300; elevado passa de 1.200.",
    "explicacao": "A Tabela 3 do CSCIP classifica: leve até 300 MJ/m², moderado acima de 300 até 1.200 e elevado acima de 1.200 MJ/m².",
-   "emOutrasPalavras": "800 fica no meio: risco moderado."
+   "emOutrasPalavras": "800 fica no meio: risco moderado.",
+   "consulta": [
+    {
+     "doc": "cscip",
+     "onde": "Tabelas 2 e 3",
+     "pag": 11
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -50,7 +91,14 @@ window.QUIZ_DATA = {
    "resposta": "Área até 1.500 m² e altura até 9 m.",
    "dica": "São dois limites ao mesmo tempo.",
    "explicacao": "A Tabela 5 vale para risco leve com área ≤ 1.500 m² e altura ≤ 9 m, ou risco moderado/elevado com área ≤ 1.000 m² e altura ≤ 6 m. Acima disso, usam-se as Tabelas 6.",
-   "emOutrasPalavras": "Pequena e baixa: Tabela 5. Passou disso: Tabela 6."
+   "emOutrasPalavras": "Pequena e baixa: Tabela 5. Passou disso: Tabela 6.",
+   "consulta": [
+    {
+     "doc": "cscip",
+     "onde": "Tabela 5",
+     "pag": 12
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -82,7 +130,14 @@ window.QUIZ_DATA = {
    "resposta": "F-6.",
    "dica": "É local de reunião de público.",
    "explicacao": "Pela Tabela 1 do CSCIP, casas de shows, casas noturnas e boates são F-6. F-8 é local de refeição e C-2 é comércio.",
-   "emOutrasPalavras": "Boate é F-6."
+   "emOutrasPalavras": "Boate é F-6.",
+   "consulta": [
+    {
+     "doc": "cscip",
+     "onde": "Tabela 1",
+     "pag": 7
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -194,7 +249,14 @@ window.QUIZ_DATA = {
    "resposta": "24,5 m.",
    "dica": "Conte até o piso do último pavimento.",
    "explicacao": "Do térreo ao piso do 8º pavimento há 7 pés-direitos: 7 × 3,5 = 24,5 m. A área total é 8 × 250 = 2.000 m².",
-   "emOutrasPalavras": "São 7 \"degraus\" de 3,5 m até o chão do último andar."
+   "emOutrasPalavras": "São 7 \"degraus\" de 3,5 m até o chão do último andar.",
+   "consulta": [
+    {
+     "doc": "cscip",
+     "onde": "Tabelas 2 e 3",
+     "pag": 11
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -210,7 +272,19 @@ window.QUIZ_DATA = {
    "resposta": "Tabela 6A.",
    "dica": "Passou dos limites da Tabela 5; veja o grupo.",
    "explicacao": "Risco leve, mas com área acima de 1.500 m² e altura acima de 9 m: sai da Tabela 5. Como é residencial (grupo A), usa-se a Tabela 6A.",
-   "emOutrasPalavras": "Grande e alto, grupo A: Tabela 6A."
+   "emOutrasPalavras": "Grande e alto, grupo A: Tabela 6A.",
+   "consulta": [
+    {
+     "doc": "cscip",
+     "onde": "Tabela 5",
+     "pag": 12
+    },
+    {
+     "doc": "cscip",
+     "onde": "Tabela 6A",
+     "pag": 13
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -226,7 +300,14 @@ window.QUIZ_DATA = {
    "resposta": "Vertical, com a nota 2 (pode ser controle de fumaça nos átrios).",
    "dica": "Na faixa de 23 a 30 m aparece o X².",
    "explicacao": "Na coluna 23 < H ≤ 30 m, a Tabela 6A marca compartimentação vertical com a nota 2, que permite substituí-la por controle de fumaça somente nos átrios. A horizontal não é exigida no grupo A.",
-   "emOutrasPalavras": "Prédio de apartamento alto: compartimentação vertical (nota 2)."
+   "emOutrasPalavras": "Prédio de apartamento alto: compartimentação vertical (nota 2).",
+   "consulta": [
+    {
+     "doc": "cscip",
+     "onde": "Tabela 6A",
+     "pag": 13
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -242,7 +323,14 @@ window.QUIZ_DATA = {
    "resposta": "Não se aplica: o grupo A está dispensado (traço).",
    "dica": "Veja o que significa o traço na tabela.",
    "explicacao": "No Anexo B, as divisões A-1, A-2 e A-3 aparecem com traço: estão dispensadas de área máxima, mantendo apenas a compartimentação vertical exigida.",
-   "emOutrasPalavras": "Para apartamento não tem área máxima."
+   "emOutrasPalavras": "Para apartamento não tem área máxima.",
+   "consulta": [
+    {
+     "doc": "npt009",
+     "onde": "Anexo B",
+     "pag": 21
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -258,7 +346,19 @@ window.QUIZ_DATA = {
    "resposta": "Tabela 6C.",
    "dica": "Risco moderado passa da Tabela 5 acima de 1.000 m².",
    "explicacao": "Com 800 MJ/m² o risco é moderado; a Tabela 5 só vai até 1.000 m². Com 2.100 m², usa-se a tabela do grupo C: 6C.",
-   "emOutrasPalavras": "Comércio grande: Tabela 6C."
+   "emOutrasPalavras": "Comércio grande: Tabela 6C.",
+   "consulta": [
+    {
+     "doc": "cscip",
+     "onde": "Tabela 5",
+     "pag": 12
+    },
+    {
+     "doc": "cscip",
+     "onde": "Tabela 6C",
+     "pag": 16
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -274,7 +374,19 @@ window.QUIZ_DATA = {
    "resposta": "Horizontal (nota 1), área máxima de 5.000 m².",
    "dica": "A coluna é a da edificação térrea.",
    "explicacao": "Na Tabela 6C, térrea, há compartimentação horizontal com a nota 1 (pode ser substituída por chuveiros automáticos). No Anexo B, C-2 térrea tem área máxima de 5.000 m², maior que os 2.100 m² da loja.",
-   "emOutrasPalavras": "Loja térrea: compartimentação horizontal até 5.000 m². Cabe inteira."
+   "emOutrasPalavras": "Loja térrea: compartimentação horizontal até 5.000 m². Cabe inteira.",
+   "consulta": [
+    {
+     "doc": "cscip",
+     "onde": "Tabela 6C",
+     "pag": 16
+    },
+    {
+     "doc": "npt009",
+     "onde": "Anexo B",
+     "pag": 21
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -290,7 +402,14 @@ window.QUIZ_DATA = {
    "resposta": "Tabela 5, sem compartimentação.",
    "dica": "Risco moderado, área até 1.000 m² e altura até 6 m.",
    "explicacao": "Com risco moderado, 500 m² e térrea, a edificação cabe na Tabela 5, que não traz compartimentação entre as medidas exigidas.",
-   "emOutrasPalavras": "Boate pequena e térrea: Tabela 5, sem compartimentação."
+   "emOutrasPalavras": "Boate pequena e térrea: Tabela 5, sem compartimentação.",
+   "consulta": [
+    {
+     "doc": "cscip",
+     "onde": "Tabela 5",
+     "pag": 12
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -306,7 +425,19 @@ window.QUIZ_DATA = {
    "resposta": "Tabela 6J.1, sem compartimentação exigida.",
    "dica": "São 2.500 m² de risco leve.",
    "explicacao": "Área de 2.500 m² ultrapassa 1.500 m², então vai para a Tabela 6J.1. Para J-1 não há compartimentação exigida, e o Anexo B traz traço (dispensado).",
-   "emOutrasPalavras": "Depósito de coisa que não queima: tabela 6J.1 e não precisa compartimentar."
+   "emOutrasPalavras": "Depósito de coisa que não queima: tabela 6J.1 e não precisa compartimentar.",
+   "consulta": [
+    {
+     "doc": "cscip",
+     "onde": "Tabela 6J.1",
+     "pag": 40
+    },
+    {
+     "doc": "npt009",
+     "onde": "Anexo B",
+     "pag": 21
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -322,7 +453,14 @@ window.QUIZ_DATA = {
    "resposta": "10 m, Tabela 6D.",
    "dica": "Conte até o piso do último pavimento.",
    "explicacao": "Do térreo ao piso do 3º pavimento há 2 pés-direitos: 2 × 5 = 10 m. Com 1.600 m², passa da Tabela 5 e vai para a do grupo D: 6D.",
-   "emOutrasPalavras": "Dois andares de 5 m: 10 m. Escritório: Tabela 6D."
+   "emOutrasPalavras": "Dois andares de 5 m: 10 m. Escritório: Tabela 6D.",
+   "consulta": [
+    {
+     "doc": "cscip",
+     "onde": "Tabela 6D",
+     "pag": 18
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -338,7 +476,19 @@ window.QUIZ_DATA = {
    "resposta": "Horizontal (nota 1), área máxima de 1.500 m².",
    "dica": "Faixa de 6 a 12 m, grupo D.",
    "explicacao": "Na Tabela 6D, 6 < H ≤ 12 m, há compartimentação horizontal com a nota 1 (substituível por chuveiros). No Anexo B, D-1 nessa faixa tem 1.500 m², menos que os 1.600 m² do prédio.",
-   "emOutrasPalavras": "Escritório de 10 m: compartimentar até 1.500 m². Como tem 1.600, precisa dividir ou pôr chuveiro."
+   "emOutrasPalavras": "Escritório de 10 m: compartimentar até 1.500 m². Como tem 1.600, precisa dividir ou pôr chuveiro.",
+   "consulta": [
+    {
+     "doc": "cscip",
+     "onde": "Tabela 6D",
+     "pag": 18
+    },
+    {
+     "doc": "npt009",
+     "onde": "Anexo B",
+     "pag": 21
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -354,7 +504,14 @@ window.QUIZ_DATA = {
    "resposta": "Cerca de 11%.",
    "dica": "Some as aberturas das duas fachadas e divida pelas duas áreas.",
    "explicacao": "Aberturas: 2 × 6 × (3 × 1,5) = 54 m². Fachadas: 2 × (20 × 12,5) = 500 m². 54 ÷ 500 = 10,8%.",
-   "emOutrasPalavras": "Janelas somam 54 m² em 500 m² de fachada: uns 11%."
+   "emOutrasPalavras": "Janelas somam 54 m² em 500 m² de fachada: uns 11%.",
+   "consulta": [
+    {
+     "doc": "npt009",
+     "onde": "Tabela 1",
+     "pag": 5
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -370,7 +527,14 @@ window.QUIZ_DATA = {
    "resposta": "4 m.",
    "dica": "Veja a primeira faixa da tabela.",
    "explicacao": "A Tabela 1 da NPT 009 dá 4 m para até 20% de abertura; 5 m de 21 a 30%; e assim por diante até 10 m acima de 70%.",
-   "emOutrasPalavras": "Até 20% de janela: 4 metros."
+   "emOutrasPalavras": "Até 20% de janela: 4 metros.",
+   "consulta": [
+    {
+     "doc": "npt009",
+     "onde": "Tabela 1",
+     "pag": 5
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -386,7 +550,14 @@ window.QUIZ_DATA = {
    "resposta": "7 m.",
    "dica": "Calcule a % e procure a faixa.",
    "explicacao": "Aberturas: 2 × 2 × 9 = 36 m². Fachadas: 2 × 40 = 80 m². 36 ÷ 80 = 45%, faixa de 41 a 50%: 7 m.",
-   "emOutrasPalavras": "Fachada quase metade aberta (45%): 7 metros."
+   "emOutrasPalavras": "Fachada quase metade aberta (45%): 7 metros.",
+   "consulta": [
+    {
+     "doc": "npt009",
+     "onde": "Tabela 1",
+     "pag": 5
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -482,7 +653,14 @@ window.QUIZ_DATA = {
    "resposta": "II.",
    "dica": "A faixa I vai até 680 MJ/m².",
    "explicacao": "A Tabela 2 da NPT 007 classifica a severidade: I de 0 a 680 MJ/m², II de 681 a 1.460 e III acima de 1.460.",
-   "emOutrasPalavras": "700 passou de 680: severidade II."
+   "emOutrasPalavras": "700 passou de 680: severidade II.",
+   "consulta": [
+    {
+     "doc": "npt007",
+     "onde": "Tabela 2",
+     "pag": 7
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -514,7 +692,19 @@ window.QUIZ_DATA = {
    "resposta": "44,7 m.",
    "dica": "Multiplique α pela menor dimensão e some β.",
    "explicacao": "D = α × menor dimensão + β = 2,88 × 15 + 1,5 = 43,2 + 1,5 = 44,7 m (exemplo 1 do Anexo C da NPT 007).",
-   "emOutrasPalavras": "2,88 vezes 15 dá 43,2; mais 1,5 de bombeiro: 44,7 m."
+   "emOutrasPalavras": "2,88 vezes 15 dá 43,2; mais 1,5 de bombeiro: 44,7 m.",
+   "consulta": [
+    {
+     "doc": "npt007",
+     "onde": "Tabela A-1",
+     "pag": 12
+    },
+    {
+     "doc": "npt007",
+     "onde": "Anexo C",
+     "pag": 14
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -530,7 +720,14 @@ window.QUIZ_DATA = {
    "resposta": "4, porque 50 ÷ 15 = 3,33 e arredonda para cima.",
    "dica": "x é uma razão entre as dimensões.",
    "explicacao": "x = maior ÷ menor = 50 ÷ 15 = 3,33. Valor intermediário: adota-se o imediatamente superior na Tabela A-1, que é 4,0.",
-   "emOutrasPalavras": "Divide 50 por 15 e sobe para o próximo da tabela: 4."
+   "emOutrasPalavras": "Divide 50 por 15 e sobe para o próximo da tabela: 4.",
+   "consulta": [
+    {
+     "doc": "npt007",
+     "onde": "Tabela A-1",
+     "pag": 12
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -546,7 +743,19 @@ window.QUIZ_DATA = {
    "resposta": "5,52 m.",
    "dica": "Com compartimentação, a menor dimensão é o pé-direito.",
    "explicacao": "Com compartimentação, considera-se a fachada do maior compartimento: 50 m × 3 m. D = 1,34 × 3 + 1,5 = 5,52 m (exemplo 2 da NPT 007).",
-   "emOutrasPalavras": "Compartimentou, a conta usa só 3 m de altura: dá 5,52 m."
+   "emOutrasPalavras": "Compartimentou, a conta usa só 3 m de altura: dá 5,52 m.",
+   "consulta": [
+    {
+     "doc": "npt007",
+     "onde": "Tabela A-1",
+     "pag": 12
+    },
+    {
+     "doc": "npt007",
+     "onde": "Anexo C",
+     "pag": 14
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -562,7 +771,14 @@ window.QUIZ_DATA = {
    "resposta": "8 m.",
    "dica": "Use a linha de 21 a 30% e a coluna de 2 pavimentos.",
    "explicacao": "Como é risco leve, altura ≤ 9 m e área < 1.500 m², pode-se usar a Tabela 3. Para 21 a 30% e 2 pavimentos, a distância é 8 m.",
-   "emOutrasPalavras": "Faixa de 25% com 2 andares: 8 metros."
+   "emOutrasPalavras": "Faixa de 25% com 2 andares: 8 metros.",
+   "consulta": [
+    {
+     "doc": "npt007",
+     "onde": "Tabela 3",
+     "pag": 9
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -578,7 +794,14 @@ window.QUIZ_DATA = {
    "resposta": "12 m.",
    "dica": "A nota 4 da Tabela 3 manda acrescentar uma porcentagem.",
    "explicacao": "Sem Corpo de Bombeiros no município, acrescenta-se 50% à distância da Tabela 3: 8 + 4 = 12 m.",
-   "emOutrasPalavras": "Sem bombeiro, aumenta metade: 8 vira 12."
+   "emOutrasPalavras": "Sem bombeiro, aumenta metade: 8 vira 12.",
+   "consulta": [
+    {
+     "doc": "npt007",
+     "onde": "Tabela 3",
+     "pag": 9
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -594,7 +817,14 @@ window.QUIZ_DATA = {
    "resposta": "6 m.",
    "dica": "A Tabela 4 depende do número de pisos que contribuem.",
    "explicacao": "Pela Tabela 4 da NPT 007: 1 piso contribuindo, 4 m; 2 pisos, 6 m; 3 ou mais, 8 m.",
-   "emOutrasPalavras": "Dois andares queimando pela cobertura: 6 metros."
+   "emOutrasPalavras": "Dois andares queimando pela cobertura: 6 metros.",
+   "consulta": [
+    {
+     "doc": "npt007",
+     "onde": "Tabela 4",
+     "pag": 10
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -642,7 +872,14 @@ window.QUIZ_DATA = {
    "resposta": "60 min.",
    "dica": "A faixa é de 6 a 12 m (classe P2).",
    "explicacao": "Na Tabela A, D-1 a D-3 na classe P2 (6 < h ≤ 12 m) exigem 60 min.",
-   "emOutrasPalavras": "Escritório de 10 m: 1 hora."
+   "emOutrasPalavras": "Escritório de 10 m: 1 hora.",
+   "consulta": [
+    {
+     "doc": "npt008",
+     "onde": "Tabela A",
+     "pag": 10
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -658,7 +895,14 @@ window.QUIZ_DATA = {
    "resposta": "90 min.",
    "dica": "Faixa de 23 a 30 m (classe P4).",
    "explicacao": "Na Tabela A, A-1 a A-3 na classe P4 (23 < h ≤ 30 m) exigem 90 min.",
-   "emOutrasPalavras": "Apartamento de 24,5 m: 1 hora e meia."
+   "emOutrasPalavras": "Apartamento de 24,5 m: 1 hora e meia.",
+   "consulta": [
+    {
+     "doc": "npt008",
+     "onde": "Tabela A",
+     "pag": 10
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -674,7 +918,14 @@ window.QUIZ_DATA = {
    "resposta": "Elementos de compartimentação e isolamento de risco.",
    "dica": "Pense no que protege a fuga e separa os riscos.",
    "explicacao": "O item A2.2 não permite isenção para subsolos grandes, escadas e elevadores de segurança, isolamento e compartimentação, e grupos L, M-1, M-2 e M-3. As outras opções estão entre as isenções.",
-   "emOutrasPalavras": "Parede corta-fogo e escada de segurança sempre precisam aguentar o fogo."
+   "emOutrasPalavras": "Parede corta-fogo e escada de segurança sempre precisam aguentar o fogo.",
+   "consulta": [
+    {
+     "doc": "npt008",
+     "onde": "item A2",
+     "pag": 8
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -690,7 +941,14 @@ window.QUIZ_DATA = {
    "resposta": "tem chuveiros automáticos.",
    "dica": "É uma medida que combate o fogo sozinha.",
    "explicacao": "O item A2.4 permite reduzir 30 min em térreas com chuveiros automáticos, ou com até 5.000 m² e duas fachadas de acesso de viatura (50% do perímetro), ou lateralmente abertas.",
-   "emOutrasPalavras": "Térrea com sprinkler: 30 minutos a menos."
+   "emOutrasPalavras": "Térrea com sprinkler: 30 minutos a menos.",
+   "consulta": [
+    {
+     "doc": "npt008",
+     "onde": "item A2.4",
+     "pag": 9
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -738,7 +996,14 @@ window.QUIZ_DATA = {
    "resposta": "não é preciso apresentar ART do CMAR.",
    "dica": "Material que não queima não precisa de comprovação.",
    "explicacao": "Pelo item 6.3 da NPT 010, para material incombustível (Classe I) não há necessidade de ART do emprego de materiais de acabamento e revestimento.",
-   "emOutrasPalavras": "Material que não queima dispensa a papelada."
+   "emOutrasPalavras": "Material que não queima dispensa a papelada.",
+   "consulta": [
+    {
+     "doc": "npt010",
+     "onde": "itens 5 e 6",
+     "pag": 3
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -930,7 +1195,14 @@ window.QUIZ_DATA = {
    "resposta": "A mais rigorosa, que é a da pré-escola.",
    "dica": "Crianças pequenas andam mais devagar.",
    "explicacao": "Em saída compartilhada usa-se a capacidade mais rigorosa (menor C). Para escadas, E-5 tem C = 22, contra 75 de D.",
-   "emOutrasPalavras": "Vale a regra do mais lento: a das crianças."
+   "emOutrasPalavras": "Vale a regra do mais lento: a das crianças.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 1",
+     "pag": 41
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -962,7 +1234,14 @@ window.QUIZ_DATA = {
    "resposta": "100 pessoas.",
    "dica": "E-5: uma pessoa por 1,5 m² de sala de aula.",
    "explicacao": "Pela Tabela 1 da NPT 011, E-5 tem 1 pessoa por 1,50 m² de sala de aula: 150 ÷ 1,5 = 100 pessoas.",
-   "emOutrasPalavras": "150 dividido por 1,5: 100 crianças."
+   "emOutrasPalavras": "150 dividido por 1,5: 100 crianças.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 1",
+     "pag": 41
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -978,7 +1257,14 @@ window.QUIZ_DATA = {
    "resposta": "Cerca de 78 pessoas.",
    "dica": "D: uma pessoa por 7 m².",
    "explicacao": "Pela Tabela 1, D tem 1 pessoa por 7,0 m²: 550 ÷ 7 ≈ 78 pessoas.",
-   "emOutrasPalavras": "550 dividido por 7: umas 78 pessoas."
+   "emOutrasPalavras": "550 dividido por 7: umas 78 pessoas.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 1",
+     "pag": 41
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -994,7 +1280,14 @@ window.QUIZ_DATA = {
    "resposta": "9 U.P.",
    "dica": "N = P ÷ C, arredondando para cima.",
    "explicacao": "N = 178 ÷ 22 = 8,09. Arredondando para o inteiro superior, N = 9 unidades de passagem (cerca de 4,95 m).",
-   "emOutrasPalavras": "178 dividido por 22 dá 8 e pouco: 9 U.P."
+   "emOutrasPalavras": "178 dividido por 22 dá 8 e pouco: 9 U.P.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 1",
+     "pag": 41
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1010,7 +1303,14 @@ window.QUIZ_DATA = {
    "resposta": "18 pessoas.",
    "dica": "C: uma pessoa por 5 m².",
    "explicacao": "Pela Tabela 1, comércio tem 1 pessoa por 5,0 m² de área: 90 ÷ 5 = 18 pessoas. Com C = 100 nas portas, basta 1 U.P.",
-   "emOutrasPalavras": "90 dividido por 5: 18 pessoas."
+   "emOutrasPalavras": "90 dividido por 5: 18 pessoas.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 1",
+     "pag": 41
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1026,7 +1326,14 @@ window.QUIZ_DATA = {
    "resposta": "360 pessoas.",
    "dica": "Bancos: uma pessoa por 0,50 m linear.",
    "explicacao": "Pela nota O, assento tipo banco conta 1 pessoa por 0,50 m linear: 10 ÷ 0,5 = 20 pessoas por banco × 18 = 360 pessoas.",
-   "emOutrasPalavras": "Cada banco de 10 m senta 20. 18 bancos: 360."
+   "emOutrasPalavras": "Cada banco de 10 m senta 20. 18 bancos: 360.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 1",
+     "pag": 41
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1042,7 +1349,14 @@ window.QUIZ_DATA = {
    "resposta": "4 U.P.",
    "dica": "N = P ÷ C, para cima.",
    "explicacao": "N = 360 ÷ 100 = 3,6, que arredonda para 4 unidades de passagem.",
-   "emOutrasPalavras": "360 dividido por 100 dá 3,6: 4 U.P."
+   "emOutrasPalavras": "360 dividido por 100 dá 3,6: 4 U.P.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 1",
+     "pag": 41
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1058,7 +1372,14 @@ window.QUIZ_DATA = {
    "resposta": "360 pessoas.",
    "dica": "F-8: uma pessoa por m².",
    "explicacao": "A área é 30 × 12 = 360 m². F-8 tem 1 pessoa por 1,0 m²: 360 pessoas.",
-   "emOutrasPalavras": "360 m², uma pessoa por metro: 360 pessoas."
+   "emOutrasPalavras": "360 m², uma pessoa por metro: 360 pessoas.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 1",
+     "pag": 41
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1074,7 +1395,14 @@ window.QUIZ_DATA = {
    "resposta": "95 pessoas.",
    "dica": "Grupo I: uma pessoa por 10 m².",
    "explicacao": "Pela Tabela 1, o grupo I tem 1 pessoa por 10,0 m²: 950 ÷ 10 = 95 pessoas. O escritório administrativo é calculado à parte, como D.",
-   "emOutrasPalavras": "950 dividido por 10: 95 pessoas."
+   "emOutrasPalavras": "950 dividido por 10: 95 pessoas.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 1",
+     "pag": 41
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1090,7 +1418,14 @@ window.QUIZ_DATA = {
    "resposta": "1 pessoa.",
    "dica": "G-1 e G-2: uma pessoa por 40 vagas.",
    "explicacao": "Pela Tabela 1, G-1 e G-2 têm 1 pessoa por 40 vagas de veículo: 56 ÷ 40 = 1,4. O exercício da aula considerou 1 pessoa, com 1 U.P.",
-   "emOutrasPalavras": "Estacionamento quase não tem gente: 1 pessoa a cada 40 vagas."
+   "emOutrasPalavras": "Estacionamento quase não tem gente: 1 pessoa a cada 40 vagas.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 1",
+     "pag": 41
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1106,7 +1441,14 @@ window.QUIZ_DATA = {
    "resposta": "Como grupo D: uma pessoa por 7 m².",
    "dica": "Veja a nota F da Tabela 1.",
    "explicacao": "A nota F diz que cozinhas e áreas de apoio têm ocupação como o grupo D, uma pessoa por 7,0 m².",
-   "emOutrasPalavras": "Cozinha conta como escritório: 1 pessoa a cada 7 m²."
+   "emOutrasPalavras": "Cozinha conta como escritório: 1 pessoa a cada 7 m².",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 1",
+     "pag": 41
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1522,7 +1864,14 @@ window.QUIZ_DATA = {
    "resposta": "Reduz as distâncias em 30% (Tabela 2A).",
    "dica": "Sem leiaute, a norma fica mais conservadora.",
    "explicacao": "Pela nota B da Tabela 2, sem leiaute definido as distâncias são reduzidas em 30%, conforme a Tabela 2A. O aumento de 50% é para controle de fumaça.",
-   "emOutrasPalavras": "Sem planta com os móveis: 30% a menos de distância."
+   "emOutrasPalavras": "Sem planta com os móveis: 30% a menos de distância.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 2A",
+     "pag": 46
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1554,7 +1903,14 @@ window.QUIZ_DATA = {
    "resposta": "NE (não enclausurada).",
    "dica": "D na faixa de 6 a 12 m.",
    "explicacao": "Na Tabela 3, o grupo D na faixa de 6 a 12 m exige escada NE. EP só a partir de 12 m.",
-   "emOutrasPalavras": "Escritório de 12 m: escada comum."
+   "emOutrasPalavras": "Escritório de 12 m: escada comum.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 3",
+     "pag": 47
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1570,7 +1926,14 @@ window.QUIZ_DATA = {
    "resposta": "EP (enclausurada protegida).",
    "dica": "Verifique o F-8 na altura em que ele está.",
    "explicacao": "F-8 na faixa de 6 a 12 m exige EP, mais rigorosa que a NE do grupo D. Vale a exigência mais rigorosa para a edificação.",
-   "emOutrasPalavras": "O restaurante lá em cima \"puxa\" a escada para EP."
+   "emOutrasPalavras": "O restaurante lá em cima \"puxa\" a escada para EP.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 3",
+     "pag": 47
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1586,7 +1949,14 @@ window.QUIZ_DATA = {
    "resposta": "Continua NE, pois o F-8 está abaixo de 6 m.",
    "dica": "A altura que importa é a da divisão.",
    "explicacao": "A verificação cruza cada divisão com a altura que ela ocupa. F-8 no térreo (H ≤ 6 m) exige NE, assim como o grupo D a 12 m.",
-   "emOutrasPalavras": "Restaurante no térreo não muda nada: escada comum."
+   "emOutrasPalavras": "Restaurante no térreo não muda nada: escada comum.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 3",
+     "pag": 47
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1602,7 +1972,14 @@ window.QUIZ_DATA = {
    "resposta": "EP (enclausurada protegida).",
    "dica": "A-2 na faixa de 12 a 30 m.",
    "explicacao": "Pela Tabela 3, A-2 com 12 < H ≤ 30 m exige EP; acima de 30 m, PF.",
-   "emOutrasPalavras": "Apartamento de 24,5 m: escada enclausurada protegida."
+   "emOutrasPalavras": "Apartamento de 24,5 m: escada enclausurada protegida.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 3",
+     "pag": 47
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1618,7 +1995,14 @@ window.QUIZ_DATA = {
    "resposta": "PF (à prova de fumaça).",
    "dica": "C-2 é mais exigente que C-1.",
    "explicacao": "Na Tabela 3, C-2 na faixa de 12 a 30 m exige PF, enquanto C-1 exige EP.",
-   "emOutrasPalavras": "Loja grande e alta: escada à prova de fumaça."
+   "emOutrasPalavras": "Loja grande e alta: escada à prova de fumaça.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 3",
+     "pag": 47
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1634,7 +2018,14 @@ window.QUIZ_DATA = {
    "resposta": "30 m.",
    "dica": "No piso de descarga é 40 m.",
    "explicacao": "Pela Tabela 2, para C, D, E, F, H com saída única, sem chuveiros e sem detecção: 40 m no piso de descarga e 30 m nos demais andares.",
-   "emOutrasPalavras": "Nos andares de cima, no máximo 30 m até a escada."
+   "emOutrasPalavras": "Nos andares de cima, no máximo 30 m até a escada.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 2",
+     "pag": 44
+    }
+   ]
   },
   {
    "tipo": "escolha",
@@ -1650,7 +2041,14 @@ window.QUIZ_DATA = {
    "resposta": "21 m.",
    "dica": "Reduza 30%.",
    "explicacao": "Sem leiaute, aplica-se a Tabela 2A, com redução de 30%: 30 × 0,7 = 21 m.",
-   "emOutrasPalavras": "Tira 30% de 30: 21 m."
+   "emOutrasPalavras": "Tira 30% de 30: 21 m.",
+   "consulta": [
+    {
+     "doc": "npt011",
+     "onde": "Tabela 2A",
+     "pag": 46
+    }
+   ]
   }
  ]
 };

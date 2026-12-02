@@ -223,6 +223,21 @@
       '<button class="btn primary" type="submit">Confirmar</button></form>';
   }
 
+  // botão para abrir a norma (PDF) na página da tabela que a questão usa.
+  // Na questão: consulta: [{doc: 'npt009', onde: 'Anexo B', pag: 21}]; no banco: normas: {npt009: {nome, arq}}.
+  // No arquivo offline os PDFs não vão junto: mostra só onde consultar.
+  function consultaHTML(q) {
+    if (!q.consulta || !D.normas) return '';
+    var ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
+    return '<div class="normas"><span class="normas-t">' + (OFF ? 'Consulte' : 'Consultar') + '</span>' + q.consulta.map(function (c) {
+      var n = D.normas[c.doc]; if (!n) return '';
+      var onde = (c.onde ? c.onde : '') + (c.pag ? (c.onde ? ', ' : '') + 'p. ' + c.pag : '');
+      var tit = 'Consultar ' + n.nome + (onde ? ' (' + onde + ')' : '');
+      if (OFF) return '<span class="dicabtn normabtn off" title="' + esc(tit) + '">' + ICO + esc(n.nome) + (onde ? ' · ' + esc(onde) : '') + '</span>';
+      return '<a class="dicabtn normabtn" target="_blank" rel="noopener" href="' + esc(n.arq) + (c.pag ? '#page=' + c.pag : '') + '" title="' + esc(tit) + '" aria-label="' + esc(tit) + '">' + ICO + esc(n.nome) + (c.onde ? ' <small>' + esc(c.onde) + '</small>' : '') + '</a>';
+    }).join('') + '</div>';
+  }
+
   function quizHTML(di) {
     var q = D.questoes[di];
     var resp = respondida(di);
@@ -230,7 +245,8 @@
     var h = '<div class="qgrid' + (resp ? ' resp' : '') + (q.alvo ? '' : ' sem-fig') + '"><section class="qleft">';
     var ICO_DICA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></svg>';
     h += '<div class="qmeta"><span class="badge' + (q.origem ? ' instrutor' : '') + '"><span>' + esc(q.assunto) + '</span></span>' +
-      '<button class="dicabtn" type="button" aria-label="Mostrar dica" aria-expanded="' + (dicaAberta[di] ? 'true' : 'false') + '" data-dica="' + di + '">' + ICO_DICA + 'Dica</button></div>';
+      '<button class="dicabtn" type="button" aria-label="Mostrar dica" aria-expanded="' + (dicaAberta[di] ? 'true' : 'false') + '" data-dica="' + di + '">' + ICO_DICA + 'Dica</button></div>' +
+      consultaHTML(q);
     if (q.alvo) {
       h += '<div class="figwrap"><div class="figbox ' + (q.alvo.fig === 'f1' ? 'grande' : 'pequena') + '">' + figuraSVG(q.alvo, false) + '</div>' +
         '<button class="figbtn" type="button" data-ampliar="' + di + '">🔍 Ver figura inteira</button></div>';
