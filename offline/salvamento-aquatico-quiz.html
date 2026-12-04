@@ -214,6 +214,9 @@ body.modo-quiz .wrap{padding:0;max-width:none;margin:0}
 .badge::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:2px;background:var(--cor,var(--brand))}
 .badge.instrutor{color:#7a4a00;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:999px;padding:3px 10px;letter-spacing:.03em}
 .badge.instrutor::before{display:none}
+.badge.bizu{color:#9f1239;background:#ffe4e6;border:1px solid #fda4af;border-radius:999px;padding:3px 10px;letter-spacing:.03em}
+.badge.bizu::before{display:none}
+@media (prefers-color-scheme:dark){.badge.bizu{color:#fecdd3;background:#4c0519;border-color:#9f1239}}
 @media (prefers-color-scheme:dark){.badge.instrutor{color:var(--accent)}}
 .badge span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dicabtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);
@@ -856,7 +859,8 @@ window.QUIZ_DATA = {
    "resposta": "A astronômica é previsível; a meteorológica, não.",
    "dica": "Uma depende de Lua e Sol; a outra, de vento e pressão.",
    "explicacao": "A maré astronômica vem da interação Lua-Sol-Terra e é prevista em tábuas. A meteorológica vem dos ventos e da pressão atmosférica, como a ressaca, e é difícil de prever.",
-   "emOutrasPalavras": "A da Lua dá para prever. A do vento (ressaca) não."
+   "emOutrasPalavras": "A da Lua dá para prever. A do vento (ressaca) não.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
@@ -872,7 +876,8 @@ window.QUIZ_DATA = {
    "resposta": "Duas cheias e duas baixas.",
    "dica": "O material cita o dia terrestre.",
    "explicacao": "No dia terrestre há 2 preamares e 2 baixa-mares, por causa dos bulbos de maré formados pela Lua e pela rotação.",
-   "emOutrasPalavras": "O mar sobe e desce duas vezes por dia."
+   "emOutrasPalavras": "O mar sobe e desce duas vezes por dia.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
@@ -888,7 +893,8 @@ window.QUIZ_DATA = {
    "resposta": "meteorológica.",
    "dica": "É causado por vento e pressão.",
    "explicacao": "A ressaca é uma maré meteorológica: causada pelos ventos e pela pressão atmosférica, aleatória e de difícil previsão.",
-   "emOutrasPalavras": "Ressaca vem do tempo ruim, não da Lua."
+   "emOutrasPalavras": "Ressaca vem do tempo ruim, não da Lua.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
@@ -904,7 +910,8 @@ window.QUIZ_DATA = {
    "resposta": "O nível máximo, no fim da enchente.",
    "dica": "É o ponto mais alto.",
    "explicacao": "Preamar é o nível máximo, alcançado ao final da enchente. O mínimo é a baixa-mar, a calmaria é o estofo e a variação é a amplitude.",
-   "emOutrasPalavras": "Preamar: maré no máximo."
+   "emOutrasPalavras": "Preamar: maré no máximo.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
@@ -920,7 +927,8 @@ window.QUIZ_DATA = {
    "resposta": "estofo.",
    "dica": "É o momento de calmaria.",
    "explicacao": "Estofo é a transição entre as marés. Enchente vai da baixa-mar à preamar; vazante, da preamar à baixa-mar.",
-   "emOutrasPalavras": "Estofo: aquela pausa quando a maré vira."
+   "emOutrasPalavras": "Estofo: aquela pausa quando a maré vira.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
@@ -936,7 +944,8 @@ window.QUIZ_DATA = {
    "resposta": "vazando (vazante).",
    "dica": "A água está indo embora.",
    "explicacao": "Vazante é o período da preamar para a baixa-mar. O contrário é a enchente.",
-   "emOutrasPalavras": "A água está baixando: vazante."
+   "emOutrasPalavras": "A água está baixando: vazante.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
@@ -952,7 +961,8 @@ window.QUIZ_DATA = {
    "resposta": "Lua cheia e Lua nova (sizígia).",
    "dica": "É quando Sol e Lua estão alinhados.",
    "explicacao": "Na sizígia (Lua cheia ou nova) as forças de Sol e Lua se somam e a amplitude é máxima (águas vivas). Na quadratura elas concorrem e a amplitude é mínima.",
-   "emOutrasPalavras": "Lua cheia ou nova: o mar sobe e desce mais."
+   "emOutrasPalavras": "Lua cheia ou nova: o mar sobe e desce mais.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
@@ -968,7 +978,8 @@ window.QUIZ_DATA = {
    "resposta": "Encobrir pedras que antes estavam à vista.",
    "dica": "O nível da água muda.",
    "explicacao": "A variação do nível expõe ou encobre perigos submersos. Também acelera águas costeiras, muda a lâmina d'água e dificulta o retorno.",
-   "emOutrasPalavras": "Na maré cheia, a pedra que você via some debaixo d'água."
+   "emOutrasPalavras": "Na maré cheia, a pedra que você via some debaixo d'água.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
@@ -984,7 +995,8 @@ window.QUIZ_DATA = {
    "resposta": "Prever as marés, sobretudo para a navegação.",
    "dica": "É uma previsão.",
    "explicacao": "A tábua de marés traz a previsão de horários e alturas das marés para determinados pontos. É publicada pela Marinha do Brasil.",
-   "emOutrasPalavras": "Uma tabela que diz a que horas o mar vai subir e descer."
+   "emOutrasPalavras": "Uma tabela que diz a que horas o mar vai subir e descer.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
@@ -1420,7 +1432,7 @@ window.QUIZ_DATA = {
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "Qual é a \"regra de ouro\" ao posicionar a vítima na areia?",
    "opcoes": [
     "Deixar a cabeça mais baixa para escorrer a água.",
@@ -1432,11 +1444,12 @@ window.QUIZ_DATA = {
    "resposta": "Manter a cabeça no mesmo nível do tronco.",
    "dica": "Nem cabeça para baixo, nem para cima.",
    "explicacao": "A regra de ouro é manter a cabeça no mesmo nível do tronco. Em praias inclinadas, coloca-se a vítima paralela à água.",
-   "emOutrasPalavras": "Deita reta, com a cabeça na altura do corpo."
+   "emOutrasPalavras": "Deita reta, com a cabeça na altura do corpo.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "Por que não se deve tentar tirar a água do pulmão da vítima?",
    "opcoes": [
     "Porque a água ajuda a proteger o pulmão.",
@@ -1448,11 +1461,12 @@ window.QUIZ_DATA = {
    "resposta": "Porque isso só faz perder tempo no atendimento.",
    "dica": "O tempo é o que importa.",
    "explicacao": "O algoritmo é claro: não perca tempo tentando retirar água do pulmão. A prioridade é a avaliação e a ventilação.",
-   "emOutrasPalavras": "Esquece a água. Vai direto para avaliar e ventilar."
+   "emOutrasPalavras": "Esquece a água. Vai direto para avaliar e ventilar.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "A vítima inconsciente não respira. O que fazer primeiro?",
    "opcoes": [
     "5 ventilações de resgate e checar o pulso carotídeo.",
@@ -1464,11 +1478,12 @@ window.QUIZ_DATA = {
    "resposta": "5 ventilações de resgate e checar o pulso carotídeo.",
    "dica": "No afogamento falta oxigênio.",
    "explicacao": "Na rota inconsciente, desobstrui-se a via aérea e avalia-se a respiração. Sem respiração, fazem-se 5 ventilações iniciais e checa-se o pulso carotídeo.",
-   "emOutrasPalavras": "Não respira? Dá 5 sopros e sente o pulso no pescoço."
+   "emOutrasPalavras": "Não respira? Dá 5 sopros e sente o pulso no pescoço.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "Vítima sem tosse e sem espuma, respirando bem. Qual é a classificação?",
    "opcoes": [
     "Grau 1: repouso e aquecimento.",
@@ -1480,11 +1495,12 @@ window.QUIZ_DATA = {
    "resposta": "Resgate: liberar no local.",
    "dica": "Não há sinal nenhum.",
    "explicacao": "Sem tosse, sem espuma e sem dificuldade respiratória é Resgate: avalia-se e libera-se a vítima no próprio local, sem atendimento médico.",
-   "emOutrasPalavras": "Está bem: libera."
+   "emOutrasPalavras": "Está bem: libera.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "Vítima com tosse, mas sem espuma. Qual é a conduta?",
    "opcoes": [
     "Oxigênio nasal a 5 L/min e observação no hospital por 6 a 24 horas.",
@@ -1496,11 +1512,12 @@ window.QUIZ_DATA = {
    "resposta": "Repouso, aquecimento e calma, sem oxigênio.",
    "dica": "É o Grau 1.",
    "explicacao": "Tosse sem espuma é Grau 1. A conduta é repouso, aquecimento corporal e tranquilização; não precisa de oxigênio nem de hospital.",
-   "emOutrasPalavras": "Só tosse: esquenta, acalma e deixa descansar."
+   "emOutrasPalavras": "Só tosse: esquenta, acalma e deixa descansar.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "Vítima com pouca espuma na boca. Qual é o grau e a conduta?",
    "opcoes": [
     "Grau 1: repouso, sem oxigênio.",
@@ -1512,11 +1529,12 @@ window.QUIZ_DATA = {
    "resposta": "Grau 2: O₂ nasal a 5 L/min e observação.",
    "dica": "Pouca espuma é o primeiro grau com oxigênio.",
    "explicacao": "Pouca espuma é Grau 2: O₂ por cânula nasal a 5 L/min, aquecimento, posição lateral direita e observação hospitalar de 6 a 24 h.",
-   "emOutrasPalavras": "Pouca espuma: oxigênio no nariz e vai para observação."
+   "emOutrasPalavras": "Pouca espuma: oxigênio no nariz e vai para observação.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "O que separa o Grau 3 do Grau 4?",
    "opcoes": [
     "A tosse: presente no 3 e ausente no 4.",
@@ -1528,11 +1546,12 @@ window.QUIZ_DATA = {
    "resposta": "O pulso radial: presente no 3 e ausente no 4.",
    "dica": "Os dois têm muita espuma.",
    "explicacao": "Os dois têm muita espuma. No Grau 3 o pulso radial está presente; no Grau 4 está ausente, o que mostra circulação comprometida.",
-   "emOutrasPalavras": "Muita espuma e sem pulso no punho é mais grave: Grau 4."
+   "emOutrasPalavras": "Muita espuma e sem pulso no punho é mais grave: Grau 4.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "Qual o oxigênio indicado nos Graus 3 e 4?",
    "opcoes": [
     "15 L/min por máscara facial.",
@@ -1544,11 +1563,12 @@ window.QUIZ_DATA = {
    "resposta": "15 L/min por máscara facial.",
    "dica": "É a dose alta da escada.",
    "explicacao": "Graus 3 e 4 recebem O₂ por máscara a 15 L/min. Grau 2 recebe 5 L/min nasal; Resgate e Grau 1, nada.",
-   "emOutrasPalavras": "Muita espuma: máscara no máximo, 15 litros."
+   "emOutrasPalavras": "Muita espuma: máscara no máximo, 15 litros.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "Vítima não respira, mas tem pulso central. O que fazer?",
    "opcoes": [
     "RCP completa com 30 compressões e 2 ventilações.",
@@ -1560,11 +1580,12 @@ window.QUIZ_DATA = {
    "resposta": "Só ventilar, sem compressão torácica (Grau 5).",
    "dica": "O coração ainda está batendo.",
    "explicacao": "Parada respiratória com pulso é Grau 5: uma ventilação a cada 5 ou 6 segundos (10 a 12 por minuto), sem comprimir o tórax. Voltando a respirar, trata-se como Grau 4.",
-   "emOutrasPalavras": "Tem pulso? Só sopra. Não massageia."
+   "emOutrasPalavras": "Tem pulso? Só sopra. Não massageia.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "No Grau 5, qual é o ritmo da ventilação?",
    "opcoes": [
     "1 a cada 2 segundos, cerca de 30 por minuto.",
@@ -1576,11 +1597,12 @@ window.QUIZ_DATA = {
    "resposta": "1 a cada 5 ou 6 segundos.",
    "dica": "Fica em torno de 10 por minuto.",
    "explicacao": "No Grau 5 faz-se 1 ventilação a cada 5 ou 6 segundos, o que dá 10 a 12 por minuto.",
-   "emOutrasPalavras": "Um sopro a cada 5 ou 6 segundos."
+   "emOutrasPalavras": "Um sopro a cada 5 ou 6 segundos.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "Qual a relação compressão e ventilação no Grau 6?",
    "opcoes": [
     "30x2 com 1 socorrista ou 15x2 com 2 socorristas.",
@@ -1592,11 +1614,12 @@ window.QUIZ_DATA = {
    "resposta": "30x2 com 1 socorrista ou 15x2 com 2 socorristas.",
    "dica": "Muda conforme o número de socorristas.",
    "explicacao": "No Grau 6 (PCR) a RCP é imediata: 30x2 com um socorrista ou 15x2 com dois, revezando a cada 2 minutos ou 5 ciclos.",
-   "emOutrasPalavras": "Sozinho: 30 por 2. Em dupla: 15 por 2."
+   "emOutrasPalavras": "Sozinho: 30 por 2. Em dupla: 15 por 2.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "Depois de reanimar com sucesso uma vítima de Grau 6, ela deve ser tratada como:",
    "opcoes": [
     "Resgate.",
@@ -1608,11 +1631,12 @@ window.QUIZ_DATA = {
    "resposta": "Grau 4.",
    "dica": "É o mesmo destino do Grau 5 após voltar a respirar.",
    "explicacao": "Após sucesso na reanimação, a vítima de Grau 6 é tratada como Grau 4: máscara a 15 L/min, PLS e ambulância urgente.",
-   "emOutrasPalavras": "Voltou? Trata como Grau 4, porque ainda está grave."
+   "emOutrasPalavras": "Voltou? Trata como Grau 4, porque ainda está grave.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "Quando não se deve iniciar a RCP no afogado?",
    "opcoes": [
     "Sempre que a vítima estiver sem pulso radial.",
@@ -1624,11 +1648,12 @@ window.QUIZ_DATA = {
    "resposta": "Submersão acima de 1 hora e sinais como rigidez e livores.",
    "dica": "Há sinais evidentes de morte.",
    "explicacao": "Com submersão acima de 1 hora e sinais como rigidez, livores ou putrefação, considera-se óbito: não se inicia RCP e aciona-se o IML.",
-   "emOutrasPalavras": "Muito tempo embaixo d'água e sinais claros de morte: não faz RCP, chama o IML."
+   "emOutrasPalavras": "Muito tempo embaixo d'água e sinais claros de morte: não faz RCP, chama o IML.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "Em qual posição se coloca a vítima de Grau 2, 3 ou 4?",
    "opcoes": [
     "De bruços, com a cabeça para baixo.",
@@ -1640,11 +1665,12 @@ window.QUIZ_DATA = {
    "resposta": "De lado, sobre o lado direito (PLS).",
    "dica": "Facilita drenar fluidos e protege as vias aéreas.",
    "explicacao": "A PLS em decúbito lateral direito é usada nos graus 2, 3, 4 e no 5 após voltar a respirar. Facilita a drenagem de fluidos e protege as vias aéreas.",
-   "emOutrasPalavras": "De lado, virada para a direita."
+   "emOutrasPalavras": "De lado, virada para a direita.",
+   "bizu": true
   },
   {
    "tipo": "escolha",
-   "assunto": "Graus e atendimento",
+   "assunto": "Fluxograma do afogamento",
    "enunciado": "Na vítima consciente, quais sinais definem o grau?",
    "opcoes": [
     "Cor da pele, idade e tempo na água.",
@@ -1656,7 +1682,331 @@ window.QUIZ_DATA = {
    "resposta": "Tosse, quantidade de espuma e pulso radial.",
    "dica": "São sinais fáceis de ver na praia.",
    "explicacao": "Na rota consciente avaliam-se a tosse, a presença e a quantidade de espuma na boca ou nariz e, com muita espuma, o pulso radial.",
-   "emOutrasPalavras": "Olhe a tosse, a espuma e o pulso do punho."
+   "emOutrasPalavras": "Olhe a tosse, a espuma e o pulso do punho.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "O que é a amplitude da maré?",
+   "opcoes": [
+    "A variação do nível entre a maré alta e a baixa.",
+    "A altura da água medida a partir da areia seca.",
+    "O tempo que a maré leva para virar de cheia para baixa.",
+    "A distância que a água avança sobre a praia."
+   ],
+   "correta": 0,
+   "resposta": "A variação do nível entre a maré alta e a baixa.",
+   "dica": "Fala de diferença de nível.",
+   "explicacao": "Amplitude é a variação no nível das marés. A altura é o nível da água em relação ao zero hidrográfico, e o estofo é o período de transição.",
+   "emOutrasPalavras": "É o quanto o mar sobe e desce.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "A partir de qual referência se mede a altura da maré?",
+   "opcoes": [
+    "Do nível médio da areia.",
+    "Da linha da arrebentação.",
+    "Do zero hidrográfico.",
+    "Do topo dos molhes."
+   ],
+   "correta": 2,
+   "resposta": "Do zero hidrográfico.",
+   "dica": "É a mais baixa das baixa-mares registradas.",
+   "explicacao": "A altura da maré é o nível da água em relação ao zero hidrográfico, que é a mais baixa das baixa-mares registradas num período de observação.",
+   "emOutrasPalavras": "O zero é a maré mais baixa já medida no lugar.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "Em quarto crescente e quarto minguante (quadratura), as marés:",
+   "opcoes": [
+    "variam muito, porque as forças do Sol e da Lua se somam.",
+    "param de existir até a Lua cheia seguinte.",
+    "variam pouco, porque as forças do Sol e da Lua concorrem.",
+    "ficam iguais às marés meteorológicas de ressaca."
+   ],
+   "correta": 2,
+   "resposta": "variam pouco, porque as forças do Sol e da Lua concorrem.",
+   "dica": "É o oposto da sizígia.",
+   "explicacao": "Na quadratura Sol e Lua puxam em direções concorrentes e a amplitude é mínima (águas mortas). Na sizígia (Lua cheia e nova) as forças se somam e a amplitude é máxima (águas vivas).",
+   "emOutrasPalavras": "Lua em quarto: o mar sobe e desce pouco.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "Qual o risco de a maré estar enchendo enquanto o banhista está sobre pedras ou num banco de areia?",
+   "opcoes": [
+    "Ficar ilhado ou ter dificuldade para voltar.",
+    "A água ficar mais quente e causar cãibra.",
+    "As ondas ficarem menores e sem força.",
+    "A bandeira mudar sozinha de cor."
+   ],
+   "correta": 0,
+   "resposta": "Ficar ilhado ou ter dificuldade para voltar.",
+   "dica": "Pense na variação do nível da água.",
+   "explicacao": "Entre os riscos das marés estão a variação do nível, que encobre perigos e muda a lâmina d'água, e a dificuldade de transposição (retorno).",
+   "emOutrasPalavras": "A água sobe e o caminho de volta some.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tábua de maré",
+   "enunciado": "Como se lê cada linha da tábua de maré (ex.: \"1259  1.20\")?",
+   "opcoes": [
+    "Dia do mês (12) e minutos de duração da maré (59).",
+    "Altura da onda (12,59 m) e período da série (1,20 s).",
+    "Número do posto (1259) e distância da arrebentação (1,20 km).",
+    "Hora da maré (12:59) e altura da água em metros (1,20 m)."
+   ],
+   "correta": 3,
+   "resposta": "Hora da maré (12:59) e altura da água em metros (1,20 m).",
+   "dica": "São duas colunas: HORA e ALT (m).",
+   "explicacao": "A tábua traz, para cada dia, a hora (horas e minutos, sem separador) e a altura da maré em metros, medida a partir do zero hidrográfico.",
+   "emOutrasPalavras": "Primeiro número é o horário; o segundo é a altura da água.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tábua de maré",
+   "enunciado": "Tábua de maré da Barra de Paranaguá, dia 05/12 (sábado): 00:17 → 1,17 m · 07:51 → 0,54 m · 12:59 → 1,20 m · 18:25 → 0,36 m. Qual é a baixa-mar mais baixa do dia?",
+   "opcoes": [
+    "07:51, com 0,54 m.",
+    "18:25, com 0,36 m.",
+    "00:17, com 1,17 m.",
+    "12:59, com 1,20 m."
+   ],
+   "correta": 1,
+   "resposta": "18:25, com 0,36 m.",
+   "dica": "Procure o menor valor de altura.",
+   "explicacao": "As baixa-mares são os menores valores: 07:51 (0,54 m) e 18:25 (0,36 m). A mais baixa é a das 18:25.",
+   "emOutrasPalavras": "O menor número de altura: 0,36 m, às 18:25.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tábua de maré",
+   "enunciado": "Tábua de maré da Barra de Paranaguá, dia 05/12 (sábado): 00:17 → 1,17 m · 07:51 → 0,54 m · 12:59 → 1,20 m · 18:25 → 0,36 m. Qual é a preamar mais alta do dia?",
+   "opcoes": [
+    "00:17, com 1,17 m.",
+    "12:59, com 1,20 m.",
+    "18:25, com 0,36 m.",
+    "07:51, com 0,54 m."
+   ],
+   "correta": 1,
+   "resposta": "12:59, com 1,20 m.",
+   "dica": "Procure o maior valor de altura.",
+   "explicacao": "As preamares são os maiores valores: 00:17 (1,17 m) e 12:59 (1,20 m). A mais alta é a das 12:59.",
+   "emOutrasPalavras": "O maior número de altura: 1,20 m, às 12:59.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tábua de maré",
+   "enunciado": "Tábua de maré da Barra de Paranaguá, dia 05/12 (sábado): 00:17 → 1,17 m · 07:51 → 0,54 m · 12:59 → 1,20 m · 18:25 → 0,36 m. Entre 07:51 e 12:59, a maré está:",
+   "opcoes": [
+    "vazando (vazante).",
+    "parada (estofo) o tempo todo.",
+    "em ressaca (meteorológica).",
+    "enchendo (enchente)."
+   ],
+   "correta": 3,
+   "resposta": "enchendo (enchente).",
+   "dica": "Ela vai de 0,54 m para 1,20 m.",
+   "explicacao": "Da baixa-mar (07:51, 0,54 m) para a preamar (12:59, 1,20 m) o nível sobe: é o período de enchente.",
+   "emOutrasPalavras": "A água está subindo: maré enchendo.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tábua de maré",
+   "enunciado": "Tábua de maré da Barra de Paranaguá, dia 05/12 (sábado): 00:17 → 1,17 m · 07:51 → 0,54 m · 12:59 → 1,20 m · 18:25 → 0,36 m. Entre 12:59 e 18:25, a maré está:",
+   "opcoes": [
+    "vazando (vazante).",
+    "enchendo (enchente).",
+    "no zero hidrográfico.",
+    "em sizígia."
+   ],
+   "correta": 0,
+   "resposta": "vazando (vazante).",
+   "dica": "Ela vai de 1,20 m para 0,36 m.",
+   "explicacao": "Da preamar (12:59, 1,20 m) para a baixa-mar (18:25, 0,36 m) o nível desce: é o período de vazante.",
+   "emOutrasPalavras": "A água está baixando: maré vazando.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tábua de maré",
+   "enunciado": "Tábua de maré da Barra de Paranaguá, dia 05/12 (sábado): 00:17 → 1,17 m · 07:51 → 0,54 m · 12:59 → 1,20 m · 18:25 → 0,36 m. Qual a amplitude entre a preamar das 12:59 e a baixa-mar das 18:25?",
+   "opcoes": [
+    "1,56 m.",
+    "0,36 m.",
+    "0,84 m.",
+    "1,20 m."
+   ],
+   "correta": 2,
+   "resposta": "0,84 m.",
+   "dica": "Subtraia a menor altura da maior.",
+   "explicacao": "Amplitude é a variação do nível: 1,20 − 0,36 = 0,84 m.",
+   "emOutrasPalavras": "1,20 menos 0,36 dá 0,84 m.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tábua de maré",
+   "enunciado": "Tábua de maré da Barra de Paranaguá, dia 05/12 (sábado): 00:17 → 1,17 m · 07:51 → 0,54 m · 12:59 → 1,20 m · 18:25 → 0,36 m. Por volta das 12:59, quando a maré vira de cheia para vazante, ocorre:",
+   "opcoes": [
+    "a ressaca, com ondas fora do padrão.",
+    "a sizígia, com amplitude máxima.",
+    "o estofo, transição com pouco movimento.",
+    "o zero hidrográfico, nível mínimo."
+   ],
+   "correta": 2,
+   "resposta": "o estofo, transição com pouco movimento.",
+   "dica": "É o momento de calmaria entre as marés.",
+   "explicacao": "O estofo é o período de transição entre as marés, na virada da enchente para a vazante (e vice-versa).",
+   "emOutrasPalavras": "Na virada da maré a água quase para: é o estofo.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tábua de maré",
+   "enunciado": "Na mesma tábua, o dia 03 vai de 0,53 m a 1,07 m e o dia 07 vai de 0,13 m a 1,35 m. O que isso mostra?",
+   "opcoes": [
+    "O dia 07 tem amplitude maior: o mar sobe e desce mais.",
+    "O dia 03 tem amplitude maior: o mar sobe e desce mais.",
+    "Os dois dias têm a mesma amplitude, só muda o horário.",
+    "A tábua está errada, pois a maré não varia entre dias."
+   ],
+   "correta": 0,
+   "resposta": "O dia 07 tem amplitude maior: o mar sobe e desce mais.",
+   "dica": "Calcule a diferença em cada dia.",
+   "explicacao": "Dia 03: 1,07 − 0,53 = 0,54 m. Dia 07: 1,35 − 0,13 = 1,22 m. A amplitude muda ao longo do mês conforme a posição da Lua e do Sol.",
+   "emOutrasPalavras": "No dia 07 a diferença entre alta e baixa é bem maior.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tábua de maré",
+   "enunciado": "No exemplo do Morro do Cristo (Guaratuba), a baixa-mar foi de 0,2 m e a preamar de 1,7 m no mesmo dia. Qual a amplitude e qual o risco?",
+   "opcoes": [
+    "1,9 m; a água fica mais quente e causa câimbras.",
+    "0,2 m; a praia fica sem ondas o dia inteiro.",
+    "1,7 m; as bandeiras precisam ser trocadas de lugar.",
+    "1,5 m; pedras visíveis na baixa-mar ficam encobertas na cheia."
+   ],
+   "correta": 3,
+   "resposta": "1,5 m; pedras visíveis na baixa-mar ficam encobertas na cheia.",
+   "dica": "Compare as duas fotos da aula.",
+   "explicacao": "1,7 − 0,2 = 1,5 m. Na baixa-mar a pedra de referência aparecia; na preamar o GV ficava com água no peito e a pedra sumia. A maré encobre perigos submersos.",
+   "emOutrasPalavras": "A água subiu 1,5 m: a pedra que se via sumiu debaixo d'água.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tábua de maré",
+   "enunciado": "Para que o guarda-vidas consulta a tábua de maré antes do serviço?",
+   "opcoes": [
+    "Para saber a temperatura da água ao longo do dia.",
+    "Para prever horários de cheia e baixa e os riscos de cada um.",
+    "Para calcular a altura das ondas da série.",
+    "Para escolher a cor da bandeira pela hora do dia."
+   ],
+   "correta": 1,
+   "resposta": "Para prever horários de cheia e baixa e os riscos de cada um.",
+   "dica": "A tábua é uma previsão.",
+   "explicacao": "A tábua prevê as marés astronômicas. Conhecer os horários permite antecipar correntes localizadas, perigos encobertos e dificuldade de retorno.",
+   "emOutrasPalavras": "Para saber quando o mar sobe e desce e se preparar.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Fluxograma do afogamento",
+   "enunciado": "Qual é a primeira pergunta do fluxograma do afogamento ao chegar à vítima na areia?",
+   "opcoes": [
+    "\"Você sabe nadar?\"",
+    "\"Você está me ouvindo?\"",
+    "\"Quanto tempo ficou na água?\"",
+    "\"Você bebeu álcool hoje?\""
+   ],
+   "correta": 1,
+   "resposta": "\"Você está me ouvindo?\"",
+   "dica": "Ela divide o fluxograma em dois caminhos.",
+   "explicacao": "Depois de posicionar a vítima (cabeça no nível do tronco), pergunta-se se ela está ouvindo. Sim: avalia tosse e espuma. Não: segue a rota inconsciente.",
+   "emOutrasPalavras": "Primeiro vê se ela responde.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Fluxograma do afogamento",
+   "enunciado": "A vítima responde. Qual é o próximo passo do fluxograma?",
+   "opcoes": [
+    "Fazer 5 ventilações de resgate.",
+    "Checar o pulso carotídeo.",
+    "Iniciar RCP 30x2.",
+    "Verificar tosse e espuma na boca ou nariz."
+   ],
+   "correta": 3,
+   "resposta": "Verificar tosse e espuma na boca ou nariz.",
+   "dica": "É a rota da vítima consciente.",
+   "explicacao": "Na vítima consciente o fluxograma avalia tosse e espuma: sem tosse e sem espuma é Resgate; só tosse, Grau 1; pouca espuma, Grau 2; muita espuma, checa o pulso radial.",
+   "emOutrasPalavras": "Respondeu? Veja se tosse e se tem espuma.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Fluxograma do afogamento",
+   "enunciado": "Vítima consciente com muita espuma. Qual sinal o fluxograma manda verificar em seguida?",
+   "opcoes": [
+    "O pulso radial.",
+    "A temperatura do corpo.",
+    "A pupila dos olhos.",
+    "O tempo de submersão."
+   ],
+   "correta": 0,
+   "resposta": "O pulso radial.",
+   "dica": "Ele separa o Grau 3 do Grau 4.",
+   "explicacao": "Com muita espuma, verifica-se o pulso radial: presente é Grau 3; ausente é Grau 4.",
+   "emOutrasPalavras": "Muita espuma? Sinta o pulso do punho.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Fluxograma do afogamento",
+   "enunciado": "Vítima inconsciente: depois de desobstruir as vias aéreas, o que o fluxograma manda fazer?",
+   "opcoes": [
+    "Comprimir o tórax por 2 minutos.",
+    "Colocar a vítima sentada.",
+    "Ver, ouvir e sentir a respiração.",
+    "Oferecer água para tirar o sal."
+   ],
+   "correta": 2,
+   "resposta": "Ver, ouvir e sentir a respiração.",
+   "dica": "Antes de ventilar, confirme se respira.",
+   "explicacao": "Na rota inconsciente: desobstruir as vias aéreas (atenção a TRM), ver, ouvir e sentir a respiração. Se respira, vai para tosse e espuma; se não, 5 ventilações e pulso carotídeo.",
+   "emOutrasPalavras": "Abre a via aérea e confere se está respirando.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Fluxograma do afogamento",
+   "enunciado": "Depois das 5 ventilações, a vítima tem pulso carotídeo mas não respira. Pelo fluxograma, ela é:",
+   "opcoes": [
+    "Grau 6.",
+    "Grau 4.",
+    "Grau 5.",
+    "Óbito."
+   ],
+   "correta": 2,
+   "resposta": "Grau 5.",
+   "dica": "Tem pulso central, falta só a respiração.",
+   "explicacao": "Com pulso central e sem respiração, é parada respiratória: Grau 5. Sem pulso seria Grau 6 (PCR).",
+   "emOutrasPalavras": "Pulso tem, respiração não: Grau 5.",
+   "bizu": true
   }
  ]
 };
@@ -1700,9 +2050,11 @@ window.QUIZ_DATA = {
   function embaralha(a) {
     a = a.slice();
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    // questões com `bizu` (assunto que o instrutor disse que cai) vêm primeiro, embaralhadas entre si;
     // questões com `origem` (ex.: do instrutor) vão sempre para o fim, na ordem original
     var vem = function (x) { return D.questoes[x] && D.questoes[x].origem; };
-    return a.filter(function (x) { return !vem(x); }).concat(a.filter(vem).sort(function (x, y) { return x - y; }));
+    var biz = function (x) { return D.questoes[x] && D.questoes[x].bizu && !D.questoes[x].origem; };
+    return a.filter(biz).concat(a.filter(function (x) { return !vem(x) && !biz(x); }), a.filter(vem).sort(function (x, y) { return x - y; }));
   }
 
   // ---- comparação de respostas digitadas (sem acento, sem palavras de ligação)
@@ -1909,7 +2261,7 @@ window.QUIZ_DATA = {
     var total = ordem.length, ultima = pos === total - 1;
     var h = '<div class="qgrid' + (resp ? ' resp' : '') + (q.alvo ? '' : ' sem-fig') + '"><section class="qleft">';
     var ICO_DICA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></svg>';
-    h += '<div class="qmeta"><span class="badge' + (q.origem ? ' instrutor' : '') + '"><span>' + esc(q.assunto) + '</span></span>' +
+    h += '<div class="qmeta"><span class="badge' + (q.origem ? ' instrutor' : q.bizu ? ' bizu' : '') + '"><span>' + (q.bizu && !q.origem ? '★ Cai na prova · ' : '') + esc(q.assunto) + '</span></span>' +
       '<button class="dicabtn" type="button" aria-label="Mostrar dica" aria-expanded="' + (dicaAberta[di] ? 'true' : 'false') + '" data-dica="' + di + '">' + ICO_DICA + 'Dica</button></div>' +
       consultaHTML(q);
     if (q.alvo) {

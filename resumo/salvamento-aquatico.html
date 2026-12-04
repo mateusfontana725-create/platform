@@ -34,6 +34,18 @@ p{margin:4px 0}
 .foot{font-size:10px;color:#4d6170;text-align:center;padding:10px 0 0;border-top:1px solid #c9dbe6;margin-top:14px}
 .flag{display:inline-block;width:22px;height:14px;border-radius:2px;vertical-align:-2px;margin-right:6px;border:1px solid rgba(0,0,0,.25)}
 
+.bizubox{border:2px solid #e11d48;background:#fff1f2;color:#881337;border-radius:10px;padding:10px 12px;margin:0 0 14px}
+.sec.bizu{border:2px solid #fda4af;border-radius:12px;padding:10px 12px;background:#fffafa}
+.sec.bizu .sh{background:#ffe4e6;border-left-color:#e11d48;color:#881337}
+.tag{display:inline-block;background:#e11d48;color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 10px;margin:-4px 0 8px}
+.fluxo{display:flex;flex-direction:column;gap:6px;margin:6px 0}
+.fx{border:1px solid #c9dbe6;background:#f4f9fc;border-radius:8px;padding:6px 9px;font-size:12.5px}
+.fx.q{background:#0369a1;color:#fff;border-color:#0369a1;text-align:center;font-weight:700}
+.fx2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ramo{display:flex;flex-direction:column;gap:6px}
+.rt{font-size:11px;font-weight:800;letter-spacing:.06em;color:#0369a1;text-align:center}
+.fx.s0{background:#f1f5f9}.fx.s1{background:#fff8d6}.fx.s2{background:#fde9a8}.fx.s3{background:#fcd3a1}.fx.s4{background:#f9b58c}.fx.s5{background:#f59a8f}.fx.s6{background:#ef6b6b;color:#fff}
+@media (max-width:640px){.fx2{grid-template-columns:1fr}}
 .doc{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.08);color:#16232c}
 .doc .top{border-radius:0}
 .doc .body{padding:16px 22px 8px}
@@ -61,7 +73,120 @@ p{margin:4px 0}
 <div class="bar"></div>
 <div class="body">
 
-<div class="sec"><div class="sh">1. Afogamento: conceito e números</div>
+<div class="bizubox"><b>★ Bizu da prova:</b> o instrutor indicou que caem <b>marés</b>, <b>tábua de maré</b> e o <b>fluxograma do afogamento</b>. Por isso eles vêm primeiro neste resumo e também no começo do quiz.</div>
+
+<div class="sec bizu"><div class="sh">1. Marés</div>
+<span class="tag">★ Bizu · cai na prova</span>
+<ul>
+<li><b>Meteorológicas</b>: causadas pelos ventos e pela pressão atmosférica. São aleatórias e difíceis de prever (ex.: "mar de ressaca").</li>
+<li><b>Astronômicas</b>: causadas pela interação entre Lua, Sol e Terra. São previsíveis, pelas <b>tábuas de maré</b>. Por dia, há <b>2 marés cheias e 2 baixas</b>.</li>
+<li>A atração da Lua e a força centrífuga da rotação do sistema Terra-Lua formam os "bulbos" de maré.</li>
+<li><b>Sizígia</b> (Lua cheia e nova): forças somadas, <b>maior amplitude</b> (águas vivas).</li>
+<li><b>Quadratura</b> (quarto crescente e minguante): forças concorrentes, <b>menor amplitude</b> (águas mortas).</li>
+</ul>
+<h3>Termos</h3>
+<ul>
+<li><b>Preamar</b>: nível máximo, no fim da enchente. <b>Baixa-mar</b>: nível mínimo, no fim da vazante.</li>
+<li><b>Enchente</b>: da baixa-mar para a preamar. <b>Vazante</b>: da preamar para a baixa-mar.</li>
+<li><b>Estofo</b>: transição entre as marés (calmaria).</li>
+<li><b>Amplitude</b>: variação do nível. <b>Altura</b>: nível da água em relação ao <b>zero hidrográfico</b> (a mais baixa das baixa-mares registradas).</li>
+<li><b>Tábua de marés</b>: previsão para pontos de interesse, sobretudo para a navegação (Marinha do Brasil).</li>
+</ul>
+<h3>Riscos ligados às marés</h3>
+<ul><li>Aumento da velocidade das águas, gerando correntes localizadas.</li><li>Variação do nível, expondo ou encobrindo perigos submersos (pedras).</li><li>Variação da lâmina d'água.</li><li>Dificuldade para voltar (transposição).</li></ul>
+<div class="exp tec"><div class="t">Explicação</div><p>A maré astronômica é previsível porque depende das posições relativas de Lua, Sol e Terra. Quando estão alinhados (sizígia) as atrações se somam e a amplitude é máxima; em quadratura elas concorrem e a amplitude cai. A maré meteorológica soma-se a isso de forma imprevisível, como na ressaca.</p></div>
+<div class="exp sim"><div class="t">Em outras palavras</div><p>O mar sobe e desce duas vezes por dia, e dá para saber quando pela tábua. Lua cheia ou nova: sobe e desce mais. Vento forte e ressaca bagunçam tudo e não dá para prever. Pedra que estava à vista na maré baixa some na cheia.</p></div>
+</div>
+
+<div class="sec bizu"><div class="sh">2. Tábua de maré: como ler</div>
+<span class="tag">★ Bizu · cai na prova</span>
+<p>A tábua (Marinha do Brasil) traz, para cada dia, a <b>hora</b> (quatro dígitos, sem separador) e a <b>altura</b> da maré em metros, medida a partir do <b>zero hidrográfico</b>. Os valores altos são as preamares; os baixos, as baixa-mares.</p>
+<h3>Exemplo da aula: Barra de Paranaguá, 05/12 (sábado)</h3>
+<div class="tab-wrap"><table class="tab"><tr><th>Hora</th><th>Altura</th><th>O que é</th></tr>
+<tr><td>0017 → 00:17</td><td>1,17 m</td><td>Preamar</td></tr>
+<tr><td>0751 → 07:51</td><td>0,54 m</td><td>Baixa-mar</td></tr>
+<tr><td>1259 → 12:59</td><td>1,20 m</td><td>Preamar (a mais alta)</td></tr>
+<tr><td>1825 → 18:25</td><td>0,36 m</td><td>Baixa-mar (a mais baixa)</td></tr></table></div>
+<ul>
+<li>De 07:51 a 12:59 a água sobe: <b>enchente</b>. De 12:59 a 18:25 desce: <b>vazante</b>.</li>
+<li>Na virada (perto de 12:59 e de 18:25) ocorre o <b>estofo</b>, a calmaria.</li>
+<li><b>Amplitude</b> entre 12:59 e 18:25: 1,20 − 0,36 = <b>0,84 m</b>.</li>
+<li>A amplitude muda ao longo do mês: no dia 03 vai de 0,53 a 1,07 m; no dia 07, de 0,13 a 1,35 m.</li>
+<li>Exemplo de Guaratuba (Morro do Cristo): baixa-mar de 0,2 m e preamar de 1,7 m no mesmo dia (1,5 m de amplitude). A pedra visível na maré baixa sumiu na cheia, e o GV de 1,9 m ficou com água no peito.</li>
+</ul>
+<div class="exp tec"><div class="t">Explicação</div><p>A tábua prevê a maré astronômica para um ponto de interesse. Com ela o guarda-vidas antecipa os períodos de enchente e vazante, as correntes que se formam na troca e os perigos que a água encobre ou expõe. Ela não prevê a maré meteorológica (ressaca).</p></div>
+<div class="exp sim"><div class="t">Em outras palavras</div><p>Cada linha é "que horas" e "quanto de água". Número grande: maré cheia. Número pequeno: maré baixa. Subindo é enchente, descendo é vazante, e a diferença entre os dois é a amplitude.</p></div>
+</div>
+
+<div class="sec bizu"><div class="sh">3. Fluxograma do afogamento: abordagem e rota inconsciente</div>
+<span class="tag">★ Bizu · cai na prova</span>
+<ul>
+<li><b>Regra de ouro</b>: manter a cabeça da vítima <b>no mesmo nível do tronco</b>.</li>
+<li>Na areia, a vítima fica <b>paralela à água</b>, com a cabeça voltada para a esquerda e o socorrista de costas para o mar.</li>
+<li><b>Não perca tempo tentando tirar água do pulmão.</b></li>
+<li>Primeira pergunta: <b>"Você está me ouvindo?"</b>. Respondeu: rota consciente (tosse e espuma). Não respondeu: rota inconsciente.</li>
+</ul>
+<h3>Rota inconsciente</h3>
+<ol>
+<li>Desobstruir as vias aéreas (atenção a trauma raquimedular, TRM).</li>
+<li>Ver, ouvir e sentir a respiração.</li>
+<li>Se respira: ir para a avaliação de tosse e espuma.</li>
+<li>Se não respira: fazer <b>5 ventilações iniciais de resgate</b> e checar o <b>pulso carotídeo</b>.</li>
+<li>Com pulso: <b>Grau 5</b>. Sem pulso: <b>Grau 6</b>. Submersão longa com sinais de morte: <b>óbito</b>.</li>
+</ol>
+<div class="exp tec"><div class="t">Explicação</div><p>No afogamento a parada é causada pela falta de oxigênio, por isso a ventilação vem antes de tudo: as 5 ventilações iniciais tratam a causa. Tentar retirar água do pulmão só atrasa o atendimento. Cabeça e tronco no mesmo nível evitam vômito e aspiração e facilitam a ventilação.</p></div>
+<div class="exp sim"><div class="t">Em outras palavras</div><p>Deita a pessoa reta, paralela ao mar, e pergunta se ela ouve. Não ouviu e não respira? Dá 5 sopros e sente o pulso no pescoço. Esquece essa história de tirar água da barriga.</p></div>
+</div>
+
+<div class="sec bizu"><div class="sh">4. Graus do afogamento e conduta</div>
+<span class="tag">★ Bizu · cai na prova</span>
+<p>Na vítima consciente, o que define o grau é a <b>tosse</b>, a <b>quantidade de espuma</b> na boca ou nariz e o <b>pulso radial</b>.</p>
+<div class="tab-wrap"><table class="tab"><tr><th>Grau</th><th>Sinais principais</th><th>Conduta</th></tr>
+<tr class="g0"><td>Resgate</td><td>Sem tosse, sem espuma, sem dificuldade para respirar</td><td>Avaliar e liberar no próprio local. Não precisa de atendimento médico.</td></tr>
+<tr class="g1"><td>Grau 1</td><td>Tosse sem espuma</td><td>Repouso, aquecimento e tranquilização. Sem oxigênio e sem hospital.</td></tr>
+<tr class="g2"><td>Grau 2</td><td>Pouca espuma</td><td>O₂ nasal 5 L/min, aquecimento, repouso, PLS lado direito, observação hospitalar de 6 a 24 h.</td></tr>
+<tr class="g3"><td>Grau 3</td><td>Muita espuma, <b>com</b> pulso radial</td><td>O₂ por máscara 15 L/min, PLS (cabeça elevada e alinhada), ambulância urgente, internação em CTI (48 a 96 h).</td></tr>
+<tr class="g4"><td>Grau 4</td><td>Muita espuma, <b>sem</b> pulso radial</td><td>O₂ por máscara 15 L/min, PLS, ambulância urgente. Observar: pode parar de respirar.</td></tr>
+<tr class="g5"><td>Grau 5</td><td>Parada respiratória com pulso central</td><td>Só ventilação: 1 a cada 5 ou 6 segundos (10 a 12 por minuto). <b>Não comprimir o tórax.</b> Voltou a respirar: tratar como Grau 4.</td></tr>
+<tr class="g6"><td>Grau 6</td><td>Parada cardiorrespiratória (PCR)</td><td>RCP imediata: 30x2 (1 socorrista) ou 15x2 (2 socorristas), revezando a cada 2 minutos ou 5 ciclos. Deu certo: tratar como Grau 4.</td></tr>
+<tr class="g7"><td>Óbito</td><td>Submersão acima de 1 hora, rigidez, livores ou putrefação</td><td>Não iniciar RCP. Acionar o IML ou órgão competente.</td></tr></table></div>
+<h3>Oxigênio em escada</h3>
+<p><span class="pill">Resgate e Grau 1: 0 L/min (ar ambiente)</span><span class="pill">Grau 2: 5 L/min, cânula nasal</span><span class="pill">Graus 3 e 4: 15 L/min, máscara facial</span><span class="pill">Grau 5: ventilação manual com O₂</span></p>
+<h3>Posicionamento</h3>
+<ul><li>Abordagem inicial: deitado na areia, <b>paralelo à água</b>.</li><li><b>Posição lateral de segurança (PLS)</b>, decúbito <b>lateral direito</b>, nos graus 2, 3, 4 e 5 (depois de voltar a respirar). Facilita a drenagem de fluidos e protege as vias aéreas.</li></ul>
+<div class="exp tec"><div class="t">Explicação</div><p>A classificação (algoritmo de Szpilman) usa sinais fáceis de ver na praia. A espuma indica água e edema no pulmão: quanto mais espuma, mais grave. A falta de pulso radial mostra que a circulação já foi afetada (Grau 4). No Grau 5 o coração ainda bate, então comprimir o tórax é errado; basta ventilar. O oxigênio aumenta junto com a gravidade.</p></div>
+<div class="exp sim"><div class="t">Em outras palavras</div><p>Sem tosse: libera. Só tosse: esquenta e acalma. Pouca espuma: oxigênio no nariz. Muita espuma: máscara com 15 L, e se não tiver pulso no punho é ainda pior. Não respira mas tem pulso: só sopra, não massageia. Sem pulso: RCP. Muito tempo embaixo d'água e sinais de morte: não começa a RCP.</p></div>
+</div>
+
+<div class="sec bizu"><div class="sh">5. Fluxograma do afogamento (resumo visual)</div>
+<span class="tag">★ Bizu · cai na prova</span>
+<div class="fluxo">
+<div class="fx">Abordagem na areia: vítima paralela à água, <b>cabeça no nível do tronco</b></div>
+<div class="fx q">"Você está me ouvindo?"</div>
+<div class="fx2">
+<div class="ramo"><div class="rt">SIM · consciente</div>
+<div class="fx">Tosse ou espuma?</div>
+<div class="fx s0">Sem tosse e sem espuma → <b>Resgate</b>: libera no local</div>
+<div class="fx s1">Tosse sem espuma → <b>Grau 1</b>: repouso, aquecer, sem O₂</div>
+<div class="fx s2">Pouca espuma → <b>Grau 2</b>: O₂ nasal 5 L/min, PLS, observação</div>
+<div class="fx">Muita espuma → pulso radial?</div>
+<div class="fx s3">Com pulso → <b>Grau 3</b>: máscara 15 L/min, CTI</div>
+<div class="fx s4">Sem pulso → <b>Grau 4</b>: máscara 15 L/min, ambulância urgente</div>
+</div>
+<div class="ramo"><div class="rt">NÃO · inconsciente</div>
+<div class="fx">Submersão &gt; 1 h e rigidez, livores ou putrefação? → <b>Óbito</b>: não fazer RCP, acionar IML</div>
+<div class="fx">Desobstruir vias aéreas (TRM) · ver, ouvir e sentir</div>
+<div class="fx">Respira? Sim → volta para tosse e espuma</div>
+<div class="fx">Não respira → <b>5 ventilações</b> e pulso carotídeo</div>
+<div class="fx s5">Com pulso → <b>Grau 5</b>: só ventilar, 1 a cada 5 ou 6 s</div>
+<div class="fx s6">Sem pulso → <b>Grau 6</b>: RCP 30x2 ou 15x2</div>
+<div class="fx">Voltou (Grau 5 ou 6) → tratar como <b>Grau 4</b></div>
+</div></div></div>
+<div class="exp tec"><div class="t">Explicação</div><p>O fluxograma (Szpilman) usa sinais que se veem na praia: resposta, respiração, pulso, tosse e quantidade de espuma. Cada grau tem uma conduta, e o oxigênio aumenta com a gravidade. Quem é reanimado segue como Grau 4, porque continua com risco de parar de novo.</p></div>
+<div class="exp sim"><div class="t">Em outras palavras</div><p>Pergunta se ouve. Ouve: olha tosse e espuma. Não ouve: abre a via aérea, vê se respira, dá 5 sopros e sente o pulso. Tem pulso: só sopra. Não tem: RCP.</p></div>
+</div>
+
+<div class="sec"><div class="sh">6. Afogamento: conceito e números</div>
 <p><b>Afogamento</b> é a aspiração de líquido não corporal causada por <b>imersão</b> (face na água) ou <b>submersão</b> (abaixo da linha da água). Definição da OMS (2002).</p>
 <h3>O inimigo silencioso</h3>
 <ul>
@@ -79,7 +204,7 @@ p{margin:4px 0}
 <div class="exp sim"><div class="t">Em outras palavras</div><p>Afogar é engolir água para dentro do pulmão depois de ficar com o rosto na água. Morre muita gente, muita criança pequena, e quase sempre dava para evitar. Primeiro evita, depois reconhece, dá algo que boie, tira da água e cuida.</p></div>
 </div>
 
-<div class="sec"><div class="sh">2. Situação de risco e situação de afogamento</div>
+<div class="sec"><div class="sh">7. Situação de risco e situação de afogamento</div>
 <p>Há dois tipos de vítima: as que têm <b>dificuldade de voltar a um local seguro</b> e as que já estão se afogando, <b>ativas ou passivas</b>.</p>
 <div class="tab-wrap"><table class="tab"><tr><th>Indicador</th><th>Nadador cansado (risco)</th><th>Afogamento ativo (luta)</th><th>Afogamento secundário (atípico)</th></tr>
 <tr><td>Posição na água</td><td>Inclinada, tentando nadar</td><td>Totalmente vertical</td><td>Variável, geralmente súbita</td></tr>
@@ -100,7 +225,7 @@ p{margin:4px 0}
 <div class="exp sim"><div class="t">Em outras palavras</div><p>Quem está se afogando de verdade não grita socorro. Fica em pé na água, cabeça para trás, batendo os braços para baixo, e em silêncio. Quem acena e grita ainda está "bem": é o cansado, tira logo antes de piorar.</p></div>
 </div>
 
-<div class="sec"><div class="sh">3. Reconhecimento na água</div>
+<div class="sec"><div class="sh">8. Reconhecimento na água</div>
 <p>Sinais de que um banhista está em apuros:</p>
 <ul>
 <li><b>Braçada baixa</b>: cotovelos dentro da água e cabeça para fora.</li>
@@ -115,7 +240,7 @@ p{margin:4px 0}
 <div class="exp sim"><div class="t">Em outras palavras</div><p>Fique de olho em quem nada "em pé", leva onda na cabeça sem mergulhar, está com o cabelo na cara ou está nadando contra a correnteza sem sair do lugar.</p></div>
 </div>
 
-<div class="sec"><div class="sh">4. Varredura visual e vigilância</div>
+<div class="sec"><div class="sh">9. Varredura visual e vigilância</div>
 <h3>Estratégias de varredura</h3>
 <ul>
 <li><b>Padrão carta</b>: varrer a área como quem lê uma carta, da esquerda para a direita e de cima para baixo (do ponto mais distante para o mais próximo da areia).</li>
@@ -140,29 +265,7 @@ p{margin:4px 0}
 <div class="exp sim"><div class="t">Em outras palavras</div><p>Guarda-vidas bom é o que vê primeiro. Olhe tudo com método, conte as pessoas, siga quem mergulhou e fique de olho nos lugares perigosos. Quando a visão falha, a força chega tarde.</p></div>
 </div>
 
-<div class="sec"><div class="sh">5. Marés</div>
-<ul>
-<li><b>Meteorológicas</b>: causadas pelos ventos e pela pressão atmosférica. São aleatórias e difíceis de prever (ex.: "mar de ressaca").</li>
-<li><b>Astronômicas</b>: causadas pela interação entre Lua, Sol e Terra. São previsíveis, pelas <b>tábuas de maré</b>. Por dia, há <b>2 marés cheias e 2 baixas</b>.</li>
-<li>A atração da Lua e a força centrífuga da rotação do sistema Terra-Lua formam os "bulbos" de maré.</li>
-<li><b>Sizígia</b> (Lua cheia e nova): forças somadas, <b>maior amplitude</b> (águas vivas).</li>
-<li><b>Quadratura</b> (quarto crescente e minguante): forças concorrentes, <b>menor amplitude</b> (águas mortas).</li>
-</ul>
-<h3>Termos</h3>
-<ul>
-<li><b>Preamar</b>: nível máximo, no fim da enchente. <b>Baixa-mar</b>: nível mínimo, no fim da vazante.</li>
-<li><b>Enchente</b>: da baixa-mar para a preamar. <b>Vazante</b>: da preamar para a baixa-mar.</li>
-<li><b>Estofo</b>: transição entre as marés (calmaria).</li>
-<li><b>Amplitude</b>: variação do nível. <b>Altura</b>: nível da água em relação ao <b>zero hidrográfico</b> (a mais baixa das baixa-mares registradas).</li>
-<li><b>Tábua de marés</b>: previsão para pontos de interesse, sobretudo para a navegação (Marinha do Brasil).</li>
-</ul>
-<h3>Riscos ligados às marés</h3>
-<ul><li>Aumento da velocidade das águas, gerando correntes localizadas.</li><li>Variação do nível, expondo ou encobrindo perigos submersos (pedras).</li><li>Variação da lâmina d'água.</li><li>Dificuldade para voltar (transposição).</li></ul>
-<div class="exp tec"><div class="t">Explicação</div><p>A maré astronômica é previsível porque depende das posições relativas de Lua, Sol e Terra. Quando estão alinhados (sizígia) as atrações se somam e a amplitude é máxima; em quadratura elas concorrem e a amplitude cai. A maré meteorológica soma-se a isso de forma imprevisível, como na ressaca.</p></div>
-<div class="exp sim"><div class="t">Em outras palavras</div><p>O mar sobe e desce duas vezes por dia, e dá para saber quando pela tábua. Lua cheia ou nova: sobe e desce mais. Vento forte e ressaca bagunçam tudo e não dá para prever. Pedra que estava à vista na maré baixa some na cheia.</p></div>
-</div>
-
-<div class="sec"><div class="sh">6. Ondas</div>
+<div class="sec"><div class="sh">10. Ondas</div>
 <ul>
 <li><b>Formação</b>: o vento transfere energia para a água. O tamanho depende da intensidade e da duração do vento e da área sob sua influência (<b>pista de vento</b>).</li>
 <li><b>Zona de arrebentação</b>: a onda "sente o fundo" quando a profundidade é igual à <b>metade do comprimento de onda</b>. A base sofre atrito, o topo segue mais rápido, a onda empina e quebra, dissipando energia.</li>
@@ -181,7 +284,7 @@ p{margin:4px 0}
 <div class="exp sim"><div class="t">Em outras palavras</div><p>Vento faz a onda. Quando chega no raso, ela tropeça no fundo e quebra. Para passar, mergulhe fundo e aproveite a calmaria entre uma série e outra.</p></div>
 </div>
 
-<div class="sec"><div class="sh">7. Correntes</div>
+<div class="sec"><div class="sh">11. Correntes</div>
 <ul>
 <li><b>Oceânicas</b>: interação do oceano com os ventos predominantes; importam em buscas em alto-mar.</li>
 <li><b>Deriva litorânea</b>: as ondas chegam oblíquas e criam um fluxo <b>paralelo à praia</b>. No Paraná, a ondulação vem do Sul e a deriva costuma ir para o <b>Norte</b>.</li>
@@ -201,7 +304,7 @@ p{margin:4px 0}
 <div class="exp sim"><div class="t">Em outras palavras</div><p>A "vala" é aquele pedaço de mar mais escuro e sem espuma entre as ondas. Ela puxa para fora. Não brigue com ela: nade de lado, paralelo à areia, e depois volte onde as ondas estão quebrando.</p></div>
 </div>
 
-<div class="sec"><div class="sh">8. Fundo, praias e outros perigos</div>
+<div class="sec"><div class="sh">12. Fundo, praias e outros perigos</div>
 <h3>Armadilhas do fundo</h3>
 <ul>
 <li><b>Cavas ou valões</b>: depressões escavadas <b>paralelas à areia</b> (a corrente de retorno é perpendicular). Criam degraus entre a praia e o banco de areia.</li>
@@ -223,7 +326,7 @@ p{margin:4px 0}
 <div class="exp sim"><div class="t">Em outras palavras</div><p>Praia rasa tem muita vala; praia de tombo machuca pescoço; a do meio muda toda hora. No raso pode ter buraco. Viu raio, tira todo mundo da água e manda se abrigar.</p></div>
 </div>
 
-<div class="sec"><div class="sh">9. Sinais e símbolos</div>
+<div class="sec"><div class="sh">13. Sinais e símbolos</div>
 <h3>Sinais terra-mar (do posto para quem está na água)</h3>
 <ul><li><b>Atenção</b>: braço estendido para cima.</li><li><b>Compreendido</b>: mão sobre a cabeça.</li><li><b>Apoio em terra/areia</b> e <b>apoio na água</b>: feitos com as nadadeiras, indicando onde o apoio é necessário.</li></ul>
 <h3>Sinais mar-terra (de quem está na água para o posto)</h3>
@@ -243,45 +346,7 @@ p{margin:4px 0}
 <div class="exp sim"><div class="t">Em outras palavras</div><p>Braços em X na água: sumiu a vítima. Apito longo: tem resgate rolando. Bandeira vermelha e amarela: nade entre elas. Preta: não tem guarda-vidas ali.</p></div>
 </div>
 
-<div class="sec"><div class="sh">10. Suporte básico de vida: abordagem inicial</div>
-<ul>
-<li><b>Regra de ouro</b>: manter a cabeça da vítima <b>no mesmo nível do tronco</b>.</li>
-<li>Na areia, a vítima fica <b>paralela à água</b>, com a cabeça voltada para a esquerda e o socorrista de costas para o mar.</li>
-<li><b>Não perca tempo tentando tirar água do pulmão.</b></li>
-<li>Primeira pergunta: <b>"Você está me ouvindo?"</b>. Respondeu: rota consciente (tosse e espuma). Não respondeu: rota inconsciente.</li>
-</ul>
-<h3>Rota inconsciente</h3>
-<ol>
-<li>Desobstruir as vias aéreas (atenção a trauma raquimedular, TRM).</li>
-<li>Ver, ouvir e sentir a respiração.</li>
-<li>Se respira: ir para a avaliação de tosse e espuma.</li>
-<li>Se não respira: fazer <b>5 ventilações iniciais de resgate</b> e checar o <b>pulso carotídeo</b>.</li>
-<li>Com pulso: <b>Grau 5</b>. Sem pulso: <b>Grau 6</b>. Submersão longa com sinais de morte: <b>óbito</b>.</li>
-</ol>
-<div class="exp tec"><div class="t">Explicação</div><p>No afogamento a parada é causada pela falta de oxigênio, por isso a ventilação vem antes de tudo: as 5 ventilações iniciais tratam a causa. Tentar retirar água do pulmão só atrasa o atendimento. Cabeça e tronco no mesmo nível evitam vômito e aspiração e facilitam a ventilação.</p></div>
-<div class="exp sim"><div class="t">Em outras palavras</div><p>Deita a pessoa reta, paralela ao mar, e pergunta se ela ouve. Não ouviu e não respira? Dá 5 sopros e sente o pulso no pescoço. Esquece essa história de tirar água da barriga.</p></div>
-</div>
-
-<div class="sec"><div class="sh">11. Classificação dos graus e conduta</div>
-<p>Na vítima consciente, o que define o grau é a <b>tosse</b>, a <b>quantidade de espuma</b> na boca ou nariz e o <b>pulso radial</b>.</p>
-<div class="tab-wrap"><table class="tab"><tr><th>Grau</th><th>Sinais principais</th><th>Conduta</th></tr>
-<tr class="g0"><td>Resgate</td><td>Sem tosse, sem espuma, sem dificuldade para respirar</td><td>Avaliar e liberar no próprio local. Não precisa de atendimento médico.</td></tr>
-<tr class="g1"><td>Grau 1</td><td>Tosse sem espuma</td><td>Repouso, aquecimento e tranquilização. Sem oxigênio e sem hospital.</td></tr>
-<tr class="g2"><td>Grau 2</td><td>Pouca espuma</td><td>O₂ nasal 5 L/min, aquecimento, repouso, PLS lado direito, observação hospitalar de 6 a 24 h.</td></tr>
-<tr class="g3"><td>Grau 3</td><td>Muita espuma, <b>com</b> pulso radial</td><td>O₂ por máscara 15 L/min, PLS (cabeça elevada e alinhada), ambulância urgente, internação em CTI (48 a 96 h).</td></tr>
-<tr class="g4"><td>Grau 4</td><td>Muita espuma, <b>sem</b> pulso radial</td><td>O₂ por máscara 15 L/min, PLS, ambulância urgente. Observar: pode parar de respirar.</td></tr>
-<tr class="g5"><td>Grau 5</td><td>Parada respiratória com pulso central</td><td>Só ventilação: 1 a cada 5 ou 6 segundos (10 a 12 por minuto). <b>Não comprimir o tórax.</b> Voltou a respirar: tratar como Grau 4.</td></tr>
-<tr class="g6"><td>Grau 6</td><td>Parada cardiorrespiratória (PCR)</td><td>RCP imediata: 30x2 (1 socorrista) ou 15x2 (2 socorristas), revezando a cada 2 minutos ou 5 ciclos. Deu certo: tratar como Grau 4.</td></tr>
-<tr class="g7"><td>Óbito</td><td>Submersão acima de 1 hora, rigidez, livores ou putrefação</td><td>Não iniciar RCP. Acionar o IML ou órgão competente.</td></tr></table></div>
-<h3>Oxigênio em escada</h3>
-<p><span class="pill">Resgate e Grau 1: 0 L/min (ar ambiente)</span><span class="pill">Grau 2: 5 L/min, cânula nasal</span><span class="pill">Graus 3 e 4: 15 L/min, máscara facial</span><span class="pill">Grau 5: ventilação manual com O₂</span></p>
-<h3>Posicionamento</h3>
-<ul><li>Abordagem inicial: deitado na areia, <b>paralelo à água</b>.</li><li><b>Posição lateral de segurança (PLS)</b>, decúbito <b>lateral direito</b>, nos graus 2, 3, 4 e 5 (depois de voltar a respirar). Facilita a drenagem de fluidos e protege as vias aéreas.</li></ul>
-<div class="exp tec"><div class="t">Explicação</div><p>A classificação (algoritmo de Szpilman) usa sinais fáceis de ver na praia. A espuma indica água e edema no pulmão: quanto mais espuma, mais grave. A falta de pulso radial mostra que a circulação já foi afetada (Grau 4). No Grau 5 o coração ainda bate, então comprimir o tórax é errado; basta ventilar. O oxigênio aumenta junto com a gravidade.</p></div>
-<div class="exp sim"><div class="t">Em outras palavras</div><p>Sem tosse: libera. Só tosse: esquenta e acalma. Pouca espuma: oxigênio no nariz. Muita espuma: máscara com 15 L, e se não tiver pulso no punho é ainda pior. Não respira mas tem pulso: só sopra, não massageia. Sem pulso: RCP. Muito tempo embaixo d'água e sinais de morte: não começa a RCP.</p></div>
-</div>
-
-<div class="sec"><div class="sh">12. Práticas do curso</div>
+<div class="sec"><div class="sh">14. Práticas do curso</div>
 <ul><li>Piscina: apneia estática, flutuação, canivete, descida no poço, nado de aproximação, nado lateral com e sem nadadeira, nado submerso (apneia dinâmica), judô aquático, abordagem e reboque.</li><li>Represa: travessia e salvamento sem arrebentação.</li><li>Litoral: práticas no mar.</li></ul>
 <p class="small">"Ensinar a salvar é tão nobre quanto salvar."</p>
 <div class="exp tec"><div class="t">Explicação</div><p>As práticas seguem a sequência real do salvamento: preparo na água (apneia e flutuação), chegada à vítima (nado de aproximação e canivete), contato seguro (abordagem e judô aquático) e retirada (reboque).</p></div>

@@ -214,6 +214,9 @@ body.modo-quiz .wrap{padding:0;max-width:none;margin:0}
 .badge::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:2px;background:var(--cor,var(--brand))}
 .badge.instrutor{color:#7a4a00;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:999px;padding:3px 10px;letter-spacing:.03em}
 .badge.instrutor::before{display:none}
+.badge.bizu{color:#9f1239;background:#ffe4e6;border:1px solid #fda4af;border-radius:999px;padding:3px 10px;letter-spacing:.03em}
+.badge.bizu::before{display:none}
+@media (prefers-color-scheme:dark){.badge.bizu{color:#fecdd3;background:#4c0519;border-color:#9f1239}}
 @media (prefers-color-scheme:dark){.badge.instrutor{color:var(--accent)}}
 .badge span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dicabtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);
@@ -1909,9 +1912,11 @@ window.QUIZ_DATA = {
   function embaralha(a) {
     a = a.slice();
     for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    // questões com `bizu` (assunto que o instrutor disse que cai) vêm primeiro, embaralhadas entre si;
     // questões com `origem` (ex.: do instrutor) vão sempre para o fim, na ordem original
     var vem = function (x) { return D.questoes[x] && D.questoes[x].origem; };
-    return a.filter(function (x) { return !vem(x); }).concat(a.filter(vem).sort(function (x, y) { return x - y; }));
+    var biz = function (x) { return D.questoes[x] && D.questoes[x].bizu && !D.questoes[x].origem; };
+    return a.filter(biz).concat(a.filter(function (x) { return !vem(x) && !biz(x); }), a.filter(vem).sort(function (x, y) { return x - y; }));
   }
 
   // ---- comparação de respostas digitadas (sem acento, sem palavras de ligação)
@@ -2118,7 +2123,7 @@ window.QUIZ_DATA = {
     var total = ordem.length, ultima = pos === total - 1;
     var h = '<div class="qgrid' + (resp ? ' resp' : '') + (q.alvo ? '' : ' sem-fig') + '"><section class="qleft">';
     var ICO_DICA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></svg>';
-    h += '<div class="qmeta"><span class="badge' + (q.origem ? ' instrutor' : '') + '"><span>' + esc(q.assunto) + '</span></span>' +
+    h += '<div class="qmeta"><span class="badge' + (q.origem ? ' instrutor' : q.bizu ? ' bizu' : '') + '"><span>' + (q.bizu && !q.origem ? '★ Cai na prova · ' : '') + esc(q.assunto) + '</span></span>' +
       '<button class="dicabtn" type="button" aria-label="Mostrar dica" aria-expanded="' + (dicaAberta[di] ? 'true' : 'false') + '" data-dica="' + di + '">' + ICO_DICA + 'Dica</button></div>' +
       consultaHTML(q);
     if (q.alvo) {
