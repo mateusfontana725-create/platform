@@ -1010,7 +1010,7 @@ window.QUIZ_DATA = {
   },
   {
    "tipo": "escolha",
-   "assunto": "Fluxograma do afogamento",
+   "assunto": "Graus do afogamento",
    "enunciado": "Vítima sem tosse e sem espuma, respirando bem. Qual é a classificação?",
    "opcoes": [
     "Grau 1: repouso e aquecimento.",
@@ -1027,7 +1027,7 @@ window.QUIZ_DATA = {
   },
   {
    "tipo": "escolha",
-   "assunto": "Fluxograma do afogamento",
+   "assunto": "Graus do afogamento",
    "enunciado": "Vítima com tosse, mas sem espuma. Qual é a conduta?",
    "opcoes": [
     "Oxigênio nasal a 5 L/min e observação no hospital por 6 a 24 horas.",
@@ -1044,7 +1044,7 @@ window.QUIZ_DATA = {
   },
   {
    "tipo": "escolha",
-   "assunto": "Fluxograma do afogamento",
+   "assunto": "Graus do afogamento",
    "enunciado": "Vítima com pouca espuma na boca. Qual é o grau e a conduta?",
    "opcoes": [
     "Grau 1: repouso, sem oxigênio.",
@@ -1061,7 +1061,7 @@ window.QUIZ_DATA = {
   },
   {
    "tipo": "escolha",
-   "assunto": "Fluxograma do afogamento",
+   "assunto": "Graus do afogamento",
    "enunciado": "O que separa o Grau 3 do Grau 4?",
    "opcoes": [
     "A tosse: presente no 3 e ausente no 4.",
@@ -1078,7 +1078,7 @@ window.QUIZ_DATA = {
   },
   {
    "tipo": "escolha",
-   "assunto": "Fluxograma do afogamento",
+   "assunto": "Graus do afogamento",
    "enunciado": "Qual o oxigênio indicado nos Graus 3 e 4?",
    "opcoes": [
     "15 L/min por máscara facial.",
@@ -1095,7 +1095,7 @@ window.QUIZ_DATA = {
   },
   {
    "tipo": "escolha",
-   "assunto": "Fluxograma do afogamento",
+   "assunto": "Graus do afogamento",
    "enunciado": "Vítima não respira, mas tem pulso central. O que fazer?",
    "opcoes": [
     "RCP completa com 30 compressões e 2 ventilações.",
@@ -1112,7 +1112,7 @@ window.QUIZ_DATA = {
   },
   {
    "tipo": "escolha",
-   "assunto": "Fluxograma do afogamento",
+   "assunto": "Graus do afogamento",
    "enunciado": "No Grau 5, qual é o ritmo da ventilação?",
    "opcoes": [
     "1 a cada 2 segundos, cerca de 30 por minuto.",
@@ -1129,7 +1129,7 @@ window.QUIZ_DATA = {
   },
   {
    "tipo": "escolha",
-   "assunto": "Fluxograma do afogamento",
+   "assunto": "Graus do afogamento",
    "enunciado": "Qual a relação compressão e ventilação no Grau 6?",
    "opcoes": [
     "30x2 com 1 socorrista ou 15x2 com 2 socorristas.",
@@ -1146,7 +1146,7 @@ window.QUIZ_DATA = {
   },
   {
    "tipo": "escolha",
-   "assunto": "Fluxograma do afogamento",
+   "assunto": "Graus do afogamento",
    "enunciado": "Depois de reanimar com sucesso uma vítima de Grau 6, ela deve ser tratada como:",
    "opcoes": [
     "Resgate.",
@@ -1163,7 +1163,7 @@ window.QUIZ_DATA = {
   },
   {
    "tipo": "escolha",
-   "assunto": "Fluxograma do afogamento",
+   "assunto": "Graus do afogamento",
    "enunciado": "Quando não se deve iniciar a RCP no afogado?",
    "opcoes": [
     "Sempre que a vítima estiver sem pulso radial.",
@@ -1180,7 +1180,7 @@ window.QUIZ_DATA = {
   },
   {
    "tipo": "escolha",
-   "assunto": "Fluxograma do afogamento",
+   "assunto": "Graus do afogamento",
    "enunciado": "Em qual posição se coloca a vítima de Grau 2, 3 ou 4?",
    "opcoes": [
     "De bruços, com a cabeça para baixo.",
@@ -1197,7 +1197,7 @@ window.QUIZ_DATA = {
   },
   {
    "tipo": "escolha",
-   "assunto": "Fluxograma do afogamento",
+   "assunto": "Graus do afogamento",
    "enunciado": "Na vítima consciente, quais sinais definem o grau?",
    "opcoes": [
     "Cor da pele, idade e tempo na água.",
@@ -1533,6 +1533,23 @@ window.QUIZ_DATA = {
    "dica": "Tem pulso central, falta só a respiração.",
    "explicacao": "Com pulso central e sem respiração, é parada respiratória: Grau 5. Sem pulso seria Grau 6 (PCR).",
    "emOutrasPalavras": "Pulso tem, respiração não: Grau 5.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Marés",
+   "enunciado": "As marés de sizígia também são chamadas de:",
+   "opcoes": [
+    "águas vivas, com a maior amplitude do mês.",
+    "águas mortas, com a menor amplitude do mês.",
+    "marés de ressaca, causadas pelo vento.",
+    "estofo, a calmaria entre duas marés."
+   ],
+   "correta": 0,
+   "resposta": "águas vivas, com a maior amplitude do mês.",
+   "dica": "Acontecem na Lua cheia e na Lua nova.",
+   "explicacao": "Na sizígia Sol, Lua e Terra estão alinhados e as atrações se somam: amplitude máxima, as águas vivas. Na quadratura (quartos crescente e minguante) as forças concorrem: amplitude mínima, as águas mortas.",
+   "emOutrasPalavras": "Sizígia = águas vivas: o mar sobe e desce mais.",
    "bizu": true
   }
  ]
