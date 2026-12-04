@@ -38,14 +38,35 @@ p{margin:4px 0}
 .sec.bizu{border:2px solid #fda4af;border-radius:12px;padding:10px 12px;background:#fffafa}
 .sec.bizu .sh{background:#ffe4e6;border-left-color:#e11d48;color:#881337}
 .tag{display:inline-block;background:#e11d48;color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 10px;margin:-4px 0 8px}
-.fluxo{display:flex;flex-direction:column;gap:6px;margin:6px 0}
-.fx{border:1px solid #c9dbe6;background:#f4f9fc;border-radius:8px;padding:6px 9px;font-size:12.5px}
-.fx.q{background:#0369a1;color:#fff;border-color:#0369a1;text-align:center;font-weight:700}
-.fx2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.ramo{display:flex;flex-direction:column;gap:6px}
-.rt{font-size:11px;font-weight:800;letter-spacing:.06em;color:#0369a1;text-align:center}
-.fx.s0{background:#f1f5f9}.fx.s1{background:#fff8d6}.fx.s2{background:#fde9a8}.fx.s3{background:#fcd3a1}.fx.s4{background:#f9b58c}.fx.s5{background:#f59a8f}.fx.s6{background:#ef6b6b;color:#fff}
-@media (max-width:640px){.fx2{grid-template-columns:1fr}}
+.fc{display:flex;flex-direction:column;align-items:center;margin:8px 0 4px;font-size:12.5px;line-height:1.35}
+.fc-n{border:1.5px solid #8fb6cf;background:#f4f9fc;border-radius:8px;padding:7px 10px;text-align:center;width:100%;box-sizing:border-box}
+.fc-n.ini{background:#e0f2fe;border-color:#0369a1;max-width:520px}
+.fc-n.fim{border-color:#e11d48;background:#fff1f2}
+.fc-d{position:relative;align-self:center;max-width:280px;width:100%;margin:2px 0}
+.fc-d span{display:block;background:#fef3c7;border:2px solid #d97706;color:#78350f;font-weight:700;text-align:center;padding:9px 14px;clip-path:polygon(9% 0,91% 0,100% 50%,91% 100%,9% 100%,0 50%)}
+.fc-d.mini{max-width:180px}
+.fc-a{position:relative;display:flex;flex-direction:column;align-items:center;min-height:22px;padding:2px 0 8px}
+.fc-a::before{content:"";position:absolute;top:0;bottom:6px;left:50%;border-left:2px solid #64748b}
+.fc-a::after{content:"";position:absolute;bottom:0;left:50%;transform:translateX(-50%);border:6px solid transparent;border-top:7px solid #64748b;border-bottom:0}
+.fc-a b{position:relative;z-index:1;font-size:10.5px;letter-spacing:.05em;border-radius:999px;padding:1px 8px;margin-top:2px}
+.fc-a b.sim{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.fc-a b.nao{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5}
+.fc-ramos{display:grid;grid-template-columns:1fr 1fr;gap:16px;width:100%;margin-top:2px}
+.fc-ramo{display:flex;flex-direction:column;align-items:stretch;border-top:2px solid #64748b;padding-top:0}
+.fc-ramo>.fc-a:first-child{padding-top:4px}
+.fc-saidas{display:flex;flex-direction:column;gap:8px}
+.fc-s{display:flex;flex-direction:column;gap:3px;border-left:3px solid #94a3b8;padding-left:8px}
+.fc-s>i,.fc-par i,.fc-lado>i{font-style:normal;font-size:11px;font-weight:700;color:#475569}
+.fc-s>i::after,.fc-lado>i::after{content:" →"}
+.fc-par{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:4px}
+.fc-par>div{display:flex;flex-direction:column;gap:3px;align-items:center}
+.fc-par i{border-radius:999px;padding:0 8px}
+.fc-par>div:first-child i{background:#dcfce7;color:#166534}.fc-par>div:last-child i{background:#fee2e2;color:#991b1b}
+.fc-lado{display:flex;align-items:center;gap:6px;margin:4px 0 0;padding:4px 6px;border:1px dashed #cbd5e1;border-radius:8px}
+.fc-lado>i{white-space:nowrap;color:#166534}
+.fc-lado .fc-n{text-align:left}
+.fc .g0{background:#f1f5f9}.fc .g1{background:#fff8d6}.fc .g2{background:#fde9a8}.fc .g3{background:#fcd3a1}.fc .g4{background:#f9b58c}.fc .g5{background:#f59a8f}.fc .g6{background:#ef6b6b;color:#fff;border-color:#dc2626}.fc .g7{background:#6b7280;color:#fff;border-color:#4b5563}
+@media (max-width:700px){.fc-ramos{grid-template-columns:1fr;gap:4px}.fc-ramo+.fc-ramo{margin-top:14px}}
 .doc{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.08);color:#16232c}
 .doc .top{border-radius:0}
 .doc .body{padding:16px 22px 8px}
@@ -168,28 +189,50 @@ p{margin:4px 0}
 
 <div class="sec bizu"><div class="sh">5. Fluxograma do afogamento (resumo visual)</div>
 <span class="tag">★ Bizu · cai na prova</span>
-<div class="fluxo">
-<div class="fx">Abordagem na areia: vítima paralela à água, <b>cabeça no nível do tronco</b></div>
-<div class="fx q">"Você está me ouvindo?"</div>
-<div class="fx2">
-<div class="ramo"><div class="rt">SIM · consciente</div>
-<div class="fx">Tosse ou espuma?</div>
-<div class="fx s0">Sem tosse e sem espuma → <b>Resgate</b>: libera no local</div>
-<div class="fx s1">Tosse sem espuma → <b>Grau 1</b>: repouso, aquecer, sem O₂</div>
-<div class="fx s2">Pouca espuma → <b>Grau 2</b>: O₂ nasal 5 L/min, PLS, observação</div>
-<div class="fx">Muita espuma → pulso radial?</div>
-<div class="fx s3">Com pulso → <b>Grau 3</b>: máscara 15 L/min, CTI</div>
-<div class="fx s4">Sem pulso → <b>Grau 4</b>: máscara 15 L/min, ambulância urgente</div>
+<div class="fc">
+<div class="fc-n ini">Vítima na areia, <b>paralela à água</b>, com a <b>cabeça no nível do tronco</b>. Não perca tempo tirando água do pulmão.</div>
+<div class="fc-a"></div>
+<div class="fc-d"><span>"Você está me ouvindo?"</span></div>
+<div class="fc-ramos">
+ <div class="fc-ramo">
+  <div class="fc-a"><b class="sim">SIM · consciente</b></div>
+  <div class="fc-d"><span>Tosse? Espuma na boca ou nariz?</span></div>
+  <div class="fc-a"></div>
+  <div class="fc-saidas">
+   <div class="fc-s"><i>Sem tosse e sem espuma</i><div class="fc-n g0"><b>Resgate</b>: avaliar e liberar no local</div></div>
+   <div class="fc-s"><i>Tosse sem espuma</i><div class="fc-n g1"><b>Grau 1</b>: repouso, aquecer, acalmar. Sem O₂</div></div>
+   <div class="fc-s"><i>Pouca espuma</i><div class="fc-n g2"><b>Grau 2</b>: O₂ nasal 5 L/min, PLS direita, observação 6 a 24 h</div></div>
+   <div class="fc-s"><i>Muita espuma</i>
+    <div class="fc-d mini"><span>Pulso radial?</span></div>
+    <div class="fc-par">
+     <div><i>SIM</i><div class="fc-n g3"><b>Grau 3</b>: máscara O₂ 15 L/min, PLS, CTI</div></div>
+     <div><i>NÃO</i><div class="fc-n g4"><b>Grau 4</b>: máscara O₂ 15 L/min, PLS, ambulância urgente</div></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div class="fc-ramo">
+  <div class="fc-a"><b class="nao">NÃO · inconsciente</b></div>
+  <div class="fc-d"><span>Submersão &gt; 1 h e rigidez, livores ou putrefação?</span></div>
+  <div class="fc-lado"><i>SIM</i><div class="fc-n g7"><b>Óbito</b>: não iniciar RCP, acionar o IML</div></div>
+  <div class="fc-a"><b class="nao">NÃO</b></div>
+  <div class="fc-n">Desobstruir vias aéreas (atenção a TRM). <b>Ver, ouvir e sentir</b> a respiração.</div>
+  <div class="fc-a"></div>
+  <div class="fc-d"><span>Respira?</span></div>
+  <div class="fc-lado"><i>SIM</i><div class="fc-n">Volta para <b>tosse e espuma</b> (caminho do consciente)</div></div>
+  <div class="fc-a"><b class="nao">NÃO</b></div>
+  <div class="fc-n"><b>5 ventilações</b> de resgate e checar o <b>pulso carotídeo</b></div>
+  <div class="fc-a"></div>
+  <div class="fc-d"><span>Tem pulso?</span></div>
+  <div class="fc-par">
+   <div><i>SIM</i><div class="fc-n g5"><b>Grau 5</b>: só ventilar, 1 a cada 5 ou 6 s. Sem compressão</div></div>
+   <div><i>NÃO</i><div class="fc-n g6"><b>Grau 6</b>: RCP 30x2 (1 socorrista) ou 15x2 (2)</div></div>
+  </div>
+  <div class="fc-a"><b class="sim">Voltou a respirar</b></div>
+  <div class="fc-n fim">Tratar como <b>Grau 4</b></div>
+ </div>
 </div>
-<div class="ramo"><div class="rt">NÃO · inconsciente</div>
-<div class="fx">Submersão &gt; 1 h e rigidez, livores ou putrefação? → <b>Óbito</b>: não fazer RCP, acionar IML</div>
-<div class="fx">Desobstruir vias aéreas (TRM) · ver, ouvir e sentir</div>
-<div class="fx">Respira? Sim → volta para tosse e espuma</div>
-<div class="fx">Não respira → <b>5 ventilações</b> e pulso carotídeo</div>
-<div class="fx s5">Com pulso → <b>Grau 5</b>: só ventilar, 1 a cada 5 ou 6 s</div>
-<div class="fx s6">Sem pulso → <b>Grau 6</b>: RCP 30x2 ou 15x2</div>
-<div class="fx">Voltou (Grau 5 ou 6) → tratar como <b>Grau 4</b></div>
-</div></div></div>
+</div>
 <div class="exp tec"><div class="t">Explicação</div><p>O fluxograma (Szpilman) usa sinais que se veem na praia: resposta, respiração, pulso, tosse e quantidade de espuma. Cada grau tem uma conduta, e o oxigênio aumenta com a gravidade. Quem é reanimado segue como Grau 4, porque continua com risco de parar de novo.</p></div>
 <div class="exp sim"><div class="t">Em outras palavras</div><p>Pergunta se ouve. Ouve: olha tosse e espuma. Não ouve: abre a via aérea, vê se respira, dá 5 sopros e sente o pulso. Tem pulso: só sopra. Não tem: RCP.</p></div>
 </div>
