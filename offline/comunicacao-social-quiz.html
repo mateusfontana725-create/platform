@@ -1,0 +1,2170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz · Comunicação Social · Estudos Fontana</title>
+<style>
+/* Estudos Fontana · estilos compartilhados
+ * Paleta: fundo claro neutro, tinta grafite, cor principal petróleo, destaque âmbar.
+ * Cada matéria entra com a própria cor (--cor) só em detalhes (selo, faixa, ícones). */
+:root{
+  --bg:#f3f4f1; --surface:#ffffff; --surface-2:#f0f1ed; --surface-3:#e6e8e3;
+  --fg:#1b1f23; --muted:#626a72; --line:#dfe2dc; --line-2:#cdd2cb;
+  --ink:#16202a; --ink-fg:#f4f6f3;
+  --brand:#0f5f63; --brand-2:#0b4a4d; --brand-soft:#e2efee; --brand-fg:#ffffff;
+  --accent:#d98a04; --accent-soft:#fdf1da;
+  --info:#1d4f91; --info-soft:#e8eff9;
+  --ok:#17803d; --ok-bg:#e3f4e8; --ok-line:#7cc493;
+  --bad:#b42318; --bad-bg:#fdecea; --bad-line:#eea39b;
+  --shadow:0 1px 2px rgba(22,32,42,.05),0 4px 16px rgba(22,32,42,.06);
+  --shadow-lg:0 2px 4px rgba(22,32,42,.06),0 12px 32px rgba(22,32,42,.10);
+  --radius:14px; --radius-sm:10px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111518; --surface:#192024; --surface-2:#1f272c; --surface-3:#28323a;
+    --fg:#e8ece9; --muted:#9aa5ab; --line:#2b353b; --line-2:#3a464d;
+    --ink:#0b0f12; --ink-fg:#eef2ef;
+    --brand:#4fb7b4; --brand-2:#6fcac6; --brand-soft:#173335; --brand-fg:#06201f;
+    --accent:#f2b23a; --accent-soft:#3a2c10;
+    --info:#86b3f0; --info-soft:#18263a;
+    --ok:#5fd18a; --ok-bg:#12301e; --ok-line:#2f7a4a;
+    --bad:#ff8a7d; --bad-bg:#3a1915; --bad-line:#8a3a30;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 16px rgba(0,0,0,.25);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111518; --surface:#192024; --surface-2:#1f272c; --surface-3:#28323a;
+  --fg:#e8ece9; --muted:#9aa5ab; --line:#2b353b; --line-2:#3a464d;
+  --ink:#0b0f12; --ink-fg:#eef2ef;
+  --brand:#4fb7b4; --brand-2:#6fcac6; --brand-soft:#173335; --brand-fg:#06201f;
+  --accent:#f2b23a; --accent-soft:#3a2c10;
+  --info:#86b3f0; --info-soft:#18263a;
+  --ok:#5fd18a; --ok-bg:#12301e; --ok-line:#2f7a4a;
+  --bad:#ff8a7d; --bad-bg:#3a1915; --bad-line:#8a3a30;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 16px rgba(0,0,0,.25);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--font);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+a{color:var(--brand)}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(1.55rem,4vw,2.1rem);letter-spacing:-.02em} h2{font-size:1.2rem} h3{font-size:1.05rem}
+p{margin:0 0 .9em}
+.wrap{max-width:1040px;margin:0 auto;padding-top:0;padding-bottom:48px;min-width:0}
+
+/* cabeçalho: faixa grafite de ponta a ponta */
+.site-header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--ink-fg);
+  padding-top:env(safe-area-inset-top,0px);
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* pinta a faixa de ponta a ponta sem alargar a página */
+.site-header{box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
+.site-header .in{max-width:1040px;margin:0 auto;height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:750;letter-spacing:-.01em;min-width:0;font-size:16.5px}
+.brand .logo{width:32px;height:32px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:#1b1300;font-size:13px;font-weight:850;flex:0 0 auto;letter-spacing:.02em}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-link{font-size:14px;color:rgba(244,246,243,.82);text-decoration:none;padding:7px 12px;border-radius:9px;border:1px solid rgba(244,246,243,.18);white-space:nowrap;font-weight:600}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.08)}
+
+/* trilha */
+.crumbs{font-size:14px;color:var(--muted);margin:18px 0 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--fg);text-decoration:underline}
+.crumbs .sep{opacity:.45}
+
+/* topo das páginas */
+.hero{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4vw,34px);margin:20px 0 22px;box-shadow:var(--shadow);overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--cor,var(--brand))}
+.hero h1{margin-bottom:.3em}
+.hero p{margin:0;color:var(--muted);max-width:62ch}
+.hero .hero-sigla{display:inline-grid;place-items:center;min-width:46px;height:46px;padding:0 10px;border-radius:12px;font-weight:850;font-size:15px;letter-spacing:.02em;
+  color:var(--cor,var(--brand));background:color-mix(in srgb,var(--cor,var(--brand)) 12%,var(--surface));margin-bottom:14px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:var(--muted)}
+.hero-stats b{color:var(--fg);font-size:15px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:750}
+.section-title{margin:28px 0 12px;font-size:1.05rem;display:flex;align-items:baseline;gap:8px}
+.section-title .count{font-size:13px;color:var(--muted);font-weight:600}
+
+/* lista de matérias */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;min-width:0;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.card:hover{border-color:var(--line-2);box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.card .topo{display:flex;align-items:center;gap:12px;min-width:0}
+.card .sigla{flex:0 0 auto;min-width:46px;height:46px;padding:0 8px;border-radius:12px;display:grid;place-items:center;font-weight:850;font-size:14px;letter-spacing:.02em;
+  color:var(--cor,var(--brand));background:color-mix(in srgb,var(--cor,var(--brand)) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--cor,var(--brand)) 22%,transparent)}
+.card h2,.card h3{font-size:1.06rem;margin:0;line-height:1.25}
+.card p{color:var(--muted);font-size:14.5px;margin:0;line-height:1.45}
+.card .seta{margin-left:auto;color:var(--muted);font-size:18px;flex:0 0 auto}
+.card.embreve{opacity:.72}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line-2)}
+.chip.on{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+.chip.on::before{background:var(--brand)}
+.chip.off{opacity:.9}
+
+/* botões */
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{appearance:none;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);font:inherit;font-weight:650;font-size:15px;padding:10px 18px;border-radius:var(--radius-sm);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;justify-content:center;transition:background .15s,border-color .15s,filter .15s}
+.btn:hover{border-color:var(--fg);background:var(--surface-2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
+.btn.primary:hover{background:var(--brand-2);border-color:var(--brand-2)}
+.btn[disabled],.btn.disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.btn:focus-visible,.card:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,3vw,28px);min-width:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* seleção de modo na matéria */
+.modos{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mbloco{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mbloco .mode{flex:1}
+.mode{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0;transition:border-color .15s,box-shadow .15s}
+a.mode:hover{border-color:var(--line-2);box-shadow:var(--shadow-lg)}
+.mode .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--cor,var(--brand)) 12%,var(--surface));color:var(--cor,var(--brand))}
+.mode .ico svg{width:22px;height:22px}
+.mode h2{margin:4px 0 0;font-size:1.15rem}
+.mode p{margin:0;color:var(--muted);font-size:14.5px}
+.mode .ir{margin-top:auto;padding-top:6px;font-weight:700;font-size:14.5px;color:var(--brand)}
+.mode.off{opacity:.6;box-shadow:none;background:var(--surface-2)}
+.btn.dl{font-size:14px;min-height:42px;padding:8px 12px;width:100%;background:transparent}
+
+/* busca */
+.busca-box{position:relative;margin:0 0 14px}
+.busca-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.busca{width:100%;box-sizing:border-box;margin:0;padding:12px 14px 12px 42px;font:inherit;font-size:16px;color:var(--fg);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius-sm);min-width:0}
+.busca::placeholder{color:var(--muted)}
+.busca:focus{outline:3px solid color-mix(in srgb,var(--brand) 35%,transparent);outline-offset:0;border-color:var(--brand)}
+
+/* resumo */
+.resumo-wrap{max-width:900px;margin:0 auto}
+.resumo-wrap .top{border-radius:var(--radius) var(--radius) 0 0}
+.resumo-wrap .tab-wrap{overflow-x:auto}
+
+/* ---------- telas pequenas ---------- */
+@media (max-width:640px){
+  .site-header .in{height:52px}
+  .brand{font-size:15.5px}
+  .brand .logo{width:28px;height:28px;font-size:12px}
+  .nav-link{padding:6px 10px;font-size:13px}
+  .hero{padding:18px;margin:14px 0 14px}
+  .hero p{font-size:14.5px}
+  .hero .hero-sigla{min-width:40px;height:40px;margin-bottom:10px;font-size:14px}
+  .section-title{margin:18px 0 10px}
+  .crumbs{margin:14px 0 10px}
+  .card{padding:14px;gap:8px}
+  .card .sigla{min-width:42px;height:42px;font-size:13px}
+  .mode{padding:14px;gap:6px}
+  .mode .ico{width:38px;height:38px}
+  .mode h2{font-size:1.05rem}
+  .mode p{font-size:13.5px}
+}
+@media (max-width:360px){ .modos{grid-template-columns:1fr} }
+@media (max-height:700px){ .hero p.longo{display:none} }
+
+/* Motor de quiz do Estudos Fontana · layout que cabe na tela (celular, tablet e computador)
+ * Alternativas SEMPRE em lista vertical (A, B, C, D um embaixo do outro), em qualquer tamanho de tela. */
+.progress{height:6px;background:var(--surface-3);border-radius:999px;overflow:hidden}
+.progress > i{display:block;height:100%;width:0;background:var(--brand);border-radius:999px;transition:width .35s ease}
+
+/* ---------- modo quiz: ocupa a altura da tela, só o miolo rola se faltar espaço ---------- */
+body.modo-quiz{padding:0;overflow:hidden}
+body.modo-quiz .wrap{padding:0;max-width:none;margin:0}
+.qapp{height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
+.qhead{flex:0 0 auto;background:var(--ink);color:var(--ink-fg)}
+.qhead .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:9px max(12px,env(safe-area-inset-left,0px))}
+.iconbtn{flex:0 0 auto;min-width:40px;height:40px;border-radius:10px;border:1px solid rgba(244,246,243,.18);background:transparent;color:inherit;
+  font:inherit;font-size:15px;font-weight:700;display:grid;place-items:center;cursor:pointer;text-decoration:none;padding:0 10px}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn.txt{font-size:14px;padding:0 12px}
+.iconbtn:hover{background:rgba(255,255,255,.08)}
+.qprog{flex:1;min-width:0}
+.qinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin-bottom:6px;white-space:nowrap;color:rgba(244,246,243,.75)}
+.qinfo b{color:#fff;font-size:14px}
+.qinfo .placar{display:flex;gap:10px}
+.qinfo .placar .c{color:#7fdc9f}
+.qinfo .placar .e{color:#ff9d92}
+.qhead .progress{background:rgba(255,255,255,.14)}
+.qhead .progress > i{background:var(--accent)}
+
+.qmain{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px max(14px,env(safe-area-inset-left,0px)) 14px max(14px,env(safe-area-inset-right,0px))}
+.qgrid{display:flex;flex-direction:column;gap:12px;min-height:100%;max-width:1000px;margin:0 auto}
+.qgrid.sem-fig{max-width:760px}
+.qleft,.qright{min-width:0}
+.qfoot{flex:0 0 auto;background:var(--surface);border-top:1px solid var(--line)}
+.qfoot .in{max-width:1000px;margin:0 auto;display:flex;gap:10px;padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px))}
+.qfoot .btn{flex:1 1 0;min-height:46px;padding:10px 12px}
+.qfoot .btn.primary{flex:1.5 1 0}
+
+/* cabeçalho da questão: assunto + botão de dica */
+.qmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.badge::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:2px;background:var(--cor,var(--brand))}
+.badge.instrutor{color:#7a4a00;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:999px;padding:3px 10px;letter-spacing:.03em}
+.badge.instrutor::before{display:none}
+.badge.bizu{color:#9f1239;background:#ffe4e6;border:1px solid #fda4af;border-radius:999px;padding:3px 10px;letter-spacing:.03em}
+.badge.bizu::before{display:none}
+@media (prefers-color-scheme:dark){.badge.bizu{color:#fecdd3;background:#4c0519;border-color:#9f1239}}
+@media (prefers-color-scheme:dark){.badge.instrutor{color:var(--accent)}}
+.badge span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dicabtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);
+  font:inherit;font-weight:650;font-size:13.5px;cursor:pointer}
+.dicabtn svg{width:16px;height:16px;color:var(--accent)}
+.dicabtn:hover{border-color:var(--accent)}
+.dicabtn[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent)}
+/* botões das normas (questões que pedem consulta a tabela) */
+.normas{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 10px}
+.normas-t{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.normabtn{height:28px;padding:0 10px;font-size:12.5px;text-decoration:none}
+.normabtn small{font-weight:500;color:var(--muted);font-size:11.5px}
+.normabtn svg{width:14px;height:14px;color:var(--brand)}
+.normabtn:hover{border-color:var(--brand)}
+.normabtn.off{cursor:default;font-weight:600;height:auto;min-height:26px;padding:3px 9px}
+.qgrid.compacta3 .normas{margin-bottom:4px}
+.qgrid.resp.compacta3 .normas{display:none}
+
+.enunc-row{display:block}
+.enunc{font-size:clamp(1.05rem,2.3vw,1.28rem);font-weight:650;margin:0;line-height:1.38;letter-spacing:-.005em;text-wrap:pretty}
+.dica{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.4;margin-top:10px}
+.dica strong{color:color-mix(in srgb,var(--accent) 65%,var(--fg))}
+
+/* figura: altura acompanha a tela */
+.figwrap{text-align:center;margin-bottom:10px}
+.figbox{background:#fff;border-radius:12px;border:1px solid var(--line);overflow:hidden;height:clamp(110px,27dvh,340px);width:100%}
+.figbox svg{display:block;width:100%;height:100%}
+.figbtn{font:inherit;font-size:12.5px;font-weight:650;color:var(--brand);background:none;border:0;padding:4px 2px;cursor:pointer}
+@keyframes pulso{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+.pulso{transform-box:fill-box;transform-origin:center;animation:pulso 1.6s ease-out infinite}
+
+/* ---------- alternativas: lista vertical ---------- */
+.opts{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.opt{appearance:none;display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--surface);color:var(--fg);
+  border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 10px 10px;font:inherit;font-size:15.5px;line-height:1.38;cursor:pointer;min-height:50px;
+  box-shadow:0 1px 1px rgba(22,32,42,.03);transition:border-color .12s,background .12s}
+.opt:hover:not([disabled]){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 4%,var(--surface))}
+.opt:hover:not([disabled]) .letra{border-color:var(--brand);color:var(--brand)}
+.opt:active:not([disabled]){transform:scale(.995)}
+.opt .letra{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--surface-2);border:1.5px solid var(--line-2);display:grid;place-items:center;
+  font-weight:750;font-size:13.5px;color:var(--muted)}
+.opt .txt{min-width:0;flex:1;overflow-wrap:anywhere}
+.opt .marca{flex:0 0 auto;font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt[disabled]{cursor:default}
+/* depois de responder */
+.opt.certa{border-color:var(--ok);background:var(--ok-bg)}
+.opt.certa .letra{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.certa .marca{color:var(--ok)}
+.opt.errada{border-color:var(--bad);background:var(--bad-bg)}
+.opt.errada .letra{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.errada .marca{color:var(--bad)}
+.opt.apagada{opacity:.78;box-shadow:none}
+
+/* feedback e explicações, abaixo das alternativas */
+.fb{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;font-size:15px;line-height:1.35;font-weight:650;margin-top:12px}
+.fb .ic{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.ok .ic{background:var(--ok)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb.bad .ic{background:var(--bad)}
+.fb .sub{font-weight:500;color:var(--fg)}
+.tabs{display:flex;gap:4px;margin:12px 0 8px;padding:4px;background:var(--surface-3);border-radius:11px}
+.tabs button{flex:1;font:inherit;font-size:14px;font-weight:650;padding:8px;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(22,32,42,.12)}
+.exps{display:grid;gap:8px}
+.exp{display:none;border-left:4px solid var(--info);background:var(--info-soft);border-radius:4px 12px 12px 4px;padding:10px 14px;margin:0}
+.exp.ativo{display:block}
+.exp h3{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--info);margin:0 0 3px}
+.exp p{margin:0;font-size:15px;line-height:1.5}
+.exp.simples{border-left-color:var(--accent);background:var(--accent-soft)}
+.exp.simples h3{color:color-mix(in srgb,var(--accent) 70%,var(--fg))}
+
+.txtform{display:flex;gap:8px;flex-wrap:wrap}
+.txtform input{flex:1 1 180px;min-width:0;font:inherit;font-size:16px;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--fg)}
+.txtform input:focus{outline:3px solid color-mix(in srgb,var(--brand) 35%,transparent);outline-offset:0;border-color:var(--brand)}
+.txtform .btn{min-height:46px}
+.fb .resp{font-weight:500;color:var(--fg)}
+
+/* ---------- painéis sobrepostos (figura inteira, mapa) ---------- */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(8,12,15,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.ov .fechar{min-height:40px;padding:8px 14px}
+.ov .inner{width:min(100%,920px);max-height:80dvh;overflow:auto;border-radius:12px;background:#fff}
+.ov .inner svg{display:block;width:100%;height:auto}
+.ov .dicas{color:#cbd5e1;font-size:13px;margin-bottom:10px;text-align:center}
+.ov > .fechar:only-of-type{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px}
+.sheetbox{background:var(--surface);color:var(--fg);border-radius:16px;padding:16px;width:min(100%,560px);max-height:86dvh;overflow:auto;box-shadow:var(--shadow-lg)}
+.sheethead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mapagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.mapagrid button{height:42px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+.mapagrid button.certo{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.mapagrid button.errado{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.mapagrid button.pulada{border-style:dashed;border-color:var(--accent)}
+.mapagrid button.atual{box-shadow:0 0 0 3px var(--brand)}
+.legenda{font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--line-2)}
+.legenda .l-c{background:var(--ok-bg);border-color:var(--ok-line)}
+.legenda .l-e{background:var(--bad-bg);border-color:var(--bad-line)}
+.legenda .l-p{border-style:dashed;border-color:var(--accent)}
+
+/* ---------- início e resultado ---------- */
+.qwrap{max-width:760px;margin:0 auto;min-width:0}
+.qwrap .panel{margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;min-width:0}
+.stat b{display:block;font-size:1.55rem;line-height:1.1;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+.pct{font-size:clamp(2.6rem,9vw,3.6rem);font-weight:800;line-height:1;color:var(--brand);margin:6px 0 4px;letter-spacing:-.03em}
+.assunto{margin:12px 0}
+.assunto .lin{display:flex;justify-content:space-between;font-size:14px;gap:10px;margin-bottom:5px}
+.assunto .lin span:last-child{color:var(--muted);white-space:nowrap}
+.assunto .barra{height:8px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.assunto .barra i{display:block;height:100%;background:var(--brand);border-radius:999px}
+.ul-clean{margin:8px 0 0;padding:0;list-style:none;font-size:15px;display:grid;gap:8px}
+.ul-clean li{position:relative;padding-left:22px}
+.ul-clean li::before{content:"";position:absolute;left:4px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.msg{text-align:center;padding:26px 10px}
+.assuntos-lista{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.assuntos-lista span{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+
+/* ---------- tablet e computador ---------- */
+@media (min-width:600px){
+  .figbox{height:clamp(160px,34dvh,420px)}
+  .qmain{padding:20px 24px}
+  .qhead .in{padding-left:24px;padding-right:24px}
+  .qfoot .in{padding-left:24px;padding-right:24px}
+  .opt{font-size:16px;padding:12px 16px 12px 12px;min-height:54px}
+  .qgrid.sem-fig .qleft{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+}
+/* questões com figura em telas largas ou deitadas: figura à esquerda, pergunta e alternativas à direita */
+@media (min-width:820px), (orientation:landscape) and (min-width:600px){
+  .qgrid:not(.sem-fig){flex-direction:row;align-items:flex-start;gap:24px}
+  .qgrid:not(.sem-fig) .qleft{flex:1 1 46%}
+  .qgrid:not(.sem-fig) .qright{flex:1 1 54%}
+  .figbox{height:clamp(150px,52dvh,520px)}
+  .qmain{display:flex}
+  .qgrid{width:100%;margin:auto}
+}
+/* telas largas mostram as duas explicações ao mesmo tempo, sem abas */
+@media (min-width:1000px){
+  .tabs{display:none}
+  .exps{margin-top:10px}
+  .exp{display:block}
+}
+@media (min-width:600px) and (max-width:999px) and (orientation:portrait){
+  .qgrid{flex-direction:column}
+  .qleft,.qright{flex:none}
+}
+@media (max-width:420px){
+  .qfoot .btn{font-size:14px;padding:10px 8px}
+  .qinfo .placar{gap:8px}
+}
+
+/* ---------- respondida: em telas que não comportam tudo, só a escolhida e a correta continuam ---------- */
+/* compactação progressiva, aplicada pelo motor só quando a questão não cabe na tela. As alternativas nunca somem: só encolhem (o aluno precisa ler a certa e as outras) */
+.qgrid.resp.compacta .opts{gap:4px}
+.qgrid.resp.compacta .opt{min-height:34px;padding:4px 10px 4px 8px;font-size:14px;line-height:1.28}
+.qgrid.resp.compacta .opt .letra{width:24px;height:24px;font-size:12px}
+.qgrid.compacta .figbox{height:clamp(64px,16dvh,150px)}
+.qgrid.compacta .figbtn{display:none}
+.qgrid.resp.compacta2 .opt{min-height:28px;padding-top:2px;padding-bottom:2px;font-size:13.2px}
+.qgrid.resp.compacta2 .figbox{height:52px}
+.qgrid.compacta2:not(.resp) .figbox{height:clamp(60px,12dvh,110px)}
+.qgrid.compacta2:not(.resp) .opt{min-height:36px;padding-top:3px;padding-bottom:3px}
+.qgrid.compacta2:not(.resp) .opts{gap:5px}
+.qgrid.compacta2:not(.resp) .dica{padding:5px 10px;font-size:13px;margin-top:6px}
+.qgrid.resp.compacta3 .qmeta,.qgrid.resp.compacta3 .dica{display:none}
+.qgrid.compacta3:not(.resp) .badge{visibility:hidden}
+.qgrid.compacta3:not(.resp) .qmeta{margin-bottom:2px}
+.qgrid.compacta3:not(.resp) .enunc{font-size:.95rem;line-height:1.3}
+/* último recurso (enunciados muito longos em tela baixa): fonte e espaços menores */
+.qgrid.compacta4.compacta3 .enunc{font-size:.9rem;line-height:1.26}
+.qgrid.compacta4.compacta3 .opts{gap:4px}
+.qgrid.compacta4.compacta3 .opt{min-height:30px;padding:3px 8px 3px 6px;font-size:12.8px;line-height:1.24;gap:8px;border-radius:9px}
+.qgrid.compacta4.compacta3 .opt .letra{width:21px;height:21px;font-size:11px}
+.qgrid.compacta4.compacta3 .dica{padding:4px 9px;font-size:12.5px;margin-top:4px;line-height:1.3}
+.qgrid.compacta4.compacta3 .qmeta{margin-bottom:2px}
+.qgrid.compacta4.compacta3 .fb{padding:4px 10px;margin-top:5px;font-size:12.8px}
+.qgrid.compacta4.compacta3 .tabs{margin:5px 0 4px}
+.qgrid.compacta4.compacta3 .tabs button{padding:4px}
+.qgrid.compacta4.compacta3 .exp{padding:5px 10px}
+.qgrid.compacta4.compacta3 .exp p{font-size:12.8px;line-height:1.32}
+@media (max-width:599px){ .opt .marca{display:none} }
+@media (max-height:900px) and (max-width:819px){
+  .qgrid.resp .figbox{height:clamp(56px,11dvh,120px)}
+  .qgrid.resp .figbtn{display:none}
+}
+
+/* ---------- telas baixas (celulares pequenos, teclado aberto) ---------- */
+@media (max-height:700px){
+  .qmain{padding-top:10px;padding-bottom:10px}
+  .qgrid.resp .figbox{height:52px}
+  .qgrid.resp .enunc{font-size:.98rem}
+  .opt{min-height:44px;padding:7px 12px 7px 9px;font-size:14.5px}
+  .opt .letra{width:26px;height:26px;font-size:12.5px}
+  .opts{gap:6px}
+  .fb{padding:8px 12px;margin-top:8px;font-size:14px}
+  .tabs{margin:8px 0 6px}
+  .tabs button{padding:6px}
+  .exp{padding:8px 12px}
+  .exp p{font-size:14.2px;line-height:1.42}
+  .qgrid.sem-fig .qleft{padding:14px 16px}
+}
+@media (max-height:640px){
+  .figbox{height:clamp(90px,22dvh,200px)}
+  .qmeta{margin-bottom:6px}
+  .enunc{font-size:1rem}
+  .qfoot .btn{min-height:42px}
+}
+@media (max-width:380px) and (max-height:700px){
+  .dica{font-size:13px;padding:6px 10px;margin-top:6px}
+  .enunc{font-size:.97rem;line-height:1.33}
+  .opt{min-height:40px;padding:5px 10px 5px 8px;font-size:14px;gap:10px}
+  .exp p{font-size:13.8px}
+}
+/* celular deitado e telas muito baixas */
+@media (max-height:500px){
+  .qhead .in{padding-top:4px;padding-bottom:4px}
+  .iconbtn{height:34px;min-width:34px}
+  .qinfo{margin-bottom:3px}
+  .qfoot .in{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+  .qfoot .btn{min-height:38px;padding-top:6px;padding-bottom:6px}
+  .qmain{padding-top:8px;padding-bottom:8px}
+  .figbox{height:clamp(80px,36dvh,200px)}
+  .figbtn{display:none}
+  .qmeta{margin-bottom:4px}
+  .dicabtn{height:28px}
+  .enunc{font-size:1rem}
+  .opt{min-height:34px;padding:3px 10px 3px 7px;font-size:14px}
+  .opt .letra{width:24px;height:24px;font-size:12px}
+  .opts{gap:5px}
+  .fb{padding:6px 10px;font-size:13.5px;margin-top:6px}
+  .fb .ic{width:22px;height:22px}
+  .tabs{margin:6px 0}
+  .tabs button{padding:5px}
+  .exp{padding:6px 10px}
+  .exp p{font-size:13.8px;line-height:1.35}
+  .exp h3{margin-bottom:1px}
+  .txtform input,.txtform .btn{min-height:40px;padding-top:6px;padding-bottom:6px}
+  .qgrid.sem-fig .qleft{padding:10px 14px}
+}
+/* celular deitado: enunciado à esquerda, alternativas (em lista) e explicação à direita */
+@media (max-height:500px) and (min-width:600px){
+  .qgrid.sem-fig{flex-direction:row;align-items:flex-start;gap:16px;max-width:none}
+  .qgrid.sem-fig .qleft{flex:1 1 40%}
+  .qgrid.sem-fig .qright{flex:1 1 60%}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>window.QUIZ_OFFLINE = true; window.MATERIAS = [{"id":"comunicacao-social","nome":"Comunicação Social","sigla":"CS","descricao":"Processo de comunicação e ruídos, relações humanas, públicos, imagem e reputação, oratória e imprensa.","cor":"#6d28d9"}];</script>
+<script>
+// Banco de questões: Comunicação Social (CBMPR). Baseado nas aulas, na Tríade da Oratória e no estudo dirigido.
+window.QUIZ_DATA = {
+ "id": "comunicacao-social",
+ "titulo": "Comunicação Social",
+ "figuras": {},
+ "questoes": [
+  {
+   "tipo": "escolha",
+   "assunto": "Ruídos e assertividade",
+   "enunciado": "A sirene da viatura impede que a guarnição ouça a ordem do comandante. Que ruído é esse?",
+   "opcoes": [
+    "Semântico.",
+    "Psicológico.",
+    "Intencional.",
+    "Físico."
+   ],
+   "correta": 3,
+   "resposta": "Físico.",
+   "dica": "Vem do ambiente.",
+   "explicacao": "Ruído físico é a interferência externa manifestada no meio, sonora ou visual: sirene, trânsito, falha de microfone, fumaça.",
+   "emOutrasPalavras": "Barulho do ambiente: ruído físico.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ruídos e assertividade",
+   "enunciado": "O bombeiro explica a um morador leigo o risco usando só siglas militares, e ele não entende. Que ruído ocorreu?",
+   "opcoes": [
+    "Físico.",
+    "Semântico.",
+    "Intencional.",
+    "Psicológico."
+   ],
+   "correta": 1,
+   "resposta": "Semântico.",
+   "dica": "O problema está na forma de falar.",
+   "explicacao": "Ruído semântico é causado pela falta de conhecimento sobre o assunto ou pela forma inadequada de falar, como jargões e siglas sem explicação.",
+   "emOutrasPalavras": "Falou difícil demais: ruído semântico.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ruídos e assertividade",
+   "enunciado": "Durante a instrução, o militar está preocupado com um problema pessoal e não presta atenção. Que ruído é esse?",
+   "opcoes": [
+    "Psicológico.",
+    "Físico.",
+    "Semântico.",
+    "Intencional."
+   ],
+   "correta": 0,
+   "resposta": "Psicológico.",
+   "dica": "Falta de foco.",
+   "explicacao": "Ruído psicológico é causado pela falta de atenção, dispersão, estresse emocional ou perda de foco, do receptor ou do emissor.",
+   "emOutrasPalavras": "Cabeça longe: ruído psicológico.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ruídos e assertividade",
+   "enunciado": "O que caracteriza o ruído intencional?",
+   "opcoes": [
+    "O ambiente tem barulho que impede ouvir a mensagem.",
+    "O emissor usa palavras que o receptor não conhece.",
+    "Má-fé de uma das partes, para distorcer ou prejudicar.",
+    "O receptor está cansado."
+   ],
+   "correta": 2,
+   "resposta": "Má-fé de uma das partes, para distorcer ou prejudicar.",
+   "dica": "Tem a ver com intenção.",
+   "explicacao": "No ruído intencional uma das partes está mal-intencionada, querendo distorcer ou prejudicar. Pode partir do emissor ou do receptor.",
+   "emOutrasPalavras": "Alguém atrapalha de propósito.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ruídos e assertividade",
+   "enunciado": "O ruído intencional pode partir de quem?",
+   "opcoes": [
+    "Tanto do emissor quanto do receptor.",
+    "Somente do emissor da mensagem.",
+    "Somente do receptor da mensagem.",
+    "Somente do canal."
+   ],
+   "correta": 0,
+   "resposta": "Tanto do emissor quanto do receptor.",
+   "dica": "O material chama atenção para isso.",
+   "explicacao": "O estudo dirigido destaca que o ruído intencional pode partir tanto do emissor quanto do receptor: qualquer das partes pode agir de má-fé.",
+   "emOutrasPalavras": "Pode vir dos dois lados.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ruídos e assertividade",
+   "enunciado": "Qual afirmação resume as consequências dos ruídos?",
+   "opcoes": [
+    "Só o ruído intencional gera prejuízo.",
+    "Ruídos só afetam quem recebe a mensagem.",
+    "Ruídos não interferem nas relações humanas.",
+    "Todo ruído gera desperdício."
+   ],
+   "correta": 3,
+   "resposta": "Todo ruído gera desperdício.",
+   "dica": "É a frase-chave do ponto de atenção.",
+   "explicacao": "Todo ruído gera desperdício: retrabalho, desvio de função, perda de tempo para quem comunica e para quem recebe, desperdício de recursos e perda de confiança.",
+   "emOutrasPalavras": "Qualquer ruído sai caro.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ruídos e assertividade",
+   "enunciado": "Qual destas é uma consequência dos ruídos citada no material?",
+   "opcoes": [
+    "Aumento da confiança entre as partes.",
+    "Economia de recursos da instituição.",
+    "Retrabalho e desvio de função.",
+    "Redução do tempo das ocorrências."
+   ],
+   "correta": 2,
+   "resposta": "Retrabalho e desvio de função.",
+   "dica": "Pense em desperdício.",
+   "explicacao": "As consequências listadas são retrabalho, desvio de função, perda de tempo, desperdício de recurso e perda de confiança.",
+   "emOutrasPalavras": "Ruído faz refazer o trabalho e gasta tempo.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ruídos e assertividade",
+   "enunciado": "Por que a perda de confiança é a consequência mais séria dos ruídos?",
+   "opcoes": [
+    "Porque impede o uso do rádio portátil durante a ocorrência.",
+    "Porque a confiança é a base das Relações Humanas.",
+    "Porque obriga a refazer o Boletim Geral.",
+    "Porque só acontece com a imprensa."
+   ],
+   "correta": 1,
+   "resposta": "Porque a confiança é a base das Relações Humanas.",
+   "dica": "O material a liga às Relações Humanas.",
+   "explicacao": "O estudo dirigido diz que o ruído gera perda de confiança, que é a base das Relações Humanas, tanto de quem comunica quanto de quem recebe.",
+   "emOutrasPalavras": "Sem confiança, a relação desanda.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ruídos e assertividade",
+   "enunciado": "Na comunicação assertiva, é permitido usar termos técnicos?",
+   "opcoes": [
+    "Não, termos técnicos são sempre proibidos.",
+    "Sim, sem precisar de nenhuma explicação.",
+    "Só quando o público for a imprensa ou outra autoridade.",
+    "Sim, desde que sejam esclarecidos ao ouvinte."
+   ],
+   "correta": 3,
+   "resposta": "Sim, desde que sejam esclarecidos ao ouvinte.",
+   "dica": "Assertividade não é falar difícil nem proibir o técnico.",
+   "explicacao": "A comunicação assertiva é simples (despojada) e pode usar termos técnicos, desde que esclarecidos, para não gerar mal-entendido.",
+   "emOutrasPalavras": "Pode usar palavra técnica, mas explica.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ruídos e assertividade",
+   "enunciado": "Qual destas características é da comunicação assertiva?",
+   "opcoes": [
+    "Agressiva, para impor autoridade.",
+    "Clara, inequívoca e polida.",
+    "Cheia de jargões, para mostrar domínio.",
+    "Vaga, para evitar compromisso."
+   ],
+   "correta": 1,
+   "resposta": "Clara, inequívoca e polida.",
+   "dica": "Não deixa dúvida e respeita.",
+   "explicacao": "A comunicação assertiva é fluida, clara, inequívoca, polida, respeita as diferenças e não gera mal-entendido, com tom agradável e expressão coerente.",
+   "emOutrasPalavras": "Claro, educado e sem deixar dúvida.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Ruídos e assertividade",
+   "enunciado": "Além das palavras, o que a comunicação assertiva exige do comunicador?",
+   "opcoes": [
+    "Tom agradável, timbre audível e expressões coerentes.",
+    "Voz baixa, para não assustar o público.",
+    "Evitar olhar o público.",
+    "Falar o mais rápido possível."
+   ],
+   "correta": 0,
+   "resposta": "Tom agradável, timbre audível e expressões coerentes.",
+   "dica": "O material fala de voz e expressão.",
+   "explicacao": "A assertividade inclui tom agradável, intenção adequada, timbre sonoro mas audível e expressões faciais e corporais coerentes com a mensagem.",
+   "emOutrasPalavras": "Voz boa de ouvir e o corpo combinando com o que fala.",
+   "bizu": true
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Processo de comunicação",
+   "enunciado": "Qual o significado da palavra latina communicare, de onde vem comunicação?",
+   "opcoes": [
+    "Ordenar e comandar.",
+    "Informar, publicar, divulgar.",
+    "Partilhar, participar algo, tornar comum.",
+    "Falar, discursar, convencer."
+   ],
+   "correta": 2,
+   "resposta": "Partilhar, participar algo, tornar comum.",
+   "dica": "Pense em \"comum\".",
+   "explicacao": "Comunicação deriva de communicare: partilhar, participar algo, tornar comum.",
+   "emOutrasPalavras": "Comunicar é tornar algo comum entre as pessoas."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Processo de comunicação",
+   "enunciado": "No processo de comunicação, o que é a codificação?",
+   "opcoes": [
+    "Pôr a ideia em palavras, gestos ou códigos.",
+    "Interpretar a mensagem recebida.",
+    "O meio por onde a mensagem circula.",
+    "A resposta do receptor."
+   ],
+   "correta": 0,
+   "resposta": "Pôr a ideia em palavras, gestos ou códigos.",
+   "dica": "É feita pelo emissor.",
+   "explicacao": "Codificação é a transformação do pensamento em sinais compreensíveis: palavras, gestos ou códigos, como o código Q no rádio.",
+   "emOutrasPalavras": "É pôr a ideia em palavras ou sinais."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Processo de comunicação",
+   "enunciado": "O rádio HT, a voz direta e o Boletim Geral são exemplos de qual elemento?",
+   "opcoes": [
+    "Mensagem.",
+    "Feedback.",
+    "Codificação.",
+    "Canal."
+   ],
+   "correta": 3,
+   "resposta": "Canal.",
+   "dica": "É o meio físico.",
+   "explicacao": "O canal é o meio ou veículo por onde a mensagem codificada circula até o destino.",
+   "emOutrasPalavras": "É o caminho por onde a mensagem passa."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Processo de comunicação",
+   "enunciado": "O combatente responde \"Ciente, comandante\" ao receber a ordem. Esse é o elemento:",
+   "opcoes": [
+    "ruído.",
+    "canal.",
+    "feedback.",
+    "codificação."
+   ],
+   "correta": 2,
+   "resposta": "feedback.",
+   "dica": "Fecha o ciclo de mão dupla.",
+   "explicacao": "Feedback é a resposta do receptor ao emissor, que inverte os papéis e fecha o ciclo da comunicação.",
+   "emOutrasPalavras": "É a resposta que confirma que entendeu."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Processo de comunicação",
+   "enunciado": "O que é a decodificação?",
+   "opcoes": [
+    "A escolha do canal pelo emissor.",
+    "O receptor interpretar os sinais recebidos.",
+    "A interferência do ambiente que distorce a mensagem.",
+    "O conteúdo da ordem transmitida."
+   ],
+   "correta": 1,
+   "resposta": "O receptor interpretar os sinais recebidos.",
+   "dica": "Acontece do lado de quem recebe.",
+   "explicacao": "Decodificação é o processo pelo qual o receptor traduz e interpreta os sinais enviados pelo emissor.",
+   "emOutrasPalavras": "É o receptor entender o que foi dito."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Processo de comunicação",
+   "enunciado": "No processo de comunicação, o que é o ruído?",
+   "opcoes": [
+    "Só o barulho de sirenes.",
+    "A resposta negativa do receptor.",
+    "O tom de voz alto do emissor.",
+    "Qualquer interferência na compreensão da mensagem."
+   ],
+   "correta": 3,
+   "resposta": "Qualquer interferência na compreensão da mensagem.",
+   "dica": "Não é só barulho.",
+   "explicacao": "Ruído é qualquer interferência que distorce, atrasa ou impede a compreensão fiel da mensagem, seja física, semântica, psicológica ou intencional.",
+   "emOutrasPalavras": "Tudo que atrapalha a mensagem."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Relações humanas",
+   "enunciado": "Qual a diferença entre relações humanas e relações públicas?",
+   "opcoes": [
+    "Humanas são da imprensa; públicas são entre colegas de trabalho.",
+    "Humanas: entre pessoas; públicas: da organização com seus públicos.",
+    "Humanas valem só fora do trabalho; públicas só dentro dele.",
+    "São sinônimos e podem ser usados da mesma forma."
+   ],
+   "correta": 1,
+   "resposta": "Humanas: entre pessoas; públicas: da organização com seus públicos.",
+   "dica": "Uma é das pessoas; a outra, da entidade.",
+   "explicacao": "Relações humanas são o conjunto de interações com quem está ao nosso redor. Relações públicas são o processo contínuo pelo qual a organização busca obter e manter a boa vontade e compreensão dos públicos.",
+   "emOutrasPalavras": "Humanas: entre pessoas. Públicas: da instituição com a sociedade."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Relações humanas",
+   "enunciado": "As relações intrapessoais são aquelas:",
+   "opcoes": [
+    "consigo mesmo.",
+    "com os colegas de serviço.",
+    "com a imprensa e a comunidade.",
+    "com os superiores hierárquicos."
+   ],
+   "correta": 0,
+   "resposta": "consigo mesmo.",
+   "dica": "\"Intra\" quer dizer dentro.",
+   "explicacao": "Relações intrapessoais são consigo mesmo; interpessoais são com os outros, em eventos, família, escola e trabalho.",
+   "emOutrasPalavras": "Intra: com você mesmo. Inter: com os outros."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Relações humanas",
+   "enunciado": "Quais são os 4 pilares das relações intrapessoais?",
+   "opcoes": [
+    "Disciplina, hierarquia, coragem e honra.",
+    "Respeito e empatia.",
+    "Autoconhecimento, autocontrole, propósito, autocuidado.",
+    "Ethos, pathos, logos e retórica."
+   ],
+   "correta": 2,
+   "resposta": "Autoconhecimento, autocontrole, propósito, autocuidado.",
+   "dica": "Todos começam com \"auto\" ou falam de si.",
+   "explicacao": "As relações intrapessoais se sustentam em autoconhecimento, autocontrole, propósito e autocuidado.",
+   "emOutrasPalavras": "Conhecer-se, controlar-se, ter propósito e se cuidar."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Relações humanas",
+   "enunciado": "Qual a consequência de não haver relações humanas saudáveis no trabalho?",
+   "opcoes": [
+    "Conflitos, desmotivação e queda de produtividade.",
+    "Mais ideias novas e mais produtividade.",
+    "Hierarquia mais forte e menos ordens.",
+    "Menos trabalho para todos."
+   ],
+   "correta": 0,
+   "resposta": "Conflitos, desmotivação e queda de produtividade.",
+   "dica": "É o oposto de um ambiente agradável.",
+   "explicacao": "Sem boas relações surgem conflitos entre pares e com a chefia; o ambiente desmotiva, desagrega, estressa e reduz a produtividade.",
+   "emOutrasPalavras": "Ambiente ruim: briga, desânimo e menos trabalho feito."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Relações humanas",
+   "enunciado": "Quais são as três chaves da comunicação empática?",
+   "opcoes": [
+    "Ouvir, anotar e repetir exatamente a fala do outro em voz alta.",
+    "Concisão, clareza e calma na resposta.",
+    "Ethos, pathos e logos no discurso.",
+    "Compreender, sentir junto e entender a necessidade do outro."
+   ],
+   "correta": 3,
+   "resposta": "Compreender, sentir junto e entender a necessidade do outro.",
+   "dica": "Empatia é se colocar no lugar do outro.",
+   "explicacao": "Empatia é colocar-se no lugar do outro. Suas chaves são: compreender a perspectiva do outro, sentir o que ele sente e entender o que ele precisa de você.",
+   "emOutrasPalavras": "Entender, sentir junto e ver do que o outro precisa."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comunicação pública",
+   "enunciado": "Qual a diferença entre marketing comercial e comunicação pública?",
+   "opcoes": [
+    "O marketing é feito pelo Estado; a comunicação pública, por empresas.",
+    "Os dois buscam apenas vender produtos e serviços.",
+    "Marketing busca lucro; comunicação pública, o interesse público.",
+    "A comunicação pública busca fidelizar clientes a uma marca."
+   ],
+   "correta": 2,
+   "resposta": "Marketing busca lucro; comunicação pública, o interesse público.",
+   "dica": "Pense em lucro × cidadania.",
+   "explicacao": "O marketing comercial busca troca econômica e fidelização a uma marca privada; a comunicação pública visa ao interesse público, à cidadania e à preservação do capital simbólico.",
+   "emOutrasPalavras": "Empresa quer vender; bombeiro quer servir e manter a confiança."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comunicação pública",
+   "enunciado": "O que é o capital simbólico do Corpo de Bombeiros?",
+   "opcoes": [
+    "O orçamento anual destinado à corporação pelo Estado.",
+    "Prestígio, autoridade legítima e confiança da sociedade.",
+    "O número de viaturas e quartéis do Estado.",
+    "As redes sociais e os seguidores da instituição."
+   ],
+   "correta": 1,
+   "resposta": "Prestígio, autoridade legítima e confiança da sociedade.",
+   "dica": "Não é dinheiro.",
+   "explicacao": "Capital simbólico é o prestígio, a autoridade legítima e a confiança depositados pela sociedade. A comunicação pública atua para preservá-lo.",
+   "emOutrasPalavras": "É a confiança e o respeito que o povo tem pelo bombeiro."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comunicação pública",
+   "enunciado": "Para Baldissera, como deve ser o conceito-imagem no setor público?",
+   "opcoes": [
+    "Uma maquiagem para esconder as falhas.",
+    "Uma campanha publicitária igual à das empresas privadas.",
+    "Algo que depende só das redes sociais.",
+    "Reflexo da identidade real, sem maquiagem."
+   ],
+   "correta": 3,
+   "resposta": "Reflexo da identidade real, sem maquiagem.",
+   "dica": "Ele usa a palavra \"maquiagem\".",
+   "explicacao": "Segundo Baldissera, no setor público o conceito-imagem não pode ser maquiagem: deve refletir a identidade real e a entrega operacional.",
+   "emOutrasPalavras": "A imagem tem que mostrar o que a corporação realmente é e faz."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comunicação pública",
+   "enunciado": "A comunicação social engloba quais elementos, segundo a aula?",
+   "opcoes": [
+    "Ordem e disciplina.",
+    "Persuasão, informação e entretenimento.",
+    "Codificação, canal e ruído.",
+    "Identidade, imagem e reputação."
+   ],
+   "correta": 1,
+   "resposta": "Persuasão, informação e entretenimento.",
+   "dica": "É a relação da sociedade com os meios de massa.",
+   "explicacao": "A comunicação social é a relação entre a sociedade e os meios de comunicação de massa e engloba a persuasão, a informação e o entretenimento.",
+   "emOutrasPalavras": "Convencer, informar e entreter."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comunicação pública",
+   "enunciado": "Qual destes é um objetivo da Comunicação Social no CBMPR?",
+   "opcoes": [
+    "Propagar conhecimento de segurança e prevenção.",
+    "Vender serviços de vistoria à população.",
+    "Substituir o atendimento direto das ocorrências pelo site.",
+    "Evitar todo contato com a imprensa."
+   ],
+   "correta": 0,
+   "resposta": "Propagar conhecimento de segurança e prevenção.",
+   "dica": "Pense na missão preventiva.",
+   "explicacao": "Entre os objetivos estão divulgar valores, informar a missão, ser acessível, propagar conhecimento de segurança e prevenção e cultivar boa reputação.",
+   "emOutrasPalavras": "Ensinar a população a se prevenir."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "ASSECOM e porta-voz",
+   "enunciado": "Qual lei trata da ASSECOM na Lei de Organização Básica do CBMPR?",
+   "opcoes": [
+    "Lei nº 669/2023, art. 1º.",
+    "Lei nº 14.432/2018, art. 5º.",
+    "Lei nº 22.206/2024, art. 18.",
+    "Lei nº 9.077/1985, art. 22."
+   ],
+   "correta": 2,
+   "resposta": "Lei nº 22.206/2024, art. 18.",
+   "dica": "É de 2024.",
+   "explicacao": "A Lei nº 22.206, de 29/11/2024 (LOB do CBMPR), no art. 18, trata da Assessoria de Comunicação Organizacional (ASSECOM).",
+   "emOutrasPalavras": "LOB de 2024, artigo 18."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "ASSECOM e porta-voz",
+   "enunciado": "A ASSECOM pertence a qual nível da estrutura do CBMPR?",
+   "opcoes": [
+    "Nível de direção geral.",
+    "Nível de execução operacional.",
+    "Nível de apoio logístico.",
+    "Nível de unidades de bombeiro."
+   ],
+   "correta": 0,
+   "resposta": "Nível de direção geral.",
+   "dica": "Ela assessora o Comando-Geral.",
+   "explicacao": "Pela LOB, a ASSECOM pertence ao nível de direção geral e presta assessoramento ao Comando-Geral.",
+   "emOutrasPalavras": "Fica lá em cima, junto ao Comando-Geral."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "ASSECOM e porta-voz",
+   "enunciado": "Qual destas atividades compete à ASSECOM?",
+   "opcoes": [
+    "Combate a incêndio em ocorrências de grande porte.",
+    "Vistoria técnica das edificações do Estado.",
+    "Formação de praças nos cursos militares.",
+    "Campanhas preventivas e assessoria de imprensa."
+   ],
+   "correta": 3,
+   "resposta": "Campanhas preventivas e assessoria de imprensa.",
+   "dica": "Veja o art. 18 da LOB.",
+   "explicacao": "Compete à ASSECOM: comunicação social, campanhas de educação preventiva e assessoria de imprensa; e organização de solenidades na sede, orientando e fiscalizando eventos nas demais unidades.",
+   "emOutrasPalavras": "Comunicação, campanhas, imprensa e solenidades."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "ASSECOM e porta-voz",
+   "enunciado": "Na ausência da ASSECOM no local da ocorrência, quem atua como porta-voz?",
+   "opcoes": [
+    "O militar mais moderno da guarnição.",
+    "O primeiro repórter que chegar ao local.",
+    "O oficial ou praça mais antigo no local.",
+    "O condutor da primeira viatura."
+   ],
+   "correta": 2,
+   "resposta": "O oficial ou praça mais antigo no local.",
+   "dica": "Segue a hierarquia.",
+   "explicacao": "Na ausência da ASSECOM, o oficial ou praça mais antigo no local representa o CBMPR perante as equipes de reportagem.",
+   "emOutrasPalavras": "Fala o mais antigo presente."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "ASSECOM e porta-voz",
+   "enunciado": "Qual norma regulamenta a estrutura e as atribuições da ASSECOM?",
+   "opcoes": [
+    "Lei nº 22.206/2024, art. 50.",
+    "Portaria nº 669/2023 do CBMPR.",
+    "Portaria nº 002/2015 do CBMPR.",
+    "Decreto Estadual nº 18/2001."
+   ],
+   "correta": 1,
+   "resposta": "Portaria nº 669/2023 do CBMPR.",
+   "dica": "É uma portaria de 2023.",
+   "explicacao": "A Portaria nº 669/2023 do CBMPR regulamenta a estrutura, a organização e as atribuições funcionais da ASSECOM.",
+   "emOutrasPalavras": "Portaria 669 de 2023."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "ASSECOM e porta-voz",
+   "enunciado": "Nas unidades do CBMPR, quem é o responsável pela comunicação social?",
+   "opcoes": [
+    "O comandante-geral da corporação.",
+    "O chefe da seção de logística.",
+    "O militar mais moderno da unidade.",
+    "O subcomandante da unidade."
+   ],
+   "correta": 3,
+   "resposta": "O subcomandante da unidade.",
+   "dica": "Veja a estrutura apresentada na aula.",
+   "explicacao": "Pela estrutura da aula, a comunicação social no CBMPR envolve a ASSECOM, a CRBM (CRB2) e, nas unidades, o subcomandante.",
+   "emOutrasPalavras": "Na unidade, é o subcomandante."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Públicos",
+   "enunciado": "Por que a divisão \"público interno × externo\" é considerada insuficiente hoje?",
+   "opcoes": [
+    "Porque o CBMPR não tem mais público interno.",
+    "Porque ignora as redes de influência sobre a reputação.",
+    "Porque a lei proíbe classificar públicos.",
+    "Porque só a imprensa importa para a reputação da corporação."
+   ],
+   "correta": 1,
+   "resposta": "Porque ignora as redes de influência sobre a reputação.",
+   "dica": "Compare a visão tradicional com a contemporânea.",
+   "explicacao": "A visão tradicional usa só barreiras geográficas. A contemporânea mapeia redes dinâmicas, por influência, reciprocidade e poder de interferência na reputação.",
+   "emOutrasPalavras": "Dividir só em dentro e fora não mostra quem influencia de verdade."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Públicos",
+   "enunciado": "Governador, SESP, parlamentares e prefeitos são públicos:",
+   "opcoes": [
+    "essenciais constituintes.",
+    "essenciais operacionais.",
+    "de redes de interferência.",
+    "latentes."
+   ],
+   "correta": 0,
+   "resposta": "essenciais constituintes.",
+   "dica": "São o Poder Público.",
+   "explicacao": "Os públicos essenciais se dividem em constituintes (Poder Público) e operacionais (a tropa). Governador, SESP, parlamentares e prefeitos são constituintes.",
+   "emOutrasPalavras": "É o Poder Público que sustenta a corporação."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Públicos",
+   "enunciado": "Oficiais, praças da ativa e da reserva e bombeiros comunitários são públicos:",
+   "opcoes": [
+    "essenciais constituintes.",
+    "de redes de interferência.",
+    "essenciais operacionais.",
+    "conscientes."
+   ],
+   "correta": 2,
+   "resposta": "essenciais operacionais.",
+   "dica": "É a tropa.",
+   "explicacao": "Os públicos operacionais são a tropa: oficiais, praças da ativa e reserva, administrativos e bombeiros comunitários.",
+   "emOutrasPalavras": "É quem opera: a tropa."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Públicos",
+   "enunciado": "PMPR, SAMU e concessionárias fazem parte de qual grupo de públicos?",
+   "opcoes": [
+    "Parceiros, nas redes de interferência.",
+    "Constituintes, nos públicos essenciais.",
+    "Operacionais, nos públicos essenciais.",
+    "Mídia local, nas redes de interferência."
+   ],
+   "correta": 0,
+   "resposta": "Parceiros, nas redes de interferência.",
+   "dica": "Atuam junto nas operações.",
+   "explicacao": "Nas redes de interferência estão os parceiros (PMPR, Polícia Civil, SAMU, IAT, concessionárias), a mídia local e a comunidade.",
+   "emOutrasPalavras": "São os parceiros de operação."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Públicos",
+   "enunciado": "Pela teoria situacional de Grunig, o público que sabe do risco, mas fica passivo, é o:",
+   "opcoes": [
+    "latente.",
+    "ativo.",
+    "constituinte.",
+    "consciente."
+   ],
+   "correta": 3,
+   "resposta": "consciente.",
+   "dica": "Sabe, mas não age.",
+   "explicacao": "Latente: enfrenta o risco sem identificá-lo. Consciente: sabe do risco, mas fica passivo. Ativo: busca informação e previne.",
+   "emOutrasPalavras": "Sabe do perigo, mas não faz nada: consciente."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Públicos",
+   "enunciado": "Qual é a missão estratégica da comunicação, segundo a teoria situacional?",
+   "opcoes": [
+    "Transformar públicos ativos em latentes.",
+    "Manter o público consciente sempre passivo.",
+    "Transformar públicos latentes em públicos ativos.",
+    "Separar os públicos."
+   ],
+   "correta": 2,
+   "resposta": "Transformar públicos latentes em públicos ativos.",
+   "dica": "O objetivo é levar à ação.",
+   "explicacao": "A missão da comunicação estratégica é transformar públicos latentes em ativos: que busquem informação, sigam diretrizes e atuem na prevenção.",
+   "emOutrasPalavras": "Fazer quem nem sabe do risco passar a se prevenir."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Públicos",
+   "enunciado": "O que defende a teoria simétrica de duas vias (Grunig)?",
+   "opcoes": [
+    "Comunicação feita só para a sociedade pensar bem da corporação.",
+    "Diálogo em que a organização ouve e ajusta as próprias ações.",
+    "Comunicação de mão única, do comando para o público.",
+    "Evitar ouvir o público para não perder autoridade."
+   ],
+   "correta": 1,
+   "resposta": "Diálogo em que a organização ouve e ajusta as próprias ações.",
+   "dica": "Duas vias: falar e ouvir.",
+   "explicacao": "A comunicação simétrica de duas vias é um diálogo: a organização ouve as demandas dos públicos e ajusta suas ações até haver entendimento mútuo, evitando crises.",
+   "emOutrasPalavras": "Conversa de verdade: ouvir e mudar quando precisa."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Públicos",
+   "enunciado": "O público que enfrenta um risco, mas ainda não o identificou, é o:",
+   "opcoes": [
+    "consciente.",
+    "ativo.",
+    "operacional.",
+    "latente."
+   ],
+   "correta": 3,
+   "resposta": "latente.",
+   "dica": "Ele ainda nem percebeu.",
+   "explicacao": "O público latente enfrenta riscos e problemas, mas ainda não os identificou de forma consciente.",
+   "emOutrasPalavras": "Nem percebeu o risco ainda: latente."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Fluxos de informação",
+   "enunciado": "Diretrizes de comando e o Boletim Geral seguem qual fluxo de informação?",
+   "opcoes": [
+    "Ascendente.",
+    "Descendente.",
+    "Horizontal.",
+    "Transversal."
+   ],
+   "correta": 1,
+   "resposta": "Descendente.",
+   "dica": "Vêm do escalão superior.",
+   "explicacao": "O fluxo descendente vai de cima para baixo: diretrizes, BG, regulamentos e ordens técnicas.",
+   "emOutrasPalavras": "De cima para baixo."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Fluxos de informação",
+   "enunciado": "Relatórios de ocorrências enviados das frações ao Comando seguem qual fluxo?",
+   "opcoes": [
+    "Ascendente.",
+    "Descendente.",
+    "Horizontal.",
+    "Transversal."
+   ],
+   "correta": 0,
+   "resposta": "Ascendente.",
+   "dica": "Sobem na hierarquia.",
+   "explicacao": "O fluxo ascendente vai de baixo para cima: feedbacks operacionais, diagnósticos e relatórios encaminhados ao Comando.",
+   "emOutrasPalavras": "De baixo para cima."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Fluxos de informação",
+   "enunciado": "O alinhamento tático entre batalhões é exemplo de qual fluxo?",
+   "opcoes": [
+    "Ascendente.",
+    "Descendente.",
+    "Horizontal.",
+    "Transversal."
+   ],
+   "correta": 2,
+   "resposta": "Horizontal.",
+   "dica": "Entre pares do mesmo nível.",
+   "explicacao": "O fluxo horizontal ocorre entre pares e órgãos do mesmo nível hierárquico, como seções do Estado-Maior e batalhões.",
+   "emOutrasPalavras": "Entre iguais: horizontal."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Fluxos de informação",
+   "enunciado": "A ASSECOM unificando a fala institucional entre vários níveis numa crise é exemplo de fluxo:",
+   "opcoes": [
+    "transversal.",
+    "descendente.",
+    "ascendente.",
+    "horizontal."
+   ],
+   "correta": 0,
+   "resposta": "transversal.",
+   "dica": "Integrado, multissetorial e em tempo real.",
+   "explicacao": "O fluxo transversal é a atuação integrada, dinâmica e multissetorial em tempo real, como a ASSECOM durante crises.",
+   "emOutrasPalavras": "Atravessa todos os níveis: transversal."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Identidade, imagem e reputação",
+   "enunciado": "Qual dimensão responde \"o que somos\"?",
+   "opcoes": [
+    "Imagem.",
+    "Reputação.",
+    "Capital simbólico.",
+    "Identidade."
+   ],
+   "correta": 3,
+   "resposta": "Identidade.",
+   "dica": "É a personalidade da corporação.",
+   "explicacao": "A identidade é a personalidade da corporação (Torquato): valores, princípios, conceitos e competências. Reside na própria instituição.",
+   "emOutrasPalavras": "Identidade é quem a gente é."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Identidade, imagem e reputação",
+   "enunciado": "Por que a imagem é chamada de \"sombra da identidade\"?",
+   "opcoes": [
+    "Porque esconde as falhas da corporação.",
+    "Porque só aparece em crises e tragédias.",
+    "Porque é a identidade em ação, percebida pelo público.",
+    "Porque é criada pela imprensa sem relação com a instituição."
+   ],
+   "correta": 2,
+   "resposta": "Porque é a identidade em ação, percebida pelo público.",
+   "dica": "Uma sombra segue o corpo.",
+   "explicacao": "A imagem é a identidade em ação percebida pelo público no contato imediato. Ela se manifesta por comunicação, atitudes, serviços e relacionamento.",
+   "emOutrasPalavras": "A imagem acompanha o que a gente é, como uma sombra."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Identidade, imagem e reputação",
+   "enunciado": "Quais são os 4 pilares pelos quais a imagem se manifesta?",
+   "opcoes": [
+    "Valores, princípios, conceitos e sistemas.",
+    "Comunicação, atitudes, serviços e relacionamento.",
+    "Ethos, pathos, logos e retórica.",
+    "Emissor e receptor."
+   ],
+   "correta": 1,
+   "resposta": "Comunicação, atitudes, serviços e relacionamento.",
+   "dica": "São coisas visíveis ao público.",
+   "explicacao": "A imagem se manifesta pela comunicação (mensagens), pelas atitudes do dia a dia, pelos serviços entregues e pelo relacionamento com a sociedade.",
+   "emOutrasPalavras": "O que se fala, como se age, o que se entrega e como se trata as pessoas."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Identidade, imagem e reputação",
+   "enunciado": "Onde existe a reputação?",
+   "opcoes": [
+    "No regulamento interno da corporação.",
+    "Nos valores escritos da instituição.",
+    "Nas redes sociais oficiais do CBMPR.",
+    "Apenas na mente das outras pessoas."
+   ],
+   "correta": 3,
+   "resposta": "Apenas na mente das outras pessoas.",
+   "dica": "Ela não é controlada diretamente.",
+   "explicacao": "A reputação é o resultado acumulado das experiências e percepções ao longo do tempo e existe apenas na mente das outras pessoas, como atalho de confiança.",
+   "emOutrasPalavras": "Reputação é o que os outros pensam de você."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Identidade, imagem e reputação",
+   "enunciado": "Em que se baseia a reputação?",
+   "opcoes": [
+    "Em uma boa campanha publicitária de lançamento.",
+    "Na coerência entre o que dizemos e fazemos.",
+    "No número de seguidores nas redes sociais.",
+    "Em evitar qualquer contato com a imprensa."
+   ],
+   "correta": 1,
+   "resposta": "Na coerência entre o que dizemos e fazemos.",
+   "dica": "É construída ao longo do tempo.",
+   "explicacao": "A reputação se baseia na expectativa de desempenho gerada pela coerência contínua entre discurso e prática, ao longo do tempo.",
+   "emOutrasPalavras": "Fazer o que fala, sempre."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Identidade, imagem e reputação",
+   "enunciado": "Coragem, honra, dedicação e ética são, para o CBMPR, parte da:",
+   "opcoes": [
+    "identidade (valores).",
+    "imagem (serviços).",
+    "reputação (expectativas).",
+    "teoria situacional."
+   ],
+   "correta": 0,
+   "resposta": "identidade (valores).",
+   "dica": "São os valores da instituição.",
+   "explicacao": "Os valores (coragem, honra, dedicação e ética) e os princípios compõem a identidade, o que a corporação é.",
+   "emOutrasPalavras": "São os valores: identidade."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Imprensa e crise",
+   "enunciado": "Quais são os 3 C's no atendimento à imprensa?",
+   "opcoes": [
+    "Coragem, Comando e Controle.",
+    "Contexto, Conteúdo e Conclusão.",
+    "Concisão, Clareza e Calma.",
+    "Credibilidade, Cordialidade e Confiança."
+   ],
+   "correta": 2,
+   "resposta": "Concisão, Clareza e Calma.",
+   "dica": "Valem para entrevistas ao vivo.",
+   "explicacao": "A técnica dos 3 C's orienta manter concisão, clareza e calma durante as entrevistas.",
+   "emOutrasPalavras": "Fala pouco, claro e com calma."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Imprensa e crise",
+   "enunciado": "Na entrevista no local do sinistro, o porta-voz deve repassar:",
+   "opcoes": [
+    "apenas fatos confirmados, preservando vítimas e familiares.",
+    "todas as suspeitas, para mostrar transparência.",
+    "o nome e a foto das vítimas, para informar logo as famílias.",
+    "sua opinião pessoal sobre os culpados."
+   ],
+   "correta": 0,
+   "resposta": "apenas fatos confirmados, preservando vítimas e familiares.",
+   "dica": "Preservação e sigilo.",
+   "explicacao": "O porta-voz protege a dignidade e a identidade das vítimas e familiares, repassando apenas fatos confirmados.",
+   "emOutrasPalavras": "Só o que é certo, e sem expor a vítima."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Imprensa e crise",
+   "enunciado": "Qual a diferença entre comunicação operacional e institucional?",
+   "opcoes": [
+    "Operacional: redes sociais; institucional: rádio da guarnição.",
+    "Operacional: só para a imprensa; institucional: só para a tropa.",
+    "Não há diferença entre elas no CBMPR.",
+    "Operacional: ordens objetivas; institucional: imagem da corporação."
+   ],
+   "correta": 3,
+   "resposta": "Operacional: ordens objetivas; institucional: imagem da corporação.",
+   "dica": "Uma é na ocorrência; a outra, na imagem.",
+   "explicacao": "A comunicação operacional ocorre em ocorrências, briefings e ordens, exigindo objetividade e precisão. A institucional representa a imagem do CBMPR, exigindo postura, autoridade técnica e empatia.",
+   "emOutrasPalavras": "Na ocorrência: direto ao ponto. Para a sociedade: postura e imagem."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Imprensa e crise",
+   "enunciado": "Em uma crise, por que usar comandos imperativos curtos?",
+   "opcoes": [
+    "Para que a imprensa não entenda a situação.",
+    "Porque frases longas são proibidas no rádio.",
+    "Frases diretas evitam boatos e incertezas.",
+    "Para economizar a bateria dos equipamentos."
+   ],
+   "correta": 2,
+   "resposta": "Frases diretas evitam boatos e incertezas.",
+   "dica": "Pense na gestão do pânico.",
+   "explicacao": "Na comunicação de crise, comandos imperativos curtos, diretos e sem hesitação evitam a proliferação de boatos e incertezas.",
+   "emOutrasPalavras": "Ordem curta e firme não deixa espaço para boato."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Imprensa e crise",
+   "enunciado": "O que fazer antes do briefing externo numa grande ocorrência?",
+   "opcoes": [
+    "Deixar cada militar falar o que viu à imprensa.",
+    "Alinhar as informações para todos falarem a mesma língua.",
+    "Esperar o fim da ocorrência para só então alinhar a equipe.",
+    "Divulgar primeiro nas redes pessoais."
+   ],
+   "correta": 1,
+   "resposta": "Alinhar as informações para todos falarem a mesma língua.",
+   "dica": "Evitar versões diferentes.",
+   "explicacao": "O alinhamento de informações garante que todos no Posto de Comando falem a mesma língua antes do briefing externo.",
+   "emOutrasPalavras": "Combina com a equipe antes de falar para fora."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tríade da oratória",
+   "enunciado": "Quem sistematizou os três pilares da oratória, e em qual obra?",
+   "opcoes": [
+    "Platão, em \"A República\".",
+    "Grunig, em \"Teoria Situacional\".",
+    "Mehrabian, em \"Mensagens Silenciosas\".",
+    "Aristóteles, em \"Retórica\"."
+   ],
+   "correta": 3,
+   "resposta": "Aristóteles, em \"Retórica\".",
+   "dica": "Cerca de 350 a.C.",
+   "explicacao": "Aristóteles, por volta de 350 a.C., em seu tratado \"Retórica\", sistematizou ethos, pathos e logos.",
+   "emOutrasPalavras": "Foi Aristóteles."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tríade da oratória",
+   "enunciado": "O ethos está ligado a:",
+   "opcoes": [
+    "emoção e conexão.",
+    "credibilidade e autoridade.",
+    "lógica e argumentação.",
+    "ruído e canal."
+   ],
+   "correta": 1,
+   "resposta": "credibilidade e autoridade.",
+   "dica": "É quem fala.",
+   "explicacao": "Ethos é a credibilidade e autoridade de quem fala: farda alinhada, postura, contato visual, domínio do POP e coerência.",
+   "emOutrasPalavras": "Ethos: confiam em você?"
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tríade da oratória",
+   "enunciado": "O pathos está ligado a:",
+   "opcoes": [
+    "emoção e conexão emocional.",
+    "credibilidade e autoridade.",
+    "lógica e argumentação.",
+    "hierarquia e disciplina."
+   ],
+   "correta": 0,
+   "resposta": "emoção e conexão emocional.",
+   "dica": "É o lado do ouvinte.",
+   "explicacao": "Pathos é a emoção e a conexão emocional com o ouvinte: histórias, metáforas, ritmo e empatia.",
+   "emOutrasPalavras": "Pathos: tocou as pessoas?"
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tríade da oratória",
+   "enunciado": "O logos está ligado a:",
+   "opcoes": [
+    "emoção e storytelling.",
+    "postura e fardamento.",
+    "lógica e argumentação clara.",
+    "sigilo e preservação da vítima."
+   ],
+   "correta": 2,
+   "resposta": "lógica e argumentação clara.",
+   "dica": "É o que se diz.",
+   "explicacao": "Logos é a sustentação racional: argumentos claros, evidências e dados, conclusão irrefutável e ausência de falácias.",
+   "emOutrasPalavras": "Logos: faz sentido?"
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tríade da oratória",
+   "enunciado": "Segundo o material, cerca de quanto das decisões humanas é movido pela emoção?",
+   "opcoes": [
+    "80%.",
+    "7%.",
+    "38%.",
+    "55%."
+   ],
+   "correta": 0,
+   "resposta": "80%.",
+   "dica": "É um dado do pathos.",
+   "explicacao": "Cerca de 80% das decisões humanas são movidas pela emoção e justificadas pela razão; por isso o pathos é tão importante.",
+   "emOutrasPalavras": "A maioria: uns 80%."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tríade da oratória",
+   "enunciado": "Domínio do assunto, fontes confiáveis e coerência são os pilares da confiança de qual elemento?",
+   "opcoes": [
+    "Pathos.",
+    "Logos.",
+    "Feedback.",
+    "Ethos."
+   ],
+   "correta": 3,
+   "resposta": "Ethos.",
+   "dica": "Credibilidade.",
+   "explicacao": "São os pilares da confiança do ethos: domínio técnico do POP, uso de fontes oficiais e coerência entre palavras e ações.",
+   "emOutrasPalavras": "Isso dá credibilidade: ethos."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tríade da oratória",
+   "enunciado": "Responder às dúvidas do público antes que sejam formuladas é uma técnica de:",
+   "opcoes": [
+    "pathos (vulnerabilidade).",
+    "ethos (apresentação pessoal).",
+    "logos (refutação antecipada).",
+    "ruído (intencional)."
+   ],
+   "correta": 2,
+   "resposta": "logos (refutação antecipada).",
+   "dica": "Faz parte da estrutura lógica.",
+   "explicacao": "No logos, as refutações antecipadas respondem às dúvidas antes que surjam, junto com casos reais e a eliminação de falácias.",
+   "emOutrasPalavras": "Antecipar a dúvida é argumentação: logos."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tríade da oratória",
+   "enunciado": "Contar histórias reais de salvamentos para engajar o público é técnica de:",
+   "opcoes": [
+    "logos.",
+    "pathos.",
+    "ethos.",
+    "codificação."
+   ],
+   "correta": 1,
+   "resposta": "pathos.",
+   "dica": "Cria imagens mentais e conexão.",
+   "explicacao": "Storytelling e exemplos são técnicas do pathos: criam imagens mentais e conexão emocional com o ouvinte.",
+   "emOutrasPalavras": "Contar história mexe com a emoção: pathos."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Não-verbal e apresentação",
+   "enunciado": "Pela regra de Albert Mehrabian, qual parte pesa mais na percepção da mensagem face a face?",
+   "opcoes": [
+    "O conteúdo verbal (55%).",
+    "O tom de voz (55%).",
+    "As palavras e o tom igualmente (50%).",
+    "A expressão corporal (55%)."
+   ],
+   "correta": 3,
+   "resposta": "A expressão corporal (55%).",
+   "dica": "As palavras são a menor parte.",
+   "explicacao": "Mehrabian: 55% expressão corporal, 38% tom e vocalização e 7% conteúdo verbal.",
+   "emOutrasPalavras": "O corpo fala mais que as palavras."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Não-verbal e apresentação",
+   "enunciado": "Pela regra de Mehrabian, quanto pesa o conteúdo verbal (as palavras)?",
+   "opcoes": [
+    "38%.",
+    "7%.",
+    "55%.",
+    "80%."
+   ],
+   "correta": 1,
+   "resposta": "7%.",
+   "dica": "É a menor fatia.",
+   "explicacao": "O conteúdo verbal responde por 7% do impacto percebido; tom e vocalização, 38%; expressão corporal, 55%.",
+   "emOutrasPalavras": "As palavras: só 7%."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Não-verbal e apresentação",
+   "enunciado": "Como é a respiração diafragmática 4x4 usada para controlar o nervosismo?",
+   "opcoes": [
+    "Inspira em 4 s, segura 4 s e expira em 4 s.",
+    "Inspira 4 vezes seguidas e expira uma vez.",
+    "Respira 4 vezes por minuto durante 4 minutos.",
+    "Inspira pela boca e expira pelo nariz 4 vezes."
+   ],
+   "correta": 0,
+   "resposta": "Inspira em 4 s, segura 4 s e expira em 4 s.",
+   "dica": "São três tempos iguais.",
+   "explicacao": "Na respiração 4x4 inspira-se em 4 segundos, segura-se 4 segundos e expira-se em 4 segundos, para desacelerar o coração antes de falar.",
+   "emOutrasPalavras": "Puxa 4, segura 4, solta 4."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Não-verbal e apresentação",
+   "enunciado": "Qual é o melhor antídoto contra o nervosismo, segundo a aula?",
+   "opcoes": [
+    "Decorar o discurso palavra por palavra.",
+    "Evitar olhar para a plateia.",
+    "O domínio técnico do assunto (POP).",
+    "Falar o mais rápido possível."
+   ],
+   "correta": 2,
+   "resposta": "O domínio técnico do assunto (POP).",
+   "dica": "Quem sabe não hesita.",
+   "explicacao": "O conhecimento profundo do Procedimento Operacional Padrão é apontado como o melhor antídoto contra o nervosismo.",
+   "emOutrasPalavras": "Saber bem o assunto tira o nervoso."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Não-verbal e apresentação",
+   "enunciado": "Qual estilo de linguagem combina com um briefing operacional no início do turno?",
+   "opcoes": [
+    "Técnico, direto e objetivo.",
+    "Formal e protocolar.",
+    "Didático e interativo.",
+    "Emotivo e cheio de histórias."
+   ],
+   "correta": 0,
+   "resposta": "Técnico, direto e objetivo.",
+   "dica": "É sobre missões e segurança.",
+   "explicacao": "No briefing operacional o estilo é técnico, direto e objetivo, com foco em missões, normas de segurança e equipamentos.",
+   "emOutrasPalavras": "Briefing: direto ao ponto."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Não-verbal e apresentação",
+   "enunciado": "Qual estilo combina com uma passagem de comando ou solenidade?",
+   "opcoes": [
+    "Técnico e direto, sem formalidades.",
+    "Acessível e transparente, como uma coletiva.",
+    "Didático e interativo, como uma palestra.",
+    "Formal e protocolar (cerimonial militar)."
+   ],
+   "correta": 3,
+   "resposta": "Formal e protocolar (cerimonial militar).",
+   "dica": "Respeito à hierarquia e à história.",
+   "explicacao": "Na passagem de comando e solenidade o estilo é formal e protocolar, com foco no respeito à hierarquia e às conquistas da tropa.",
+   "emOutrasPalavras": "Solenidade: formal."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Não-verbal e apresentação",
+   "enunciado": "Qual a ordem do roteiro de apresentação?",
+   "opcoes": [
+    "Conclusão, contexto, exórdio e dados.",
+    "Dados, exórdio, conclusão e contexto.",
+    "Exórdio, contexto, solução/dados e conclusão.",
+    "Contexto, conclusão, dados técnicos e exórdio."
+   ],
+   "correta": 2,
+   "resposta": "Exórdio, contexto, solução/dados e conclusão.",
+   "dica": "Começa com o gancho.",
+   "explicacao": "O roteiro tem 4 etapas: exórdio (gancho), contexto, solução/dados e conclusão com chamada para ação.",
+   "emOutrasPalavras": "Gancho, situação, solução e fechamento."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Não-verbal e apresentação",
+   "enunciado": "O que é o contato visual em triângulo?",
+   "opcoes": [
+    "Olhar só para a pessoa mais importante da sala.",
+    "Alternar o olhar entre frente, esquerda e direita.",
+    "Olhar para o teto para não perder a concentração.",
+    "Olhar para o slide."
+   ],
+   "correta": 1,
+   "resposta": "Alternar o olhar entre frente, esquerda e direita.",
+   "dica": "Serve para engajar toda a plateia.",
+   "explicacao": "O contato visual em triângulo alterna o olhar entre frente, esquerda e direita do público, engajando toda a plateia.",
+   "emOutrasPalavras": "Olha para todos os lados da plateia."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Não-verbal e apresentação",
+   "enunciado": "Segundo a aula, o que reduz a eficácia da comunicação do bombeiro?",
+   "opcoes": [
+    "Postura firme.",
+    "Domínio dos fatos técnicos.",
+    "Empatia com a população.",
+    "O uso excessivo de jargões burocráticos."
+   ],
+   "correta": 3,
+   "resposta": "O uso excessivo de jargões burocráticos.",
+   "dica": "Os outros itens são valorizados.",
+   "explicacao": "A sociedade e a tropa valorizam postura firme, domínio dos fatos e empatia; o excesso de jargões reduz a clareza e distancia o bombeiro do ouvinte.",
+   "emOutrasPalavras": "Falar difícil demais atrapalha."
+  }
+ ]
+};
+
+</script>
+<script>
+/*
+ * Motor de quiz do Estudos Fontana.
+ * Lê o banco carregado em window.QUIZ_DATA (ver data/*.js). Não depende do conteúdo:
+ * qualquer matéria nova usa o mesmo motor, só troca o arquivo de dados.
+ *
+ * Formato de cada questão:
+ *   tipo: "escolha" (opcoes + correta: índice) ou "texto" (aceitos: lista de respostas aceitas)
+ *   assunto, enunciado, resposta (texto exibido como correta)
+ *   alvo (opcional): { fig, s:[x,y], t:[x,y], vista?:[x,y,w,h] } para marcar a figura com seta
+ *   dica, explicacao, emOutrasPalavras
+ */
+(function () {
+  'use strict';
+
+  var app = document.getElementById('app');
+  var params = new URLSearchParams(location.search);
+  var mId = params.get('m');
+  // Modo offline: o arquivo baixado já traz tudo embutido (window.QUIZ_OFFLINE) e não tem links para o resto da plataforma.
+  var OFF = !!window.QUIZ_OFFLINE;
+  var M = OFF ? (window.MATERIAS || [])[0] : (mId && window.achaMateria ? window.achaMateria(mId) : null);
+
+  var D = null;       // dados carregados
+  var ordem = [];     // índices das questões em D.questoes, na ordem da rodada
+  var R = {};         // resposta por índice de questão: { estado, escolha, texto }
+  var dicaAberta = {};
+  var pos = 0;        // posição atual em ordem
+  var tela = 'inicio';
+  var rodada = 0;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function embaralha(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    // questões com `bizu` (assunto que o instrutor disse que cai) vêm primeiro, embaralhadas entre si;
+    // questões com `origem` (ex.: do instrutor) vão sempre para o fim, na ordem original
+    var vem = function (x) { return D.questoes[x] && D.questoes[x].origem; };
+    var biz = function (x) { return D.questoes[x] && D.questoes[x].bizu && !D.questoes[x].origem; };
+    return a.filter(biz).concat(a.filter(function (x) { return !vem(x) && !biz(x); }), a.filter(vem).sort(function (x, y) { return x - y; }));
+  }
+
+  // ---- comparação de respostas digitadas (sem acento, sem palavras de ligação)
+  var STOP = ['de', 'do', 'da', 'dos', 'das', 'ou', 'em', 'com', 'tipo', 'para', 'uma', 'nos', 'nas', 'por'];
+  function tokens(s) {
+    return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .split(/[^a-z0-9]+/).filter(function (t) { return t.length >= 3 && STOP.indexOf(t) < 0; });
+  }
+  function aceita(entrada, aliases) {
+    var inT = tokens(entrada);
+    if (!inT.length) return false;
+    return (aliases || []).some(function (a) {
+      var at = tokens(a);
+      return at.length && at.every(function (t) { return inT.indexOf(t) >= 0; });
+    });
+  }
+
+  // ---- figura com seta (coordenadas da imagem original)
+  function vistaDe(alvo, fig, cheia) {
+    if (cheia || alvo.fig !== 'f1') return [0, 0, fig.w, fig.h];
+    if (alvo.vista) return alvo.vista.slice();
+    var xs = [alvo.s[0], alvo.t[0]], ys = [alvo.s[1], alvo.t[1]];
+    var w = Math.max(480, Math.max.apply(null, xs) - Math.min.apply(null, xs) + 220), h = w * 0.62;
+    var cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, cy = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
+    var x = Math.min(Math.max(0, cx - w / 2), fig.w - w), y = Math.min(Math.max(0, cy - h / 2), fig.h - h);
+    return [x, y, w, h];
+  }
+  function figuraSVG(alvo, cheia) {
+    var fig = D.figuras[alvo.fig];
+    var v = vistaDe(alvo, fig, cheia), vx = v[0], vy = v[1], vw = v[2], vh = v[3];
+    var sw = cheia ? vw / 220 : vw / 140, hl = sw * 3.4, hw = sw * 1.8;
+    var sx = alvo.s[0], sy = alvo.s[1], tx = alvo.t[0], ty = alvo.t[1];
+    var ux = tx - sx, uy = ty - sy, L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
+    var Lmin = vw * 0.13;
+    if (L < Lmin) { sx = tx - ux * Lmin; sy = ty - uy * Lmin; }
+    var m = sw * 1.5;
+    sx = Math.min(vx + vw - m, Math.max(vx + m, sx)); sy = Math.min(vy + vh - m, Math.max(vy + m, sy));
+    var nx = -uy, ny = ux, bx = tx - ux * hl, by = ty - uy * hl;
+    var pts = tx + ',' + ty + ' ' + (bx + nx * hw) + ',' + (by + ny * hw) + ' ' + (bx - nx * hw) + ',' + (by - ny * hw);
+    return '<svg viewBox="' + vx + ' ' + vy + ' ' + vw + ' ' + vh + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura com seta apontando para a peça">' +
+      '<image href="' + fig.src + '" x="0" y="0" width="' + fig.w + '" height="' + fig.h + '" preserveAspectRatio="none"/>' +
+      '<circle class="pulso" cx="' + tx + '" cy="' + ty + '" r="' + (sw * 1.2) + '" fill="none" stroke="#e11d48" stroke-width="' + (sw * 0.6) + '"/>' +
+      '<line x1="' + sx + '" y1="' + sy + '" x2="' + bx + '" y2="' + by + '" stroke="#fff" stroke-width="' + (sw * 2.2) + '" stroke-linecap="round"/>' +
+      '<polygon points="' + pts + '" fill="#fff" stroke="#fff" stroke-width="' + (sw * 1.2) + '" stroke-linejoin="round"/>' +
+      '<line x1="' + sx + '" y1="' + sy + '" x2="' + bx + '" y2="' + by + '" stroke="#e11d48" stroke-width="' + sw + '" stroke-linecap="round"/>' +
+      '<polygon points="' + pts + '" fill="#e11d48"/>' +
+      '<circle cx="' + sx + '" cy="' + sy + '" r="' + (sw * 0.9) + '" fill="#e11d48" stroke="#fff" stroke-width="' + (sw * 0.4) + '"/>' +
+      '</svg>';
+  }
+  function abrirFigura(alvo) {
+    var ov = document.createElement('div');
+    ov.className = 'ov';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = '<div class="dicas">Figura inteira. Role para ver os detalhes.</div>' +
+      '<button class="btn fechar" type="button">Fechar ✕</button><div class="inner">' + figuraSVG(alvo, true) + '</div>';
+    function fecha() { ov.remove(); document.removeEventListener('keydown', tecla); }
+    function tecla(e) { if (e.key === 'Escape') fecha(); }
+    ov.querySelector('.fechar').addEventListener('click', fecha);
+    ov.addEventListener('click', function (e) { if (e.target === ov) fecha(); });
+    document.addEventListener('keydown', tecla);
+    document.body.appendChild(ov);
+    ov.querySelector('.fechar').focus();
+  }
+
+  // ---- estado
+  function novaRodada(indices) {
+    R = {};
+    dicaAberta = {};
+    ordem = indices.slice();
+    pos = 0;
+    rodada++;
+  }
+  function estadoDe(di) { return (R[di] && R[di].estado) || 'pendente'; }
+  function respondida(di) { var e = estadoDe(di); return e === 'certo' || e === 'errado'; }
+  function contagem() {
+    var c = { certo: 0, errado: 0, pulada: 0, pendente: 0 };
+    ordem.forEach(function (di) { c[estadoDe(di)]++; });
+    return c;
+  }
+
+  // ---- telas
+  function tituloQuiz() { return D ? D.titulo : (M ? M.nome : 'Quiz'); }
+  function cabecalho(extra) {
+    var crumb = OFF
+      ? '<span>' + esc(M.nome) + '</span><span class="sep">›</span><span>Quiz</span>'
+      : M
+      ? '<a href="index.html">Início</a><span class="sep">›</span><a href="materia.html?m=' + encodeURIComponent(M.id) + '">' + esc(M.nome) + '</a><span class="sep">›</span><span>Quiz</span>'
+      : '<a href="index.html">Início</a><span class="sep">›</span><span>Quiz</span>';
+    return '<header class="site-header"><div class="in">' +
+      (OFF ? '<span class="brand"><span class="logo">EF</span><span>Estudos Fontana</span></span>'
+           : '<a class="brand" href="index.html"><span class="logo">EF</span><span>Estudos Fontana</span></a>') +
+      (OFF ? '' : (extra || '<a class="nav-link" href="index.html">Todas as matérias</a>')) +
+      '</div></header>' +
+      '<nav class="crumbs" aria-label="Trilha">' + crumb + '</nav>';
+  }
+
+  function telaInicio() {
+    var escolha = D.questoes.filter(function (q) { return q.tipo === 'escolha'; }).length;
+    var texto = D.questoes.length - escolha;
+    var nomesAssuntos = [];
+    D.questoes.forEach(function (q) { if (q.assunto && nomesAssuntos.indexOf(q.assunto) < 0) nomesAssuntos.push(q.assunto); });
+    app.innerHTML = cabecalho() +
+      '<div class="qwrap"><section class="panel">' +
+      '<p class="eyebrow">Quiz</p>' +
+      '<h1>' + esc(D.titulo) + '</h1>' +
+      '<div class="stats">' +
+        '<div class="stat"><b>' + D.questoes.length + '</b><span>questões</span></div>' +
+        '<div class="stat"><b>' + nomesAssuntos.length + '</b><span>assuntos</span></div>' +
+        (texto
+          ? '<div class="stat"><b>' + texto + '</b><span>para digitar</span></div>'
+          : '<div class="stat"><b>A–D</b><span>objetivas</span></div>') +
+      '</div>' +
+      '<ul class="ul-clean">' +
+        '<li>Toque em <b>Dica</b> para receber uma pista, sem a resposta.</li>' +
+        '<li>Ao responder, veja a <b>explicação</b> e a versão <b>em outras palavras</b>.</li>' +
+        '<li>Use <b>Pular</b> para passar sem responder. As questões ficam marcadas no mapa.</li>' +
+        '<li>No teclado: setas para navegar, números para escolher e Enter para confirmar.</li>' +
+      '</ul>' +
+      (nomesAssuntos.length > 1 ? '<p class="eyebrow" style="margin-top:18px">Assuntos</p><div class="assuntos-lista">' +
+        nomesAssuntos.map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' : '') +
+      '<div class="btns" style="margin-top:20px"><button class="btn primary" id="comecar" type="button">Começar</button>' +
+      (M && !OFF ? '<a class="btn" href="materia.html?m=' + encodeURIComponent(M.id) + '">Voltar à matéria</a>' : '') +
+      (M && !OFF && M.quizOffline ? '<a class="btn" href="' + M.quizOffline + '" download>↓ Baixar quiz (.html)</a>' : '') + '</div>' +
+      '</section></div>';
+    document.getElementById('comecar').addEventListener('click', function () {
+      novaRodada(embaralha(D.questoes.map(function (_, i) { return i; })));
+      tela = 'quiz';
+      render();
+    });
+  }
+
+  var abas = {};      // aba de explicação aberta por questão ("exp" ou "simples")
+
+  function feedbackHTML(di) {
+    var q = D.questoes[di], r = R[di];
+    var aba = abas[di] || 'exp';
+    var h = '';
+    var letraCerta = q.tipo === 'escolha' ? String.fromCharCode(65 + q.correta) : '';
+    if (r.estado === 'certo') {
+      h += '<div class="fb ok"><span class="ic">✓</span><span>Resposta correta!' +
+        (q.tipo === 'escolha' ? '' : ' <span class="sub">' + esc(q.resposta) + '</span>') + '</span></div>';
+    } else if (q.tipo === 'escolha') {
+      h += '<div class="fb bad"><span class="ic">✗</span><span>Resposta incorreta. <span class="sub">Você marcou <b>' + String.fromCharCode(65 + r.escolha) +
+        '</b>; a correta é a <b>' + letraCerta + '</b>.</span></span></div>';
+    } else {
+      h += '<div class="fb bad"><span class="ic">✗</span><span>Resposta incorreta.' +
+        '<span class="resp" style="display:block">Você respondeu: ' + esc(r.texto) + '</span>' +
+        '<span class="resp" style="display:block">Correta: <b>' + esc(q.resposta) + '</b></span></span></div>';
+    }
+    h += '<div class="tabs" role="tablist">' +
+      '<button type="button" role="tab" data-aba="exp" aria-selected="' + (aba === 'exp') + '">Explicação</button>' +
+      '<button type="button" role="tab" data-aba="simples" aria-selected="' + (aba === 'simples') + '">Em outras palavras</button></div>';
+    h += '<div class="exps">';
+    h += '<div class="exp painel' + (aba === 'exp' ? ' ativo' : '') + '" data-painel="exp"><h3>Explicação</h3><p>' + esc(q.explicacao) + '</p></div>';
+    h += '<div class="exp simples painel' + (aba === 'simples' ? ' ativo' : '') + '" data-painel="simples"><h3>Em outras palavras</h3><p>' + esc(q.emOutrasPalavras) + '</p></div>';
+    return h + '</div>';
+  }
+
+  function opcoesHTML(di) {
+    var q = D.questoes[di], r = R[di], resp = respondida(di);
+    var h = '<ol class="opts" aria-label="Alternativas">';
+    q.opcoes.forEach(function (op, i) {
+      var cls = 'opt', marca = '';
+      if (resp) {
+        if (i === q.correta) { cls += ' certa'; marca = '<span class="marca">Correta</span>'; }
+        else if (i === r.escolha) { cls += ' errada'; marca = '<span class="marca">Sua resposta</span>'; }
+        else cls += ' apagada';
+      }
+      h += '<li' + (cls.indexOf('apagada') >= 0 ? ' class="apagada"' : cls.indexOf('errada') >= 0 ? ' class="errada"' : '') + '><button class="' + cls + '" type="button" data-op="' + i + '"' + (resp ? ' disabled' : '') + '>' +
+        '<span class="letra">' + (resp && i === q.correta ? '✓' : resp && i === r.escolha ? '✗' : String.fromCharCode(65 + i)) + '</span>' +
+        '<span class="txt">' + esc(op) + '</span>' + marca + '</button></li>';
+    });
+    return h + '</ol>';
+  }
+
+  function respostaHTML(di) {
+    var q = D.questoes[di];
+    if (q.tipo === 'escolha') return opcoesHTML(di) + (respondida(di) ? feedbackHTML(di) : '');
+    if (respondida(di)) return feedbackHTML(di);
+    return '<form class="txtform" id="formtexto" autocomplete="off"><input id="entrada" type="text" placeholder="Digite o nome da peça" ' +
+      'aria-label="Resposta" autocapitalize="sentences" spellcheck="false" enterkeyhint="done">' +
+      '<button class="btn primary" type="submit">Confirmar</button></form>';
+  }
+
+  // botão para abrir a norma (PDF) na página da tabela que a questão usa.
+  // Na questão: consulta: [{doc: 'npt009', onde: 'Anexo B', pag: 21}]; no banco: normas: {npt009: {nome, arq}}.
+  // No arquivo offline os PDFs não vão junto: mostra só onde consultar.
+  function consultaHTML(q) {
+    if (!q.consulta || !D.normas) return '';
+    var ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
+    return '<div class="normas"><span class="normas-t">' + (OFF ? 'Consulte' : 'Consultar') + '</span>' + q.consulta.map(function (c) {
+      var n = D.normas[c.doc]; if (!n) return '';
+      var onde = (c.onde ? c.onde : '') + (c.pag ? (c.onde ? ', ' : '') + 'p. ' + c.pag : '');
+      var tit = 'Consultar ' + n.nome + (onde ? ' (' + onde + ')' : '');
+      if (OFF) return '<span class="dicabtn normabtn off" title="' + esc(tit) + '">' + ICO + esc(n.nome) + (onde ? ' · ' + esc(onde) : '') + '</span>';
+      return '<a class="dicabtn normabtn" target="_blank" rel="noopener" href="' + esc(n.arq) + (c.pag ? '#page=' + c.pag : '') + '" title="' + esc(tit) + '" aria-label="' + esc(tit) + '">' + ICO + esc(n.nome) + (c.onde ? ' <small>' + esc(c.onde) + '</small>' : '') + '</a>';
+    }).join('') + '</div>';
+  }
+
+  function quizHTML(di) {
+    var q = D.questoes[di];
+    var resp = respondida(di);
+    var total = ordem.length, ultima = pos === total - 1;
+    var h = '<div class="qgrid' + (resp ? ' resp' : '') + (q.alvo ? '' : ' sem-fig') + '"><section class="qleft">';
+    var ICO_DICA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></svg>';
+    h += '<div class="qmeta"><span class="badge' + (q.origem ? ' instrutor' : q.bizu ? ' bizu' : '') + '"><span>' + (q.bizu && !q.origem ? '★ Cai na prova · ' : '') + esc(q.assunto) + '</span></span>' +
+      '<button class="dicabtn" type="button" aria-label="Mostrar dica" aria-expanded="' + (dicaAberta[di] ? 'true' : 'false') + '" data-dica="' + di + '">' + ICO_DICA + 'Dica</button></div>' +
+      consultaHTML(q);
+    if (q.alvo) {
+      h += '<div class="figwrap"><div class="figbox ' + (q.alvo.fig === 'f1' ? 'grande' : 'pequena') + '">' + figuraSVG(q.alvo, false) + '</div>' +
+        '<button class="figbtn" type="button" data-ampliar="' + di + '">🔍 Ver figura inteira</button></div>';
+    }
+    h += '<h2 class="enunc">' + esc(q.enunciado) + '</h2>';
+    h += '<div class="dica" id="dica-' + di + '"' + (dicaAberta[di] ? '' : ' hidden') + '><strong>Dica:</strong> ' + esc(q.dica) + '</div>';
+    h += '</section><section class="qright" aria-live="polite">' + respostaHTML(di) + '</section></div>';
+    return h;
+  }
+
+  function rodapeHTML() {
+    var di = ordem[pos], resp = respondida(di), ultima = pos === ordem.length - 1;
+    return '<div class="in"><button class="btn" type="button" id="ant"' + (pos === 0 ? ' disabled' : '') + '>← Anterior</button>' +
+      (resp
+        ? '<button class="btn primary" type="button" id="prox">' + (ultima ? 'Ver resultado' : 'Próxima →') + '</button>'
+        : '<button class="btn" type="button" id="pular">' + (ultima ? 'Pular e finalizar' : 'Pular →') + '</button>') + '</div>';
+  }
+
+  function telaQuiz() {
+    var c = contagem(), total = ordem.length;
+    var feitas = c.certo + c.errado;
+    var pct = total ? Math.round(feitas / total * 100) : 0;
+    var voltar = M ? 'materia.html?m=' + encodeURIComponent(M.id) : 'index.html';
+    var SVG = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    var icoVoltar = SVG('<path d="M15 18l-6-6 6-6"/>');
+    var icoMapa = SVG('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>');
+    app.innerHTML =
+      '<div class="qapp"' + (M && M.cor ? ' style="--cor:' + esc(M.cor) + '"' : '') + '>' +
+      '<header class="qhead"><div class="in">' +
+        (OFF ? '<button class="iconbtn" type="button" id="sair" aria-label="Voltar ao início do quiz">' + icoVoltar + '</button>'
+             : '<a class="iconbtn" href="' + voltar + '" aria-label="Sair do quiz">' + icoVoltar + '</a>') +
+        '<div class="qprog"><div class="qinfo"><span><b>Questão ' + (pos + 1) + '</b> de ' + total + '</span>' +
+        '<span class="placar"><span class="c">✓ ' + c.certo + '</span><span class="e">✗ ' + c.errado + '</span></span></div>' +
+        '<div class="progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div></div>' +
+        '<button class="iconbtn" type="button" id="abrirmapa" aria-label="Mapa de questões">' + icoMapa + '</button>' +
+        '<button class="iconbtn txt" type="button" id="finalizar">Encerrar</button>' +
+      '</div></header>' +
+      '<main class="qmain" id="qmain">' + quizHTML(ordem[pos]) + '</main>' +
+      '<footer class="qfoot" id="qfoot">' + rodapeHTML() + '</footer>' +
+      '</div>';
+    ligaEventosQuiz();
+    var m = document.getElementById('qmain'); if (m) m.scrollTop = 0;
+    compacta();
+  }
+
+  // se a questão não cabe na tela (dica aberta, explicação longa), aperta o layout em etapas.
+  // Respondida: as alternativas erradas ficam esmaecidas, mas nunca somem; se faltar altura, encolhem e a tela rola.
+  function compacta() {
+    var m = document.getElementById('qmain'), g = m && m.querySelector('.qgrid');
+    if (!g) return;
+    var niveis = ['compacta', 'compacta2', 'compacta3', 'compacta4'];
+    niveis.forEach(function (c) { g.classList.remove(c); });
+    for (var i = 0; i < niveis.length && m.scrollHeight > m.clientHeight + 1; i++) g.classList.add(niveis[i]);
+  }
+  var tReset;
+  window.addEventListener('resize', function () { clearTimeout(tReset); tReset = setTimeout(compacta, 120); });
+
+  function abrirMapa() {
+    var ov = document.createElement('div');
+    ov.className = 'ov sheet';
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Mapa de questões');
+    var g = '';
+    ordem.forEach(function (di, k) {
+      g += '<button type="button" data-ir="' + k + '" class="' + estadoDe(di) + (k === pos ? ' atual' : '') + '" aria-label="Questão ' + (k + 1) + '">' + (k + 1) + '</button>';
+    });
+    ov.innerHTML = '<div class="sheetbox"><div class="sheethead"><b>Mapa de questões</b><button class="btn fechar" type="button">Fechar ✕</button></div>' +
+      '<div class="mapagrid">' + g + '</div>' +
+      '<div class="legenda"><span><i class="l-c"></i>acerto</span><span><i class="l-e"></i>erro</span><span><i class="l-p"></i>pulada</span><span><i></i>pendente</span></div></div>';
+    function fecha() { ov.remove(); document.removeEventListener('keydown', tecla); }
+    function tecla(e) { if (e.key === 'Escape') fecha(); }
+    ov.querySelector('.fechar').addEventListener('click', fecha);
+    ov.addEventListener('click', function (e) { if (e.target === ov) fecha(); });
+    ov.querySelectorAll('[data-ir]').forEach(function (b) {
+      b.addEventListener('click', function () { pos = parseInt(b.getAttribute('data-ir'), 10); fecha(); render(); });
+    });
+    document.addEventListener('keydown', tecla);
+    document.body.appendChild(ov);
+    ov.querySelector('.fechar').focus();
+  }
+
+  function ligaEventosQuiz() {
+    app.querySelectorAll('[data-op]').forEach(function (b) {
+      b.addEventListener('click', function () { escolhe(parseInt(b.getAttribute('data-op'), 10)); });
+    });
+    var form = document.getElementById('formtexto');
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = document.getElementById('entrada').value;
+      if (!v.trim()) { document.getElementById('entrada').focus(); return; }
+      respondeTexto(v);
+    });
+    var pular = document.getElementById('pular');
+    if (pular) pular.addEventListener('click', pulaQuestao);
+    var prox = document.getElementById('prox');
+    if (prox) prox.addEventListener('click', proxima);
+    var ant = document.getElementById('ant');
+    if (ant) ant.addEventListener('click', anterior);
+    document.getElementById('finalizar').addEventListener('click', mostraResultado);
+    var sair = document.getElementById('sair');
+    if (sair) sair.addEventListener('click', function () { tela = 'inicio'; render(); });
+    document.getElementById('abrirmapa').addEventListener('click', abrirMapa);
+    app.querySelectorAll('[data-dica]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = parseInt(b.getAttribute('data-dica'), 10);
+        dicaAberta[k] = !dicaAberta[k];
+        b.setAttribute('aria-expanded', dicaAberta[k] ? 'true' : 'false');
+        var box = document.getElementById('dica-' + k);
+        if (box) box.hidden = !dicaAberta[k];
+        compacta();
+      });
+    });
+    app.querySelectorAll('[data-ampliar]').forEach(function (b) {
+      b.addEventListener('click', function () { abrirFigura(D.questoes[parseInt(b.getAttribute('data-ampliar'), 10)].alvo); });
+    });
+    app.querySelectorAll('[data-aba]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var di = ordem[pos], a = b.getAttribute('data-aba');
+        abas[di] = a;
+        app.querySelectorAll('[data-aba]').forEach(function (x) { x.setAttribute('aria-selected', String(x.getAttribute('data-aba') === a)); });
+        app.querySelectorAll('[data-painel]').forEach(function (x) { x.classList.toggle('ativo', x.getAttribute('data-painel') === a); });
+        compacta();
+      });
+    });
+    var entrada = document.getElementById('entrada');
+    if (entrada) entrada.focus({ preventScroll: true });
+  }
+
+  function escolhe(i) {
+    var di = ordem[pos];
+    var q = D.questoes[di];
+    if (respondida(di)) return;
+    var certo = i === q.correta;
+    R[di] = { estado: certo ? 'certo' : 'errado', escolha: i, texto: '' };
+    render();
+  }
+  function respondeTexto(v) {
+    var di = ordem[pos];
+    var q = D.questoes[di];
+    if (respondida(di)) return;
+    var certo = aceita(v, q.aceitos);
+    R[di] = { estado: certo ? 'certo' : 'errado', escolha: -1, texto: v };
+    render();
+  }
+  function pulaQuestao() {
+    var di = ordem[pos];
+    if (!respondida(di)) R[di] = { estado: 'pulada', escolha: -1, texto: '' };
+    proxima();
+  }
+  function proxima() {
+    if (pos < ordem.length - 1) { pos++; render(); }
+    else mostraResultado();
+  }
+  function anterior() {
+    if (pos > 0) { pos--; render(); }
+  }
+
+  function mostraResultado() {
+    tela = 'resultado';
+    document.body.classList.remove('modo-quiz');
+    var c = contagem(), total = ordem.length;
+    var pct = total ? Math.round(c.certo / total * 100) : 0;
+    var msg = pct >= 80 ? 'Muito bem! Seu domínio está forte.' : pct >= 60 ? 'Bom caminho. Revise os erros com as explicações.' : 'Vale revisar com calma. Use as explicações para entender cada ponto.';
+    // desempenho por assunto
+    var grupos = {};
+    ordem.forEach(function (di) {
+      var a = D.questoes[di].assunto;
+      grupos[a] = grupos[a] || { total: 0, certo: 0 };
+      grupos[a].total++;
+      if (estadoDe(di) === 'certo') grupos[a].certo++;
+    });
+    var assuntos = Object.keys(grupos).map(function (a) {
+      var g = grupos[a], p = g.total ? Math.round(g.certo / g.total * 100) : 0;
+      return '<div class="assunto"><div class="lin"><span>' + esc(a) + '</span><span>' + g.certo + ' de ' + g.total + '</span></div>' +
+        '<div class="barra"><i style="width:' + p + '%"></i></div></div>';
+    }).join('');
+    var erros = c.errado + c.pulada;
+    app.innerHTML = cabecalho() +
+      '<div class="qwrap"><section class="panel" style="text-align:center">' +
+      '<p class="eyebrow">Resultado</p>' +
+      '<div class="pct">' + pct + '%</div>' +
+      '<p style="margin:0 0 6px"><b>Você acertou ' + c.certo + ' de ' + total + '.</b></p>' +
+      '<p class="muted" style="margin:0 auto;max-width:48ch">' + msg + '</p>' +
+      '<div class="stats" style="margin-top:18px">' +
+        '<div class="stat"><b style="color:var(--ok)">' + c.certo + '</b><span>acertos</span></div>' +
+        '<div class="stat"><b style="color:var(--bad)">' + c.errado + '</b><span>erros</span></div>' +
+        '<div class="stat"><b>' + c.pulada + '</b><span>puladas</span></div>' +
+      '</div>' +
+      '<div style="text-align:left;margin-top:8px">' + assuntos + '</div>' +
+      '<div class="btns" style="justify-content:center;margin-top:18px">' +
+        '<button class="btn primary" type="button" id="refazer">Refazer quiz</button>' +
+        (erros ? '<button class="btn" type="button" id="revisar">Revisar erros e puladas (' + erros + ')</button>' : '') +
+        (M && !OFF ? '<a class="btn" href="materia.html?m=' + encodeURIComponent(M.id) + '">Voltar à matéria</a>' : '') +
+      '</div>' +
+      '</section></div>';
+    document.getElementById('refazer').addEventListener('click', function () {
+      novaRodada(embaralha(D.questoes.map(function (_, i) { return i; })));
+      tela = 'quiz'; render();
+    });
+    var rev = document.getElementById('revisar');
+    if (rev) rev.addEventListener('click', function () {
+      var ruins = ordem.filter(function (di) { return estadoDe(di) !== 'certo'; });
+      novaRodada(embaralha(ruins));
+      tela = 'quiz'; render();
+    });
+  }
+
+  function render() {
+    document.body.classList.toggle('modo-quiz', tela === 'quiz');
+    if (tela === 'inicio') telaInicio();
+    else if (tela === 'quiz') telaQuiz();
+    else if (tela === 'resultado') mostraResultado();
+  }
+
+  // ---- teclado (fora de campos de texto)
+  document.addEventListener('keydown', function (e) {
+    if (tela !== 'quiz' || document.querySelector('.ov')) return;
+    var ativo = document.activeElement;
+    if (ativo && (ativo.tagName === 'INPUT' || ativo.tagName === 'TEXTAREA')) return;
+    var di = ordem[pos];
+    if (e.key === 'ArrowRight') { proxima(); }
+    else if (e.key === 'ArrowLeft') { anterior(); }
+    else if (/^[1-4]$/.test(e.key) && di !== undefined && D.questoes[di].tipo === 'escolha') {
+      var op = app.querySelector('[data-op="' + (parseInt(e.key, 10) - 1) + '"]');
+      if (op && !op.disabled) escolhe(parseInt(e.key, 10) - 1);
+    }
+    else if (e.key === 'Enter' && respondida(di)) { proxima(); }
+  });
+
+  // ---- carregamento
+  function semQuiz(texto) {
+    app.innerHTML = cabecalho() + '<div class="qwrap"><section class="panel msg">' +
+      '<h1>' + esc(texto) + '</h1><p class="muted">Volte à matéria para ver as opções disponíveis.</p>' +
+      '<div class="btns" style="justify-content:center"><a class="btn primary" href="' + (M ? 'materia.html?m=' + encodeURIComponent(M.id) : 'index.html') + '">Voltar</a></div></section></div>';
+  }
+
+  if (!M) { semQuiz('Matéria não encontrada'); return; }
+  if (OFF && window.QUIZ_DATA) { D = window.QUIZ_DATA; tela = 'inicio'; render(); return; }
+  document.title = 'Quiz · ' + M.nome + ' · Estudos Fontana';
+  if (!M.quiz) { semQuiz('Quiz em breve'); return; }
+
+  app.innerHTML = cabecalho() + '<div class="qwrap"><div class="panel msg"><p class="muted">Carregando quiz…</p></div></div>';
+  var s = document.createElement('script');
+  s.src = M.quiz;
+  s.onload = function () {
+    if (!window.QUIZ_DATA || !window.QUIZ_DATA.questoes || !window.QUIZ_DATA.questoes.length) { semQuiz('Quiz indisponível'); return; }
+    D = window.QUIZ_DATA;
+    tela = 'inicio';
+    render();
+  };
+  s.onerror = function () { semQuiz('Não foi possível carregar o quiz'); };
+  document.head.appendChild(s);
+})();
+
+</script>
+</body>
+</html>

@@ -90,6 +90,17 @@ window.MATERIAS = [
     resumoPdf: 'resumo/scip.pdf',
     quiz: 'data/scip.js',
     quizOffline: 'offline/scip-quiz.html'
+  },
+  {
+    id: 'comunicacao-social',
+    nome: 'Comunicação Social',
+    sigla: 'CS',
+    descricao: 'Processo de comunicação e ruídos, relações humanas, públicos, imagem e reputação, oratória e imprensa.',
+    cor: '#6d28d9',
+    resumo: 'resumo/comunicacao-social.html',
+    resumoPdf: 'resumo/comunicacao-social.pdf',
+    quiz: 'data/comunicacao-social.js',
+    quizOffline: 'offline/comunicacao-social-quiz.html'
   }
 ];
 
