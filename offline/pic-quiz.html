@@ -1,0 +1,2383 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz · Primeira Intervenção em Crises (PIC) · Estudos Fontana</title>
+<style>
+/* Estudos Fontana · estilos compartilhados
+ * Paleta: fundo claro neutro, tinta grafite, cor principal petróleo, destaque âmbar.
+ * Cada matéria entra com a própria cor (--cor) só em detalhes (selo, faixa, ícones). */
+:root{
+  --bg:#f3f4f1; --surface:#ffffff; --surface-2:#f0f1ed; --surface-3:#e6e8e3;
+  --fg:#1b1f23; --muted:#626a72; --line:#dfe2dc; --line-2:#cdd2cb;
+  --ink:#16202a; --ink-fg:#f4f6f3;
+  --brand:#0f5f63; --brand-2:#0b4a4d; --brand-soft:#e2efee; --brand-fg:#ffffff;
+  --accent:#d98a04; --accent-soft:#fdf1da;
+  --info:#1d4f91; --info-soft:#e8eff9;
+  --ok:#17803d; --ok-bg:#e3f4e8; --ok-line:#7cc493;
+  --bad:#b42318; --bad-bg:#fdecea; --bad-line:#eea39b;
+  --shadow:0 1px 2px rgba(22,32,42,.05),0 4px 16px rgba(22,32,42,.06);
+  --shadow-lg:0 2px 4px rgba(22,32,42,.06),0 12px 32px rgba(22,32,42,.10);
+  --radius:14px; --radius-sm:10px;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111518; --surface:#192024; --surface-2:#1f272c; --surface-3:#28323a;
+    --fg:#e8ece9; --muted:#9aa5ab; --line:#2b353b; --line-2:#3a464d;
+    --ink:#0b0f12; --ink-fg:#eef2ef;
+    --brand:#4fb7b4; --brand-2:#6fcac6; --brand-soft:#173335; --brand-fg:#06201f;
+    --accent:#f2b23a; --accent-soft:#3a2c10;
+    --info:#86b3f0; --info-soft:#18263a;
+    --ok:#5fd18a; --ok-bg:#12301e; --ok-line:#2f7a4a;
+    --bad:#ff8a7d; --bad-bg:#3a1915; --bad-line:#8a3a30;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 16px rgba(0,0,0,.25);
+    --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111518; --surface:#192024; --surface-2:#1f272c; --surface-3:#28323a;
+  --fg:#e8ece9; --muted:#9aa5ab; --line:#2b353b; --line-2:#3a464d;
+  --ink:#0b0f12; --ink-fg:#eef2ef;
+  --brand:#4fb7b4; --brand-2:#6fcac6; --brand-soft:#173335; --brand-fg:#06201f;
+  --accent:#f2b23a; --accent-soft:#3a2c10;
+  --info:#86b3f0; --info-soft:#18263a;
+  --ok:#5fd18a; --ok-bg:#12301e; --ok-line:#2f7a4a;
+  --bad:#ff8a7d; --bad-bg:#3a1915; --bad-line:#8a3a30;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 4px 16px rgba(0,0,0,.25);
+  --shadow-lg:0 2px 4px rgba(0,0,0,.4),0 12px 32px rgba(0,0,0,.35);
+  color-scheme: dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--font);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-bottom:env(safe-area-inset-bottom,0px);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto}
+a{color:var(--brand)}
+h1,h2,h3{line-height:1.2;text-wrap:balance;margin:0 0 .5em;letter-spacing:-.01em}
+h1{font-size:clamp(1.55rem,4vw,2.1rem);letter-spacing:-.02em} h2{font-size:1.2rem} h3{font-size:1.05rem}
+p{margin:0 0 .9em}
+.wrap{max-width:1040px;margin:0 auto;padding-top:0;padding-bottom:48px;min-width:0}
+
+/* cabeçalho: faixa grafite de ponta a ponta */
+.site-header{position:sticky;top:0;z-index:20;background:var(--ink);color:var(--ink-fg);
+  padding-top:env(safe-area-inset-top,0px);
+  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+/* pinta a faixa de ponta a ponta sem alargar a página */
+.site-header{box-shadow:0 0 0 100vmax var(--ink);clip-path:inset(0 -100vmax)}
+.site-header .in{max-width:1040px;margin:0 auto;height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:750;letter-spacing:-.01em;min-width:0;font-size:16.5px}
+.brand .logo{width:32px;height:32px;border-radius:9px;background:var(--accent);display:grid;place-items:center;color:#1b1300;font-size:13px;font-weight:850;flex:0 0 auto;letter-spacing:.02em}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-link{font-size:14px;color:rgba(244,246,243,.82);text-decoration:none;padding:7px 12px;border-radius:9px;border:1px solid rgba(244,246,243,.18);white-space:nowrap;font-weight:600}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.08)}
+
+/* trilha */
+.crumbs{font-size:14px;color:var(--muted);margin:18px 0 14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--fg);text-decoration:underline}
+.crumbs .sep{opacity:.45}
+
+/* topo das páginas */
+.hero{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(20px,4vw,34px);margin:20px 0 22px;box-shadow:var(--shadow);overflow:hidden}
+.hero::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:var(--cor,var(--brand))}
+.hero h1{margin-bottom:.3em}
+.hero p{margin:0;color:var(--muted);max-width:62ch}
+.hero .hero-sigla{display:inline-grid;place-items:center;min-width:46px;height:46px;padding:0 10px;border-radius:12px;font-weight:850;font-size:15px;letter-spacing:.02em;
+  color:var(--cor,var(--brand));background:color-mix(in srgb,var(--cor,var(--brand)) 12%,var(--surface));margin-bottom:14px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;font-size:14px;color:var(--muted)}
+.hero-stats b{color:var(--fg);font-size:15px}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:750}
+.section-title{margin:28px 0 12px;font-size:1.05rem;display:flex;align-items:baseline;gap:8px}
+.section-title .count{font-size:13px;color:var(--muted);font-weight:600}
+
+/* lista de matérias */
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;min-width:0;position:relative;transition:border-color .15s,box-shadow .15s,transform .15s}
+a.card:hover{border-color:var(--line-2);box-shadow:var(--shadow-lg);transform:translateY(-1px)}
+.card .topo{display:flex;align-items:center;gap:12px;min-width:0}
+.card .sigla{flex:0 0 auto;min-width:46px;height:46px;padding:0 8px;border-radius:12px;display:grid;place-items:center;font-weight:850;font-size:14px;letter-spacing:.02em;
+  color:var(--cor,var(--brand));background:color-mix(in srgb,var(--cor,var(--brand)) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--cor,var(--brand)) 22%,transparent)}
+.card h2,.card h3{font-size:1.06rem;margin:0;line-height:1.25}
+.card p{color:var(--muted);font-size:14.5px;margin:0;line-height:1.45}
+.card .seta{margin-left:auto;color:var(--muted);font-size:18px;flex:0 0 auto}
+.card.embreve{opacity:.72}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:4px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:650;padding:4px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:1px solid var(--line)}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line-2)}
+.chip.on{background:var(--brand-soft);color:var(--brand);border-color:transparent}
+.chip.on::before{background:var(--brand)}
+.chip.off{opacity:.9}
+
+/* botões */
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{appearance:none;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);font:inherit;font-weight:650;font-size:15px;padding:10px 18px;border-radius:var(--radius-sm);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;min-height:44px;justify-content:center;transition:background .15s,border-color .15s,filter .15s}
+.btn:hover{border-color:var(--fg);background:var(--surface-2)}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--brand-fg)}
+.btn.primary:hover{background:var(--brand-2);border-color:var(--brand-2)}
+.btn[disabled],.btn.disabled{opacity:.45;cursor:not-allowed;pointer-events:none}
+.btn:focus-visible,.card:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:clamp(18px,3vw,28px);min-width:0}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+
+/* seleção de modo na matéria */
+.modos{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.mbloco{display:flex;flex-direction:column;gap:8px;min-width:0}
+.mbloco .mode{flex:1}
+.mode{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;min-width:0;transition:border-color .15s,box-shadow .15s}
+a.mode:hover{border-color:var(--line-2);box-shadow:var(--shadow-lg)}
+.mode .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--cor,var(--brand)) 12%,var(--surface));color:var(--cor,var(--brand))}
+.mode .ico svg{width:22px;height:22px}
+.mode h2{margin:4px 0 0;font-size:1.15rem}
+.mode p{margin:0;color:var(--muted);font-size:14.5px}
+.mode .ir{margin-top:auto;padding-top:6px;font-weight:700;font-size:14.5px;color:var(--brand)}
+.mode.off{opacity:.6;box-shadow:none;background:var(--surface-2)}
+.btn.dl{font-size:14px;min-height:42px;padding:8px 12px;width:100%;background:transparent}
+
+/* busca */
+.busca-box{position:relative;margin:0 0 14px}
+.busca-box svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--muted);pointer-events:none}
+.busca{width:100%;box-sizing:border-box;margin:0;padding:12px 14px 12px 42px;font:inherit;font-size:16px;color:var(--fg);background:var(--surface);border:1px solid var(--line-2);border-radius:var(--radius-sm);min-width:0}
+.busca::placeholder{color:var(--muted)}
+.busca:focus{outline:3px solid color-mix(in srgb,var(--brand) 35%,transparent);outline-offset:0;border-color:var(--brand)}
+
+/* resumo */
+.resumo-wrap{max-width:900px;margin:0 auto}
+.resumo-wrap .top{border-radius:var(--radius) var(--radius) 0 0}
+.resumo-wrap .tab-wrap{overflow-x:auto}
+
+/* ---------- telas pequenas ---------- */
+@media (max-width:640px){
+  .site-header .in{height:52px}
+  .brand{font-size:15.5px}
+  .brand .logo{width:28px;height:28px;font-size:12px}
+  .nav-link{padding:6px 10px;font-size:13px}
+  .hero{padding:18px;margin:14px 0 14px}
+  .hero p{font-size:14.5px}
+  .hero .hero-sigla{min-width:40px;height:40px;margin-bottom:10px;font-size:14px}
+  .section-title{margin:18px 0 10px}
+  .crumbs{margin:14px 0 10px}
+  .card{padding:14px;gap:8px}
+  .card .sigla{min-width:42px;height:42px;font-size:13px}
+  .mode{padding:14px;gap:6px}
+  .mode .ico{width:38px;height:38px}
+  .mode h2{font-size:1.05rem}
+  .mode p{font-size:13.5px}
+}
+@media (max-width:360px){ .modos{grid-template-columns:1fr} }
+@media (max-height:700px){ .hero p.longo{display:none} }
+
+/* Motor de quiz do Estudos Fontana · layout que cabe na tela (celular, tablet e computador)
+ * Alternativas SEMPRE em lista vertical (A, B, C, D um embaixo do outro), em qualquer tamanho de tela. */
+.progress{height:6px;background:var(--surface-3);border-radius:999px;overflow:hidden}
+.progress > i{display:block;height:100%;width:0;background:var(--brand);border-radius:999px;transition:width .35s ease}
+
+/* ---------- modo quiz: ocupa a altura da tela, só o miolo rola se faltar espaço ---------- */
+body.modo-quiz{padding:0;overflow:hidden}
+body.modo-quiz .wrap{padding:0;max-width:none;margin:0}
+.qapp{height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--bg);padding-top:env(safe-area-inset-top,0px)}
+.qhead{flex:0 0 auto;background:var(--ink);color:var(--ink-fg)}
+.qhead .in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:9px max(12px,env(safe-area-inset-left,0px))}
+.iconbtn{flex:0 0 auto;min-width:40px;height:40px;border-radius:10px;border:1px solid rgba(244,246,243,.18);background:transparent;color:inherit;
+  font:inherit;font-size:15px;font-weight:700;display:grid;place-items:center;cursor:pointer;text-decoration:none;padding:0 10px}
+.iconbtn svg{width:20px;height:20px}
+.iconbtn.txt{font-size:14px;padding:0 12px}
+.iconbtn:hover{background:rgba(255,255,255,.08)}
+.qprog{flex:1;min-width:0}
+.qinfo{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;margin-bottom:6px;white-space:nowrap;color:rgba(244,246,243,.75)}
+.qinfo b{color:#fff;font-size:14px}
+.qinfo .placar{display:flex;gap:10px}
+.qinfo .placar .c{color:#7fdc9f}
+.qinfo .placar .e{color:#ff9d92}
+.qhead .progress{background:rgba(255,255,255,.14)}
+.qhead .progress > i{background:var(--accent)}
+
+.qmain{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:14px max(14px,env(safe-area-inset-left,0px)) 14px max(14px,env(safe-area-inset-right,0px))}
+.qgrid{display:flex;flex-direction:column;gap:12px;min-height:100%;max-width:1000px;margin:0 auto}
+.qgrid.sem-fig{max-width:760px}
+.qleft,.qright{min-width:0}
+.qfoot{flex:0 0 auto;background:var(--surface);border-top:1px solid var(--line)}
+.qfoot .in{max-width:1000px;margin:0 auto;display:flex;gap:10px;padding:10px max(14px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px))}
+.qfoot .btn{flex:1 1 0;min-height:46px;padding:10px 12px}
+.qfoot .btn.primary{flex:1.5 1 0}
+
+/* cabeçalho da questão: assunto + botão de dica */
+.qmeta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.badge{display:inline-flex;align-items:center;gap:6px;min-width:0;font-size:11.5px;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--brand)}
+.badge::before{content:"";flex:0 0 auto;width:8px;height:8px;border-radius:2px;background:var(--cor,var(--brand))}
+.badge.instrutor{color:#7a4a00;background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));border-radius:999px;padding:3px 10px;letter-spacing:.03em}
+.badge.instrutor::before{display:none}
+.badge.bizu{color:#9f1239;background:#ffe4e6;border:1px solid #fda4af;border-radius:999px;padding:3px 10px;letter-spacing:.03em}
+.badge.bizu::before{display:none}
+@media (prefers-color-scheme:dark){.badge.bizu{color:#fecdd3;background:#4c0519;border-color:#9f1239}}
+@media (prefers-color-scheme:dark){.badge.instrutor{color:var(--accent)}}
+.badge span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dicabtn{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);
+  font:inherit;font-weight:650;font-size:13.5px;cursor:pointer}
+.dicabtn svg{width:16px;height:16px;color:var(--accent)}
+.dicabtn:hover{border-color:var(--accent)}
+.dicabtn[aria-expanded="true"]{background:var(--accent-soft);border-color:var(--accent)}
+/* botões das normas (questões que pedem consulta a tabela) */
+.normas{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-2px 0 10px}
+.normas-t{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.normabtn{height:28px;padding:0 10px;font-size:12.5px;text-decoration:none}
+.normabtn small{font-weight:500;color:var(--muted);font-size:11.5px}
+.normabtn svg{width:14px;height:14px;color:var(--brand)}
+.normabtn:hover{border-color:var(--brand)}
+.normabtn.off{cursor:default;font-weight:600;height:auto;min-height:26px;padding:3px 9px}
+.qgrid.compacta3 .normas{margin-bottom:4px}
+.qgrid.resp.compacta3 .normas{display:none}
+
+.enunc-row{display:block}
+.enunc{font-size:clamp(1.05rem,2.3vw,1.28rem);font-weight:650;margin:0;line-height:1.38;letter-spacing:-.005em;text-wrap:pretty}
+.dica{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.4;margin-top:10px}
+.dica strong{color:color-mix(in srgb,var(--accent) 65%,var(--fg))}
+
+/* figura: altura acompanha a tela */
+.figwrap{text-align:center;margin-bottom:10px}
+.figbox{background:#fff;border-radius:12px;border:1px solid var(--line);overflow:hidden;height:clamp(110px,27dvh,340px);width:100%}
+.figbox svg{display:block;width:100%;height:100%}
+.figbtn{font:inherit;font-size:12.5px;font-weight:650;color:var(--brand);background:none;border:0;padding:4px 2px;cursor:pointer}
+@keyframes pulso{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
+.pulso{transform-box:fill-box;transform-origin:center;animation:pulso 1.6s ease-out infinite}
+
+/* ---------- alternativas: lista vertical ---------- */
+.opts{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.opt{appearance:none;display:flex;align-items:center;gap:12px;text-align:left;width:100%;background:var(--surface);color:var(--fg);
+  border:1.5px solid var(--line);border-radius:12px;padding:10px 14px 10px 10px;font:inherit;font-size:15.5px;line-height:1.38;cursor:pointer;min-height:50px;
+  box-shadow:0 1px 1px rgba(22,32,42,.03);transition:border-color .12s,background .12s}
+.opt:hover:not([disabled]){border-color:var(--brand);background:color-mix(in srgb,var(--brand) 4%,var(--surface))}
+.opt:hover:not([disabled]) .letra{border-color:var(--brand);color:var(--brand)}
+.opt:active:not([disabled]){transform:scale(.995)}
+.opt .letra{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--surface-2);border:1.5px solid var(--line-2);display:grid;place-items:center;
+  font-weight:750;font-size:13.5px;color:var(--muted)}
+.opt .txt{min-width:0;flex:1;overflow-wrap:anywhere}
+.opt .marca{flex:0 0 auto;font-size:12px;font-weight:750;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.opt[disabled]{cursor:default}
+/* depois de responder */
+.opt.certa{border-color:var(--ok);background:var(--ok-bg)}
+.opt.certa .letra{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.certa .marca{color:var(--ok)}
+.opt.errada{border-color:var(--bad);background:var(--bad-bg)}
+.opt.errada .letra{background:var(--bad);border-color:var(--bad);color:#fff}
+.opt.errada .marca{color:var(--bad)}
+.opt.apagada{opacity:.78;box-shadow:none}
+
+/* feedback e explicações, abaixo das alternativas */
+.fb{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;font-size:15px;line-height:1.35;font-weight:650;margin-top:12px}
+.fb .ic{flex:0 0 auto;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800}
+.fb.ok{background:var(--ok-bg);color:var(--ok)}
+.fb.ok .ic{background:var(--ok)}
+.fb.bad{background:var(--bad-bg);color:var(--bad)}
+.fb.bad .ic{background:var(--bad)}
+.fb .sub{font-weight:500;color:var(--fg)}
+.tabs{display:flex;gap:4px;margin:12px 0 8px;padding:4px;background:var(--surface-3);border-radius:11px}
+.tabs button{flex:1;font:inherit;font-size:14px;font-weight:650;padding:8px;border-radius:8px;border:0;background:transparent;color:var(--muted);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--surface);color:var(--fg);box-shadow:0 1px 3px rgba(22,32,42,.12)}
+.exps{display:grid;gap:8px}
+.exp{display:none;border-left:4px solid var(--info);background:var(--info-soft);border-radius:4px 12px 12px 4px;padding:10px 14px;margin:0}
+.exp.ativo{display:block}
+.exp h3{font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--info);margin:0 0 3px}
+.exp p{margin:0;font-size:15px;line-height:1.5}
+.exp.simples{border-left-color:var(--accent);background:var(--accent-soft)}
+.exp.simples h3{color:color-mix(in srgb,var(--accent) 70%,var(--fg))}
+
+.txtform{display:flex;gap:8px;flex-wrap:wrap}
+.txtform input{flex:1 1 180px;min-width:0;font:inherit;font-size:16px;padding:11px 13px;border-radius:12px;border:1.5px solid var(--line-2);background:var(--surface);color:var(--fg)}
+.txtform input:focus{outline:3px solid color-mix(in srgb,var(--brand) 35%,transparent);outline-offset:0;border-color:var(--brand)}
+.txtform .btn{min-height:46px}
+.fb .resp{font-weight:500;color:var(--fg)}
+
+/* ---------- painéis sobrepostos (figura inteira, mapa) ---------- */
+.ov{position:fixed;inset:0;z-index:50;background:rgba(8,12,15,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px}
+.ov .fechar{min-height:40px;padding:8px 14px}
+.ov .inner{width:min(100%,920px);max-height:80dvh;overflow:auto;border-radius:12px;background:#fff}
+.ov .inner svg{display:block;width:100%;height:auto}
+.ov .dicas{color:#cbd5e1;font-size:13px;margin-bottom:10px;text-align:center}
+.ov > .fechar:only-of-type{position:absolute;top:max(12px,env(safe-area-inset-top,0px));right:12px}
+.sheetbox{background:var(--surface);color:var(--fg);border-radius:16px;padding:16px;width:min(100%,560px);max-height:86dvh;overflow:auto;box-shadow:var(--shadow-lg)}
+.sheethead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.mapagrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px}
+.mapagrid button{height:42px;border-radius:9px;border:1.5px solid var(--line);background:var(--surface);color:var(--fg);font:inherit;font-weight:650;font-size:14px;cursor:pointer}
+.mapagrid button.certo{background:var(--ok-bg);border-color:var(--ok-line);color:var(--ok)}
+.mapagrid button.errado{background:var(--bad-bg);border-color:var(--bad-line);color:var(--bad)}
+.mapagrid button.pulada{border-style:dashed;border-color:var(--accent)}
+.mapagrid button.atual{box-shadow:0 0 0 3px var(--brand)}
+.legenda{font-size:12.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.legenda i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1.5px solid var(--line-2)}
+.legenda .l-c{background:var(--ok-bg);border-color:var(--ok-line)}
+.legenda .l-e{background:var(--bad-bg);border-color:var(--bad-line)}
+.legenda .l-p{border-style:dashed;border-color:var(--accent)}
+
+/* ---------- início e resultado ---------- */
+.qwrap{max-width:760px;margin:0 auto;min-width:0}
+.qwrap .panel{margin-top:4px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:16px 0}
+.stat{background:var(--surface-2);border:1px solid var(--line);border-radius:12px;padding:12px 10px;text-align:center;min-width:0}
+.stat b{display:block;font-size:1.55rem;line-height:1.1;letter-spacing:-.02em}
+.stat span{font-size:12.5px;color:var(--muted);font-weight:600}
+.pct{font-size:clamp(2.6rem,9vw,3.6rem);font-weight:800;line-height:1;color:var(--brand);margin:6px 0 4px;letter-spacing:-.03em}
+.assunto{margin:12px 0}
+.assunto .lin{display:flex;justify-content:space-between;font-size:14px;gap:10px;margin-bottom:5px}
+.assunto .lin span:last-child{color:var(--muted);white-space:nowrap}
+.assunto .barra{height:8px;border-radius:999px;background:var(--surface-3);overflow:hidden}
+.assunto .barra i{display:block;height:100%;background:var(--brand);border-radius:999px}
+.ul-clean{margin:8px 0 0;padding:0;list-style:none;font-size:15px;display:grid;gap:8px}
+.ul-clean li{position:relative;padding-left:22px}
+.ul-clean li::before{content:"";position:absolute;left:4px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--brand)}
+.msg{text-align:center;padding:26px 10px}
+.assuntos-lista{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
+.assuntos-lista span{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+
+/* ---------- tablet e computador ---------- */
+@media (min-width:600px){
+  .figbox{height:clamp(160px,34dvh,420px)}
+  .qmain{padding:20px 24px}
+  .qhead .in{padding-left:24px;padding-right:24px}
+  .qfoot .in{padding-left:24px;padding-right:24px}
+  .opt{font-size:16px;padding:12px 16px 12px 12px;min-height:54px}
+  .qgrid.sem-fig .qleft{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;box-shadow:var(--shadow)}
+}
+/* questões com figura em telas largas ou deitadas: figura à esquerda, pergunta e alternativas à direita */
+@media (min-width:820px), (orientation:landscape) and (min-width:600px){
+  .qgrid:not(.sem-fig){flex-direction:row;align-items:flex-start;gap:24px}
+  .qgrid:not(.sem-fig) .qleft{flex:1 1 46%}
+  .qgrid:not(.sem-fig) .qright{flex:1 1 54%}
+  .figbox{height:clamp(150px,52dvh,520px)}
+  .qmain{display:flex}
+  .qgrid{width:100%;margin:auto}
+}
+/* telas largas mostram as duas explicações ao mesmo tempo, sem abas */
+@media (min-width:1000px){
+  .tabs{display:none}
+  .exps{margin-top:10px}
+  .exp{display:block}
+}
+@media (min-width:600px) and (max-width:999px) and (orientation:portrait){
+  .qgrid{flex-direction:column}
+  .qleft,.qright{flex:none}
+}
+@media (max-width:420px){
+  .qfoot .btn{font-size:14px;padding:10px 8px}
+  .qinfo .placar{gap:8px}
+}
+
+/* ---------- respondida: em telas que não comportam tudo, só a escolhida e a correta continuam ---------- */
+/* compactação progressiva, aplicada pelo motor só quando a questão não cabe na tela. As alternativas nunca somem: só encolhem (o aluno precisa ler a certa e as outras) */
+.qgrid.resp.compacta .opts{gap:4px}
+.qgrid.resp.compacta .opt{min-height:34px;padding:4px 10px 4px 8px;font-size:14px;line-height:1.28}
+.qgrid.resp.compacta .opt .letra{width:24px;height:24px;font-size:12px}
+.qgrid.compacta .figbox{height:clamp(64px,16dvh,150px)}
+.qgrid.compacta .figbtn{display:none}
+.qgrid.resp.compacta2 .opt{min-height:28px;padding-top:2px;padding-bottom:2px;font-size:13.2px}
+.qgrid.resp.compacta2 .figbox{height:52px}
+.qgrid.compacta2:not(.resp) .figbox{height:clamp(60px,12dvh,110px)}
+.qgrid.compacta2:not(.resp) .opt{min-height:36px;padding-top:3px;padding-bottom:3px}
+.qgrid.compacta2:not(.resp) .opts{gap:5px}
+.qgrid.compacta2:not(.resp) .dica{padding:5px 10px;font-size:13px;margin-top:6px}
+.qgrid.resp.compacta3 .qmeta,.qgrid.resp.compacta3 .dica{display:none}
+.qgrid.compacta3:not(.resp) .badge{visibility:hidden}
+.qgrid.compacta3:not(.resp) .qmeta{margin-bottom:2px}
+.qgrid.compacta3:not(.resp) .enunc{font-size:.95rem;line-height:1.3}
+/* último recurso (enunciados muito longos em tela baixa): fonte e espaços menores */
+.qgrid.compacta4.compacta3 .enunc{font-size:.9rem;line-height:1.26}
+.qgrid.compacta4.compacta3 .opts{gap:4px}
+.qgrid.compacta4.compacta3 .opt{min-height:30px;padding:3px 8px 3px 6px;font-size:12.8px;line-height:1.24;gap:8px;border-radius:9px}
+.qgrid.compacta4.compacta3 .opt .letra{width:21px;height:21px;font-size:11px}
+.qgrid.compacta4.compacta3 .dica{padding:4px 9px;font-size:12.5px;margin-top:4px;line-height:1.3}
+.qgrid.compacta4.compacta3 .qmeta{margin-bottom:2px}
+.qgrid.compacta4.compacta3 .fb{padding:4px 10px;margin-top:5px;font-size:12.8px}
+.qgrid.compacta4.compacta3 .tabs{margin:5px 0 4px}
+.qgrid.compacta4.compacta3 .tabs button{padding:4px}
+.qgrid.compacta4.compacta3 .exp{padding:5px 10px}
+.qgrid.compacta4.compacta3 .exp p{font-size:12.8px;line-height:1.32}
+@media (max-width:599px){ .opt .marca{display:none} }
+@media (max-height:900px) and (max-width:819px){
+  .qgrid.resp .figbox{height:clamp(56px,11dvh,120px)}
+  .qgrid.resp .figbtn{display:none}
+}
+
+/* ---------- telas baixas (celulares pequenos, teclado aberto) ---------- */
+@media (max-height:700px){
+  .qmain{padding-top:10px;padding-bottom:10px}
+  .qgrid.resp .figbox{height:52px}
+  .qgrid.resp .enunc{font-size:.98rem}
+  .opt{min-height:44px;padding:7px 12px 7px 9px;font-size:14.5px}
+  .opt .letra{width:26px;height:26px;font-size:12.5px}
+  .opts{gap:6px}
+  .fb{padding:8px 12px;margin-top:8px;font-size:14px}
+  .tabs{margin:8px 0 6px}
+  .tabs button{padding:6px}
+  .exp{padding:8px 12px}
+  .exp p{font-size:14.2px;line-height:1.42}
+  .qgrid.sem-fig .qleft{padding:14px 16px}
+}
+@media (max-height:640px){
+  .figbox{height:clamp(90px,22dvh,200px)}
+  .qmeta{margin-bottom:6px}
+  .enunc{font-size:1rem}
+  .qfoot .btn{min-height:42px}
+}
+@media (max-width:380px) and (max-height:700px){
+  .dica{font-size:13px;padding:6px 10px;margin-top:6px}
+  .enunc{font-size:.97rem;line-height:1.33}
+  .opt{min-height:40px;padding:5px 10px 5px 8px;font-size:14px;gap:10px}
+  .exp p{font-size:13.8px}
+}
+/* celular deitado e telas muito baixas */
+@media (max-height:500px){
+  .qhead .in{padding-top:4px;padding-bottom:4px}
+  .iconbtn{height:34px;min-width:34px}
+  .qinfo{margin-bottom:3px}
+  .qfoot .in{padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+  .qfoot .btn{min-height:38px;padding-top:6px;padding-bottom:6px}
+  .qmain{padding-top:8px;padding-bottom:8px}
+  .figbox{height:clamp(80px,36dvh,200px)}
+  .figbtn{display:none}
+  .qmeta{margin-bottom:4px}
+  .dicabtn{height:28px}
+  .enunc{font-size:1rem}
+  .opt{min-height:34px;padding:3px 10px 3px 7px;font-size:14px}
+  .opt .letra{width:24px;height:24px;font-size:12px}
+  .opts{gap:5px}
+  .fb{padding:6px 10px;font-size:13.5px;margin-top:6px}
+  .fb .ic{width:22px;height:22px}
+  .tabs{margin:6px 0}
+  .tabs button{padding:5px}
+  .exp{padding:6px 10px}
+  .exp p{font-size:13.8px;line-height:1.35}
+  .exp h3{margin-bottom:1px}
+  .txtform input,.txtform .btn{min-height:40px;padding-top:6px;padding-bottom:6px}
+  .qgrid.sem-fig .qleft{padding:10px 14px}
+}
+/* celular deitado: enunciado à esquerda, alternativas (em lista) e explicação à direita */
+@media (max-height:500px) and (min-width:600px){
+  .qgrid.sem-fig{flex-direction:row;align-items:flex-start;gap:16px;max-width:none}
+  .qgrid.sem-fig .qleft{flex:1 1 40%}
+  .qgrid.sem-fig .qright{flex:1 1 60%}
+}
+
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>window.QUIZ_OFFLINE = true; window.MATERIAS = [{"id":"pic","nome":"Primeira Intervenção em Crises (PIC)","sigla":"PIC","descricao":"Crises com suicida desarmado: Diretriz 002/2024, POP da PIC, perímetros, comportamento suicida e técnicas de contato.","cor":"#be123c"}];</script>
+<script>
+// Banco de questões: Primeira Intervenção em Crises (PIC). Baseado nos slides, na Diretriz 002/2024-BM/3 e no POP-NEG-PIC.
+window.QUIZ_DATA = {
+ "id": "pic",
+ "titulo": "Primeira Intervenção em Crises (PIC)",
+ "figuras": {},
+ "questoes": [
+  {
+   "tipo": "escolha",
+   "assunto": "Introdução e mitos",
+   "enunciado": "Segundo o material, o suicídio é:",
+   "opcoes": [
+    "um problema de saúde pública mundial, complexo e multifatorial.",
+    "um problema raro, restrito a países pobres.",
+    "uma questão só de transtorno mental, sem outros fatores.",
+    "um tema que deve ser evitado para não estimular o ato."
+   ],
+   "correta": 0,
+   "resposta": "um problema de saúde pública mundial, complexo e multifatorial.",
+   "dica": "O material fala em saúde pública.",
+   "explicacao": "O suicídio é tratado como problema de saúde pública mundial, plural, multicausal, multifatorial e complexo; não se explica somente por questões mentais.",
+   "emOutrasPalavras": "É um problema grande, do mundo todo, com várias causas juntas."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Introdução e mitos",
+   "enunciado": "O suicídio é um ato de coragem ou de covardia?",
+   "opcoes": [
+    "De coragem, por enfrentar a morte.",
+    "De covardia, por fugir dos problemas.",
+    "Nenhum: é sofrimento psíquico intenso.",
+    "Depende da idade e da história de vida da pessoa."
+   ],
+   "correta": 2,
+   "resposta": "Nenhum: é sofrimento psíquico intenso.",
+   "dica": "As duas opções do slide foram marcadas como erradas.",
+   "explicacao": "O slide marca as duas opções como erradas: o que impulsiona a pessoa ao ato suicida é um sofrimento psíquico intenso e insuportável.",
+   "emOutrasPalavras": "Não é coragem nem covardia: é uma dor enorme."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Introdução e mitos",
+   "enunciado": "Por que o bombeiro não deve agir de forma \"heroica\" na crise suicida?",
+   "opcoes": [
+    "Porque o bombeiro não tem autorização para entrar na zona quente.",
+    "Porque a ação precipitada pode causar a morte do CEC e dos envolvidos.",
+    "Porque a crise suicida é sempre de responsabilidade da PMPR.",
+    "Porque o CEC nunca chega a consumar o ato."
+   ],
+   "correta": 1,
+   "resposta": "Porque a ação precipitada pode causar a morte do CEC e dos envolvidos.",
+   "dica": "Pense nas consequências do improviso.",
+   "explicacao": "Muitas crises tratadas sem técnica terminam com a morte do CEC e ferimentos ou morte de policiais e bombeiros. Por isso a doutrina exige preparo e proíbe a ação heroica ou precipitada.",
+   "emOutrasPalavras": "Querer ser herói pode matar o CEC e o próprio bombeiro."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Introdução e mitos",
+   "enunciado": "Mito: \"quem ameaça não quer de fato se matar\". Qual é o fato?",
+   "opcoes": [
+    "Quem ameaça nunca chega a tentar.",
+    "A ameaça é só uma forma de chamar atenção.",
+    "Só quem não fala sobre o assunto tenta o ato.",
+    "Falar sobre suicídio é um pedido de ajuda."
+   ],
+   "correta": 3,
+   "resposta": "Falar sobre suicídio é um pedido de ajuda.",
+   "dica": "Quase todas as tentativas têm sinais antes.",
+   "explicacao": "Falar sobre suicídio é um pedido de ajuda: quase todas as tentativas são precedidas por sinais verbais ou de comportamento.",
+   "emOutrasPalavras": "Quem fala em se matar está pedindo ajuda."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Introdução e mitos",
+   "enunciado": "Mito: \"um suicida está 100% determinado a morrer\". Qual é o fato?",
+   "opcoes": [
+    "Ele está sempre decidido e não há o que fazer.",
+    "Ele só quer chamar a atenção da família.",
+    "A decisão depende apenas do uso de drogas.",
+    "Há ambivalência: a pessoa quer acabar com a dor."
+   ],
+   "correta": 3,
+   "resposta": "Há ambivalência: a pessoa quer acabar com a dor.",
+   "dica": "Parte dele ainda quer viver.",
+   "explicacao": "Há extrema ambivalência: a pessoa não quer necessariamente acabar com a vida, ela quer acabar com a dor insuportável.",
+   "emOutrasPalavras": "Ele não quer morrer: quer que a dor pare."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Introdução e mitos",
+   "enunciado": "Mito: \"falar sobre suicídio estimula a ação\". Qual é o fato?",
+   "opcoes": [
+    "Falar sobre o tema sempre precipita o ato.",
+    "Falar abertamente alivia a tensão e ajuda a ganhar tempo.",
+    "O interventor deve mudar de assunto o tempo todo.",
+    "Só psicólogos podem falar sobre o assunto."
+   ],
+   "correta": 1,
+   "resposta": "Falar abertamente alivia a tensão e ajuda a ganhar tempo.",
+   "dica": "Quebrar o tabu ajuda.",
+   "explicacao": "Falar abertamente quebra o tabu, alivia a tensão psíquica e permite que o interventor ganhe tempo.",
+   "emOutrasPalavras": "Conversar sobre o assunto ajuda, não atrapalha."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Introdução e mitos",
+   "enunciado": "Para cada suicídio, estima-se quantas tentativas não consumadas?",
+   "opcoes": [
+    "Cerca de 2.",
+    "Cerca de 100.",
+    "Cerca de 20.",
+    "Nenhuma, quase sempre é na primeira vez."
+   ],
+   "correta": 2,
+   "resposta": "Cerca de 20.",
+   "dica": "É um número bem maior que o de mortes.",
+   "explicacao": "O material (OMS) estima cerca de 20 tentativas não consumadas para cada suicídio.",
+   "emOutrasPalavras": "São umas 20 tentativas para cada morte."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Conceitos",
+   "enunciado": "O que é a PIC (Primeira Intervenção em Crises)?",
+   "opcoes": [
+    "Ações técnicas de quem primeiro atende a crise.",
+    "A negociação feita só por especialistas do GOST.",
+    "A entrada forçada no local onde está o CEC.",
+    "O atendimento médico e psicológico do CEC após a desistência."
+   ],
+   "correta": 0,
+   "resposta": "Ações técnicas de quem primeiro atende a crise.",
+   "dica": "Quem chega primeiro.",
+   "explicacao": "PIC é o conjunto de ações técnicas aplicadas pelo bombeiro militar ou pela guarnição que se depara com ocorrência crítica de tentativa de suicídio.",
+   "emOutrasPalavras": "É o que a primeira equipe que chega faz."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Conceitos",
+   "enunciado": "Pelo conceito clássico do FBI, crise é um evento que exige resposta especial para assegurar:",
+   "opcoes": [
+    "uma solução aceitável.",
+    "a prisão do causador.",
+    "a solução mais rápida possível.",
+    "a presença da imprensa."
+   ],
+   "correta": 0,
+   "resposta": "uma solução aceitável.",
+   "dica": "Nem sempre é a solução ideal.",
+   "explicacao": "Crise é evento ou situação crucial que exige resposta especial dos órgãos de segurança, a fim de assegurar uma solução aceitável.",
+   "emOutrasPalavras": "O objetivo é um final aceitável."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Conceitos",
+   "enunciado": "De quem é a responsabilidade pelas crises com suicida desarmado no Paraná?",
+   "opcoes": [
+    "Da PMPR.",
+    "Da Guarda Municipal.",
+    "Do CBMPR.",
+    "Do SAMU."
+   ],
+   "correta": 2,
+   "resposta": "Do CBMPR.",
+   "dica": "Por analogia ao conceito de crise.",
+   "explicacao": "A Diretriz atribui ao CBMPR a responsabilidade pelas ocorrências envolvendo suicidas desarmados.",
+   "emOutrasPalavras": "Suicida desarmado é com o bombeiro."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Conceitos",
+   "enunciado": "O que significa a sigla CEC?",
+   "opcoes": [
+    "Comandante do Evento de Crise.",
+    "Causador do Evento Crítico.",
+    "Centro de Emergência e Crise.",
+    "Contato de Emergência Comunitário."
+   ],
+   "correta": 1,
+   "resposta": "Causador do Evento Crítico.",
+   "dica": "É a pessoa que dá origem à crise.",
+   "explicacao": "CEC é o Causador do Evento Crítico: o indivíduo que dá causa à ocorrência de tentativa de suicídio.",
+   "emOutrasPalavras": "É a pessoa em crise."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Conceitos",
+   "enunciado": "O que é o ponto crítico?",
+   "opcoes": [
+    "O momento em que o CEC decide pular.",
+    "O local onde fica o posto de comando.",
+    "A zona onde ficam a imprensa, os curiosos e os familiares.",
+    "O espaço que o CEC controla e pode modificar."
+   ],
+   "correta": 3,
+   "resposta": "O espaço que o CEC controla e pode modificar.",
+   "dica": "É um lugar físico.",
+   "explicacao": "Ponto crítico é o local onde se instalou a crise: todo espaço físico controlado, acessado e que pode ser modificado pelo CEC.",
+   "emOutrasPalavras": "É onde o CEC está e manda."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Conceitos",
+   "enunciado": "O CEC diz: \"se meu irmão não vier até as 18 h, eu pulo\". Isso é um:",
+   "opcoes": [
+    "pivô.",
+    "intermediário.",
+    "ponto crítico.",
+    "prazo fatal."
+   ],
+   "correta": 3,
+   "resposta": "prazo fatal.",
+   "dica": "É uma condição com limite de tempo.",
+   "explicacao": "Prazo fatal é o limite temporal ou condição estabelecida pelo CEC, que declara que, se não for atendido, consumará o suicídio.",
+   "emOutrasPalavras": "É o \"ultimato\" do CEC."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Conceitos",
+   "enunciado": "O que é o pivô?",
+   "opcoes": [
+    "O negociador principal da ocorrência.",
+    "Quem o CEC culpa pelo seu sofrimento.",
+    "O ponto de ancoragem da guarnição.",
+    "O oficial que comanda a crise e decide as alternativas táticas."
+   ],
+   "correta": 1,
+   "resposta": "Quem o CEC culpa pelo seu sofrimento.",
+   "dica": "Personagem principal da trama.",
+   "explicacao": "Pivô é a pessoa identificada pelo CEC como principal causa do seu sofrimento ou motivação da crise.",
+   "emOutrasPalavras": "É quem o CEC culpa."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Conceitos",
+   "enunciado": "Quem escolhe o intermediário na negociação?",
+   "opcoes": [
+    "O próprio CEC.",
+    "A família do CEC.",
+    "O negociador, de forma criteriosa.",
+    "O primeiro bombeiro que chegar."
+   ],
+   "correta": 2,
+   "resposta": "O negociador, de forma criteriosa.",
+   "dica": "É uma ferramenta de barganha delicada.",
+   "explicacao": "A escolha do intermediário é feita pelo negociador, de forma criteriosa, para não elevar o estresse do CEC; o contato é breve e com o intermediário protegido.",
+   "emOutrasPalavras": "Quem decide é o negociador."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Conceitos",
+   "enunciado": "Quais são os objetivos do gerenciamento de crises?",
+   "opcoes": [
+    "Preservar a vida, aplicar a lei e restabelecer a ordem.",
+    "Prender o CEC, punir os culpados e informar a imprensa.",
+    "Resolver rápido, liberar a via e encerrar a ocorrência.",
+    "Proteger o patrimônio, evitar danos e reduzir custos."
+   ],
+   "correta": 0,
+   "resposta": "Preservar a vida, aplicar a lei e restabelecer a ordem.",
+   "dica": "A vida vem primeiro.",
+   "explicacao": "O GC tem como objetivos preservar a vida e a integridade física dos envolvidos, a aplicação da lei e o restabelecimento da ordem pública.",
+   "emOutrasPalavras": "Salvar a vida, cumprir a lei e voltar a ordem."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tipologia",
+   "enunciado": "Na tipologia do CEC, o suicida se enquadra como:",
+   "opcoes": [
+    "mentalmente perturbado.",
+    "criminoso.",
+    "terrorista.",
+    "criminoso barricado."
+   ],
+   "correta": 0,
+   "resposta": "mentalmente perturbado.",
+   "dica": "Comportamento alterado e raciocínio confuso.",
+   "explicacao": "Pela doutrina, todo CEC suicida se enquadra no tipo \"mentalmente perturbado\".",
+   "emOutrasPalavras": "Suicida é sempre \"mentalmente perturbado\"."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tipologia",
+   "enunciado": "Quais são os três tipos de CEC na tipologia (Silva, 2016)?",
+   "opcoes": [
+    "Armados, desarmados e barricados.",
+    "Ativos, passivos, latentes e conscientes.",
+    "Criminosos, mentalmente perturbados e terroristas.",
+    "Leves, moderados e graves."
+   ],
+   "correta": 2,
+   "resposta": "Criminosos, mentalmente perturbados e terroristas.",
+   "dica": "Classifica pela motivação.",
+   "explicacao": "A tipologia divide os CEC em criminosos, mentalmente perturbados e terroristas.",
+   "emOutrasPalavras": "Criminoso, perturbado e terrorista."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tipologia",
+   "enunciado": "O CEC criminoso geralmente surge quando:",
+   "opcoes": [
+    "tem motivação política ou religiosa.",
+    "é flagrado no crime, como num roubo.",
+    "sofre um abalo emocional súbito.",
+    "usa drogas e perde completamente a noção da realidade."
+   ],
+   "correta": 1,
+   "resposta": "é flagrado no crime, como num roubo.",
+   "dica": "Tem a ver com prática delituosa.",
+   "explicacao": "Criminosos tornam-se CEC geralmente quando flagrados no crime, sendo o roubo o mais comum; podem fazer reféns ou se barricar.",
+   "emOutrasPalavras": "É o bandido pego no flagra."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tipologia",
+   "enunciado": "O que caracteriza o CEC terrorista?",
+   "opcoes": [
+    "Sofrimento psíquico intenso e desejo de acabar com a própria vida.",
+    "Prática de roubo seguida de barricada.",
+    "Uso de drogas e comportamento confuso.",
+    "Motivação política ou ideológica, para intimidar o Estado."
+   ],
+   "correta": 3,
+   "resposta": "Motivação política ou ideológica, para intimidar o Estado.",
+   "dica": "O exemplo é Munique, 1972.",
+   "explicacao": "Terroristas agem por motivações políticas, religiosas, ideológicas ou sociais, buscando intimidar, coagir e desestabilizar o Estado.",
+   "emOutrasPalavras": "Terrorista quer espalhar medo por uma causa."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tipologia",
+   "enunciado": "Quais fatores geram perturbações mentais, segundo a aula?",
+   "opcoes": [
+    "Apenas a predisposição genética.",
+    "Somente o desemprego e a pobreza.",
+    "Apenas o uso de medicamentos receitados pelo médico da família.",
+    "Transtornos, abalos emocionais e drogas."
+   ],
+   "correta": 3,
+   "resposta": "Transtornos, abalos emocionais e drogas.",
+   "dica": "São três fatores.",
+   "explicacao": "Os fatores apresentados são transtornos mentais, abalos emocionais súbitos e abuso de drogas lícitas e ilícitas.",
+   "emOutrasPalavras": "Doença mental, choque emocional e droga."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tipologia",
+   "enunciado": "Durante a PIC, a guarnição percebe que o CEC tem uma faca. O que fazer?",
+   "opcoes": [
+    "Desarmar o CEC imediatamente.",
+    "Recuar e acionar a PMPR.",
+    "Continuar a PIC normalmente.",
+    "Chamar a família para convencê-lo a largar a faca."
+   ],
+   "correta": 1,
+   "resposta": "Recuar e acionar a PMPR.",
+   "dica": "CEC armado muda a competência.",
+   "explicacao": "Com arma de fogo, arma branca ou objeto potencialmente letal, a guarnição recua da zona quente e aciona a PMPR, que assume a ocorrência; o CBMPR apoia.",
+   "emOutrasPalavras": "Tem arma? Recua e chama a PM."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tipologia",
+   "enunciado": "Ocorrências de crise que envolvam refém são atribuição de:",
+   "opcoes": [
+    "do CBMPR.",
+    "do GOST.",
+    "da PMPR.",
+    "da Guarda Municipal."
+   ],
+   "correta": 2,
+   "resposta": "da PMPR.",
+   "dica": "Crise com refém tem doutrina própria.",
+   "explicacao": "Pela Diretriz, ocorrências que envolvam refém ou vítima e demais crises são atribuição funcional da PMPR.",
+   "emOutrasPalavras": "Com refém, é com a PM."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Tipologia",
+   "enunciado": "Qual destas é uma situação crítica típica com CEC desarmado?",
+   "opcoes": [
+    "Pessoa em torre de alta tensão.",
+    "Assaltante com refém em uma loja.",
+    "Grupo armado ocupando um prédio.",
+    "Pessoa ameaçando terceiros com faca."
+   ],
+   "correta": 0,
+   "resposta": "Pessoa em torre de alta tensão.",
+   "dica": "Desarmado e em risco de queda.",
+   "explicacao": "A Diretriz lista: torres de alta tensão e telefonia, pontes e passarelas, edifícios, barricado, GLP e inflamáveis, enforcamento e riscos como afogamento.",
+   "emOutrasPalavras": "Torre, ponte, prédio: típico do bombeiro."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Doutrina e gerenciamento",
+   "enunciado": "Qual norma do CBMPR trata do gerenciamento de crises com suicidas desarmados?",
+   "opcoes": [
+    "Diretriz nº 002/2024-BM/3.",
+    "Diretriz nº 005/2021-PM/3.",
+    "Portaria nº 669/2023.",
+    "Lei nº 22.206/2024."
+   ],
+   "correta": 0,
+   "resposta": "Diretriz nº 002/2024-BM/3.",
+   "dica": "É do CBMPR, de 2024.",
+   "explicacao": "A Diretriz nº 002/2024-BM/3 estabelece o gerenciamento de crises envolvendo suicidas desarmados. A 005/2021-PM/3 é da PMPR.",
+   "emOutrasPalavras": "Diretriz 002 de 2024."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Doutrina e gerenciamento",
+   "enunciado": "Qual ferramenta a Diretriz define para gerenciar esse tipo de incidente?",
+   "opcoes": [
+    "O Plano de Contingência Municipal.",
+    "O Protocolo de Manchester.",
+    "O Sistema de Comando de Incidentes (SCI).",
+    "O Sistema Único de Saúde (SUS)."
+   ],
+   "correta": 2,
+   "resposta": "O Sistema de Comando de Incidentes (SCI).",
+   "dica": "É usada em vários tipos de incidente.",
+   "explicacao": "A Diretriz define o SCI como ferramenta de gerenciamento, somado aos princípios específicos das tentativas de suicídio.",
+   "emOutrasPalavras": "Usa-se o SCI."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Doutrina e gerenciamento",
+   "enunciado": "Qual destes é um princípio específico do atendimento a tentativas de suicídio?",
+   "opcoes": [
+    "Encerrar a ocorrência no menor tempo.",
+    "Respeitar diferenças e diversidade.",
+    "Priorizar o uso da força.",
+    "Atender primeiro a imprensa."
+   ],
+   "correta": 1,
+   "resposta": "Respeitar diferenças e diversidade.",
+   "dica": "São cinco princípios.",
+   "explicacao": "Os princípios são: preservar vidas, aplicar a lei, restabelecer a ordem, ser moral e ético e respeitar diferenças e diversidade.",
+   "emOutrasPalavras": "Respeitar as diferenças é um dos princípios."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Doutrina e gerenciamento",
+   "enunciado": "Qual alternativa tática deve ser considerada sempre em primeiro lugar?",
+   "opcoes": [
+    "A entrada forçada.",
+    "A técnica de salvamento.",
+    "A contenção física imediata.",
+    "A negociação."
+   ],
+   "correta": 3,
+   "resposta": "A negociação.",
+   "dica": "É a de menor risco.",
+   "explicacao": "A negociação é sempre a primeira alternativa tática, pelo baixo risco para todos; consiste em convencer o CEC, com argumentos técnicos, a desistir.",
+   "emOutrasPalavras": "Primeiro sempre conversar."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Doutrina e gerenciamento",
+   "enunciado": "Quem é o comandante da crise?",
+   "opcoes": [
+    "O primeiro bombeiro a chegar ao local.",
+    "O negociador mais experiente.",
+    "O policial militar mais antigo presente no perímetro.",
+    "O oficial mais antigo da área."
+   ],
+   "correta": 3,
+   "resposta": "O oficial mais antigo da área.",
+   "dica": "Gere recursos humanos e logísticos.",
+   "explicacao": "O comandante da crise é o oficial mais antigo da área, presente fisicamente ou não; gere os recursos e designa funções.",
+   "emOutrasPalavras": "É o oficial mais antigo da área."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Doutrina e gerenciamento",
+   "enunciado": "Qual é a função do oficial de operações?",
+   "opcoes": [
+    "Dar entrevistas à imprensa.",
+    "Executar e decidir as alternativas táticas.",
+    "Negociar diretamente com o CEC.",
+    "Atender o CEC após a desistência, na ambulância da zona fria."
+   ],
+   "correta": 1,
+   "resposta": "Executar e decidir as alternativas táticas.",
+   "dica": "Chefe da seção de operações.",
+   "explicacao": "O oficial de operações é o mais antigo da equipe que executa as alternativas táticas; decide sobre elas e indica perímetros, PC e pontos de ancoragem.",
+   "emOutrasPalavras": "É quem toca a parte tática."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Doutrina e gerenciamento",
+   "enunciado": "Quem tem exclusividade para conceder entrevistas durante a crise?",
+   "opcoes": [
+    "O negociador.",
+    "O oficial de operações.",
+    "O oficial de comunicação.",
+    "Qualquer bombeiro presente."
+   ],
+   "correta": 2,
+   "resposta": "O oficial de comunicação.",
+   "dica": "Evita desviar a atenção dos gestores.",
+   "explicacao": "O oficial de comunicação (informação pública) centraliza as informações e tem exclusividade nas entrevistas, além de informar os familiares.",
+   "emOutrasPalavras": "Só ele fala com a imprensa."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Doutrina e gerenciamento",
+   "enunciado": "O que é o GOST?",
+   "opcoes": [
+    "Grupo de Operações de Socorro Tático.",
+    "Grupo de Operações Sanitárias e Triagem.",
+    "Gabinete de Ouvidoria e Supervisão Técnica.",
+    "Guarnição de Observação e Segurança do Trânsito estadual."
+   ],
+   "correta": 0,
+   "resposta": "Grupo de Operações de Socorro Tático.",
+   "dica": "Apoia a formação de negociadores.",
+   "explicacao": "O GOST é a unidade especializada do CBMPR em busca, salvamento e negociação em crises, apoiando a formação dos NEG e a capacitação em PIC.",
+   "emOutrasPalavras": "É a tropa especializada do bombeiro."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Doutrina e gerenciamento",
+   "enunciado": "Qual é a missão da guarnição de intervenção (GI)?",
+   "opcoes": [
+    "Proteger negociadores e tirar o CEC.",
+    "Isolar a zona fria e controlar a imprensa.",
+    "Negociar diretamente com o CEC.",
+    "Montar o posto de comando."
+   ],
+   "correta": 0,
+   "resposta": "Proteger negociadores e tirar o CEC.",
+   "dica": "Treinada em entradas forçadas e altura.",
+   "explicacao": "A GI dá segurança aos negociadores, conduz e procede a saída do CEC e realiza a intervenção tática para resgate.",
+   "emOutrasPalavras": "Protege quem negocia e tira o CEC em segurança."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Doutrina e gerenciamento",
+   "enunciado": "Onde as equipes de atendimento pré-hospitalar (EAPH) devem aguardar?",
+   "opcoes": [
+    "Na zona quente, junto ao CEC.",
+    "Dentro do posto de comando.",
+    "Na zona morna ou fria.",
+    "Fora do perímetro, com a imprensa."
+   ],
+   "correta": 2,
+   "resposta": "Na zona morna ou fria.",
+   "dica": "Devem estar perto, mas seguras.",
+   "explicacao": "As EAPH permanecem na zona morna ou fria aguardando o acionamento; avaliam o CEC após o desfecho, mesmo ileso.",
+   "emOutrasPalavras": "A ambulância espera um pouco afastada."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Doutrina e gerenciamento",
+   "enunciado": "Técnicas de salvamento são indicadas quando:",
+   "opcoes": [
+    "o CEC está calmo e conversando.",
+    "o CEC está na iminência do ato.",
+    "a imprensa pede uma solução rápida.",
+    "o negociador ainda não foi acionado pela central."
+   ],
+   "correta": 1,
+   "resposta": "o CEC está na iminência do ato.",
+   "dica": "Buscam contato físico para conter.",
+   "explicacao": "Técnicas de salvamento buscam contato físico com o CEC na iminência do suicídio ou risco de queda, geralmente em ambientes de altura.",
+   "emOutrasPalavras": "Quando ele está prestes a pular."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Perímetros",
+   "enunciado": "Quem pode entrar na zona quente?",
+   "opcoes": [
+    "Todas as guarnições empenhadas.",
+    "Familiares, para convencer o CEC.",
+    "Equipes de apoio, como energia e telefonia.",
+    "Negociadores e guarnição de intervenção."
+   ],
+   "correta": 3,
+   "resposta": "Negociadores e guarnição de intervenção.",
+   "dica": "É o entorno do ponto crítico.",
+   "explicacao": "A zona quente é o entorno do ponto crítico, com acesso apenas aos negociadores e à guarnição de intervenção.",
+   "emOutrasPalavras": "Perto do CEC: só quem negocia e quem intervém."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Perímetros",
+   "enunciado": "A zona morna permite acesso de:",
+   "opcoes": [
+    "imprensa credenciada.",
+    "familiares do CEC.",
+    "qualquer pessoa autorizada pela polícia.",
+    "guarnições do CBMPR empenhadas na ocorrência."
+   ],
+   "correta": 3,
+   "resposta": "guarnições do CBMPR empenhadas na ocorrência.",
+   "dica": "Só bombeiros na missão.",
+   "explicacao": "Na zona morna só ficam guarnições do CBMPR empenhadas na ocorrência.",
+   "emOutrasPalavras": "No meio: só bombeiros trabalhando."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Perímetros",
+   "enunciado": "O que fica na zona fria?",
+   "opcoes": [
+    "Os negociadores e a guarnição de intervenção.",
+    "A estrutura de gerenciamento e as equipes de apoio.",
+    "Os curiosos e a imprensa.",
+    "O CEC e o intermediário."
+   ],
+   "correta": 1,
+   "resposta": "A estrutura de gerenciamento e as equipes de apoio.",
+   "dica": "PMPR, energia e telefonia ficam aqui.",
+   "explicacao": "A zona fria abriga a estrutura de gerenciamento e as equipes de apoio (PMPR, outras forças, energia, telefonia), sem acesso de populares, imprensa ou familiares.",
+   "emOutrasPalavras": "Mais longe: o comando e o apoio."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Perímetros",
+   "enunciado": "Imprensa, curiosos e familiares podem ficar em qual zona?",
+   "opcoes": [
+    "Na zona fria.",
+    "Na zona morna.",
+    "Em nenhuma: ficam fora dos perímetros.",
+    "Na zona quente, se autorizados."
+   ],
+   "correta": 2,
+   "resposta": "Em nenhuma: ficam fora dos perímetros.",
+   "dica": "Nem a zona fria permite.",
+   "explicacao": "A zona fria não é acessada por populares, imprensa ou familiares: eles ficam fora dos perímetros, em local seguro.",
+   "emOutrasPalavras": "Ficam de fora de tudo."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Perímetros",
+   "enunciado": "Quem ajuda a formar e manter os perímetros de segurança com o CBMPR?",
+   "opcoes": [
+    "Polícia e guarda municipal.",
+    "A imprensa local.",
+    "Os familiares do CEC.",
+    "O negociador principal."
+   ],
+   "correta": 0,
+   "resposta": "Polícia e guarda municipal.",
+   "dica": "São forças de apoio.",
+   "explicacao": "Nas crises com CEC desarmado, as equipes policiais e/ou da guarda municipal providenciam a formação e a manutenção dos perímetros em apoio ao CBMPR.",
+   "emOutrasPalavras": "A polícia ajuda a isolar."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comportamento suicida",
+   "enunciado": "Qual é a ordem da escalada do comportamento suicida?",
+   "opcoes": [
+    "Ideação, planejamento, crise, tentativa e suicídio.",
+    "Tentativa, ideação, planejamento e suicídio.",
+    "Planejamento, ideação, tentativa e crise.",
+    "Crise, suicídio, ideação e planejamento."
+   ],
+   "correta": 0,
+   "resposta": "Ideação, planejamento, crise, tentativa e suicídio.",
+   "dica": "Começa no pensamento.",
+   "explicacao": "A escalada vai da ideação (pensamentos) ao planejamento (métodos, prazos), à crise, à tentativa e, no extremo, ao suicídio consumado.",
+   "emOutrasPalavras": "Pensa, planeja, entra em crise, tenta."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comportamento suicida",
+   "enunciado": "O que é ideação suicida?",
+   "opcoes": [
+    "Escolha do método, do local e do dia para o ato.",
+    "Ato de causar lesão a si mesmo.",
+    "Pensamentos sobre suicídio, ainda sem plano.",
+    "Morte causada pela própria pessoa."
+   ],
+   "correta": 2,
+   "resposta": "Pensamentos sobre suicídio, ainda sem plano.",
+   "dica": "Fica no pensamento.",
+   "explicacao": "Ideação é a presença de pensamentos ou preocupação recorrente com o suicídio, em geral associada a depressão; a maioria dos casos não evolui.",
+   "emOutrasPalavras": "É só o pensamento, ainda sem plano."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comportamento suicida",
+   "enunciado": "O planejamento suicida se caracteriza por:",
+   "opcoes": [
+    "pensamentos vagos sobre a morte.",
+    "definição de métodos, locais e prazos.",
+    "lesões leves sem intenção de morrer.",
+    "arrependimento logo após o ato."
+   ],
+   "correta": 1,
+   "resposta": "definição de métodos, locais e prazos.",
+   "dica": "A ideação se estrutura.",
+   "explicacao": "No planejamento a ideação se estrutura, com deliberação de métodos, locais e prazos fatais, aumentando a letalidade.",
+   "emOutrasPalavras": "Já tem como, onde e quando."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comportamento suicida",
+   "enunciado": "Na metáfora do barril de pólvora, o que são os fatores precipitantes?",
+   "opcoes": [
+    "A \"pólvora\": condições de base de longo prazo.",
+    "A \"âncora\": vínculos que prendem à vida.",
+    "O \"barril\": o local onde está o CEC.",
+    "O \"fósforo\": estressores agudos que disparam a crise."
+   ],
+   "correta": 3,
+   "resposta": "O \"fósforo\": estressores agudos que disparam a crise.",
+   "dica": "São os gatilhos da ocorrência atual.",
+   "explicacao": "Fatores predisponentes são a pólvora (base de longo prazo). Precipitantes são o fósforo: perdas, términos, falências, diagnósticos — os pivôs da crise.",
+   "emOutrasPalavras": "A pólvora é antiga; o fósforo é o que acendeu agora."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comportamento suicida",
+   "enunciado": "Qual destes é um fator de proteção?",
+   "opcoes": [
+    "Isolamento social agudo.",
+    "Desesperança severa.",
+    "Abuso de substâncias lícitas e ilícitas.",
+    "Filhos e suporte familiar."
+   ],
+   "correta": 3,
+   "resposta": "Filhos e suporte familiar.",
+   "dica": "É uma \"âncora\".",
+   "explicacao": "Fatores de proteção incluem resiliência, laços familiares (filhos), integração social, crenças e rede de apoio como a RAPS.",
+   "emOutrasPalavras": "Filho e família seguram a pessoa à vida."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comportamento suicida",
+   "enunciado": "O que é o efeito Werther?",
+   "opcoes": [
+    "Proteção: relatos de superação reduzem os casos.",
+    "Contágio por notícia sensacionalista.",
+    "Recusa do CEC em conversar com o negociador e com a família.",
+    "Aumento do estresse ao ver a imprensa."
+   ],
+   "correta": 1,
+   "resposta": "Contágio por notícia sensacionalista.",
+   "dica": "Tem a ver com a mídia.",
+   "explicacao": "Efeito Werther é o comportamento suicida imitativo: a divulgação sensacionalista ou romantizada de um suicídio aumenta a taxa na população vulnerável.",
+   "emOutrasPalavras": "Notícia mal dada estimula outros casos."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comportamento suicida",
+   "enunciado": "O que é o efeito Papageno?",
+   "opcoes": [
+    "Contágio: casos noticiados estimulam outros.",
+    "Imitação do comportamento do interventor.",
+    "Proteção: relatos de superação levam a buscar ajuda.",
+    "Agravamento da crise pela presença de familiares."
+   ],
+   "correta": 2,
+   "resposta": "Proteção: relatos de superação levam a buscar ajuda.",
+   "dica": "É o oposto do Werther.",
+   "explicacao": "O efeito Papageno é protetor: abordagem responsável, relatos de superação e divulgação de recursos de ajuda encorajam pessoas vulneráveis a buscar apoio.",
+   "emOutrasPalavras": "Falar de quem superou ajuda a salvar."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comportamento suicida",
+   "enunciado": "O que é comportamento suicida?",
+   "opcoes": [
+    "Lesão a si, com qualquer intenção.",
+    "Somente a morte consumada.",
+    "Apenas pensamentos sobre a morte.",
+    "Somente atos com arma de fogo ou arma branca."
+   ],
+   "correta": 0,
+   "resposta": "Lesão a si, com qualquer intenção.",
+   "dica": "É amplo.",
+   "explicacao": "Comportamento suicida é o ato em que a pessoa causa lesão a si, independentemente do grau de intenção letal ou do conhecimento do motivo.",
+   "emOutrasPalavras": "Qualquer ato de se machucar entra aqui."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Comportamento suicida",
+   "enunciado": "Qual destes é um fator de risco psicossocial?",
+   "opcoes": [
+    "Isolamento social agudo e falta de pertencimento.",
+    "Flexibilidade cognitiva.",
+    "Crenças religiosas que valorizam a vida.",
+    "Rede de atenção psicossocial acessível."
+   ],
+   "correta": 0,
+   "resposta": "Isolamento social agudo e falta de pertencimento.",
+   "dica": "Os outros são de proteção.",
+   "explicacao": "Fatores psicossociais de risco: isolamento social agudo, falta de pertencimento, perdas recentes e exposição à violência.",
+   "emOutrasPalavras": "Estar sozinho e sem pertencer a nada aumenta o risco."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Teoria do resultado",
+   "enunciado": "Pela teoria do resultado, ação técnica com resultado aceitável é:",
+   "opcoes": [
+    "sorte.",
+    "fatalidade.",
+    "êxito técnico.",
+    "desastre."
+   ],
+   "correta": 2,
+   "resposta": "êxito técnico.",
+   "dica": "Método certo, final bom.",
+   "explicacao": "A matriz cruza execução e desfecho: técnica + aceitável = êxito técnico; empírica + aceitável = sorte; técnica + não aceitável = fatalidade; empírica + não aceitável = desastre.",
+   "emOutrasPalavras": "Fez certo e deu certo: mérito."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Teoria do resultado",
+   "enunciado": "Ação improvisada (empírica) com resultado aceitável é chamada de:",
+   "opcoes": [
+    "êxito técnico.",
+    "sorte.",
+    "azar/fatalidade.",
+    "desastre."
+   ],
+   "correta": 1,
+   "resposta": "sorte.",
+   "dica": "Deu certo, mas sem método.",
+   "explicacao": "Quando a ação é empírica e o resultado é aceitável, a teoria do resultado chama de sorte: o desfecho não se deveu à técnica.",
+   "emOutrasPalavras": "Fez errado e deu certo: sorte."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Teoria do resultado",
+   "enunciado": "Ação improvisada com resultado não aceitável é:",
+   "opcoes": [
+    "fatalidade.",
+    "sorte.",
+    "êxito técnico.",
+    "desastre."
+   ],
+   "correta": 3,
+   "resposta": "desastre.",
+   "dica": "O pior quadrante.",
+   "explicacao": "Ação empírica ou improvisada com resultado não aceitável é o desastre.",
+   "emOutrasPalavras": "Fez errado e deu errado: desastre."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Teoria do resultado",
+   "enunciado": "Ação técnica com resultado não aceitável é:",
+   "opcoes": [
+    "desastre.",
+    "sorte.",
+    "êxito técnico.",
+    "azar/fatalidade."
+   ],
+   "correta": 3,
+   "resposta": "azar/fatalidade.",
+   "dica": "O método foi correto.",
+   "explicacao": "Quando a ação foi técnica, mas o resultado não foi aceitável, considera-se azar ou fatalidade.",
+   "emOutrasPalavras": "Fez certo e deu errado: fatalidade."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Teoria do resultado",
+   "enunciado": "Qual é o verdadeiro objetivo da PIC?",
+   "opcoes": [
+    "Resolver toda a crise no primeiro minuto.",
+    "Estabilizar e congelar a cena.",
+    "Retirar o CEC à força o mais rápido possível.",
+    "Convencer sozinho o CEC antes de pedir apoio à central."
+   ],
+   "correta": 1,
+   "resposta": "Estabilizar e congelar a cena.",
+   "dica": "O recurso mais valioso é o tempo.",
+   "explicacao": "A PIC não é resolver o problema no primeiro minuto: é estabilizar, garantir perímetros e congelar a cena, ganhando tempo para o negociador e a guarnição.",
+   "emOutrasPalavras": "Segurar a situação e ganhar tempo."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Teoria do resultado",
+   "enunciado": "Por que \"congelar a cena\" é tão importante?",
+   "opcoes": [
+    "Porque obriga o CEC a sair imediatamente.",
+    "Porque dispensa a necessidade de negociação.",
+    "Porque compra tempo para a equipe.",
+    "Porque permite à imprensa registrar toda a ocorrência de perto."
+   ],
+   "correta": 2,
+   "resposta": "Porque compra tempo para a equipe.",
+   "dica": "Tempo é a moeda do gerenciamento.",
+   "explicacao": "Uma cena congelada e bem isolada compra o tempo, que permite a chegada do negociador, o preparo da guarnição e a preservação da vida.",
+   "emOutrasPalavras": "Cena parada dá tempo para fazer certo."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Procedimentos da PIC",
+   "enunciado": "As ações da PIC previstas no POP devem ser feitas:",
+   "opcoes": [
+    "de forma simultânea, sem ordem rígida.",
+    "em ordem rígida, da primeira à última.",
+    "só depois da chegada do negociador.",
+    "somente pelo militar mais antigo."
+   ],
+   "correta": 0,
+   "resposta": "de forma simultânea, sem ordem rígida.",
+   "dica": "O POP diz isso logo no início.",
+   "explicacao": "O POP diz que as ações devem ser realizadas de forma simultânea, não havendo ordem rígida entre elas.",
+   "emOutrasPalavras": "Faz tudo junto, conforme a situação."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Procedimentos da PIC",
+   "enunciado": "Quem deve fazer o primeiro contato com o CEC?",
+   "opcoes": [
+    "Alguém que não seja o mais antigo.",
+    "Sempre o militar mais antigo presente no local.",
+    "Um familiar do CEC.",
+    "O oficial de comunicação."
+   ],
+   "correta": 0,
+   "resposta": "Alguém que não seja o mais antigo.",
+   "dica": "O mais antigo tem outra função.",
+   "explicacao": "O primeiro contato deve ser feito por interventor que não seja o mais antigo, pois este é responsável pelo gerenciamento da ocorrência.",
+   "emOutrasPalavras": "Quem conversa não é o mais antigo: ele comanda."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Procedimentos da PIC",
+   "enunciado": "O que significa \"estabelecer contato sem concessões\"?",
+   "opcoes": [
+    "Fazer tudo o que o CEC pedir para acalmá-lo.",
+    "Evitar qualquer conversa com o CEC.",
+    "Não ceder às exigências do CEC até o apoio chegar.",
+    "Prometer ao CEC que ele não será levado ao hospital."
+   ],
+   "correta": 2,
+   "resposta": "Não ceder às exigências do CEC até o apoio chegar.",
+   "dica": "Ele não deve controlar a situação.",
+   "explicacao": "Contato sem concessões é não ceder às exigências do CEC até a chegada do apoio especializado.",
+   "emOutrasPalavras": "Conversa, mas não faz o que ele exige."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Procedimentos da PIC",
+   "enunciado": "O CEC exige falar com a ex-esposa, que ele culpa pela crise. O que fazer?",
+   "opcoes": [
+    "Trazer a ex-esposa imediatamente.",
+    "Nunca permitir o contato com o pivô.",
+    "Ligar para ela e colocar no viva-voz.",
+    "Deixar o CEC decidir sozinho."
+   ],
+   "correta": 1,
+   "resposta": "Nunca permitir o contato com o pivô.",
+   "dica": "Pode fazer parte do plano.",
+   "explicacao": "Nunca se permite contato do CEC com o pivô, mesmo que exija insistentemente: o encontro pode ser o gatilho final planejado para o suicídio.",
+   "emOutrasPalavras": "A pessoa que ele culpa não chega perto."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Procedimentos da PIC",
+   "enunciado": "O que é \"isolar o ponto crítico\"?",
+   "opcoes": [
+    "Deixar o CEC sozinho, sem conversa.",
+    "Trancar o CEC em um cômodo.",
+    "Chamar a imprensa para registrar o atendimento.",
+    "Cortar os contatos do CEC com o exterior."
+   ],
+   "correta": 3,
+   "resposta": "Cortar os contatos do CEC com o exterior.",
+   "dica": "Contatos verbais, visuais e auditivos.",
+   "explicacao": "Isolar é bloquear contatos verbais, visuais e auditivos do CEC com o meio externo, afastar terceiros e estabelecer perímetros.",
+   "emOutrasPalavras": "Cortar o contato dele com o mundo de fora."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Procedimentos da PIC",
+   "enunciado": "O que é \"conter a crise\"?",
+   "opcoes": [
+    "Prender o CEC com contenção física imediata.",
+    "Retirar todos os bombeiros do local.",
+    "Encerrar a ocorrência o quanto antes, liberando a via.",
+    "Manter o CEC onde foi encontrado."
+   ],
+   "correta": 3,
+   "resposta": "Manter o CEC onde foi encontrado.",
+   "dica": "Manter o CEC no ponto onde foi encontrado.",
+   "explicacao": "Conter é impedir que a crise se desloque ou se amplie, mantendo o CEC no ponto onde foi encontrado.",
+   "emOutrasPalavras": "Não deixar a crise crescer nem mudar de lugar."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Procedimentos da PIC",
+   "enunciado": "Quais informações devem ser coletadas durante a PIC?",
+   "opcoes": [
+    "Apenas o nome e a idade do CEC.",
+    "Gatilhos, armas, prazos e substâncias.",
+    "Somente o histórico criminal do CEC.",
+    "Só a opinião dos vizinhos e dos curiosos presentes."
+   ],
+   "correta": 1,
+   "resposta": "Gatilhos, armas, prazos e substâncias.",
+   "dica": "É um mapeamento amplo.",
+   "explicacao": "Devem ser mapeados fatores desencadeantes, posse de armas, prazos fatais, características do ponto crítico e uso de substâncias.",
+   "emOutrasPalavras": "Tudo que ajude: motivo, arma, prazo, local e drogas."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Procedimentos da PIC",
+   "enunciado": "Ao se deparar com a crise, o primeiro interventor deve contactar imediatamente:",
+   "opcoes": [
+    "a família do CEC.",
+    "a imprensa local.",
+    "o Centro de Operações.",
+    "o hospital mais próximo do ponto crítico."
+   ],
+   "correta": 2,
+   "resposta": "o Centro de Operações.",
+   "dica": "Que aciona os negociadores.",
+   "explicacao": "O primeiro interventor contacta o Centro de Operações ou Sala de Rádio, que aciona os negociadores pelo canal técnico, sem prejuízo do canal hierárquico.",
+   "emOutrasPalavras": "Primeiro avisa a central."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Procedimentos da PIC",
+   "enunciado": "Se o CEC demonstrar que vai desistir, o que a equipe deve fazer?",
+   "opcoes": [
+    "Saída segura e direto ao APH.",
+    "Liberá-lo para ir para casa.",
+    "Entregá-lo aos familiares presentes.",
+    "Esperar que ele saia sozinho, sem ninguém por perto."
+   ],
+   "correta": 0,
+   "resposta": "Saída segura e direto ao APH.",
+   "dica": "Preparar a saída do CEC.",
+   "explicacao": "A equipe garante saída segura e controlada, acolhe o CEC e o conduz imediatamente ao atendimento pré-hospitalar no local.",
+   "emOutrasPalavras": "Desistiu: tira com segurança e leva para a ambulância."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Encerramento e falhas",
+   "enunciado": "Após o APH, para onde o CEC deve ser encaminhado obrigatoriamente?",
+   "opcoes": [
+    "Para a RAPS ou hospital.",
+    "Para casa, com a família.",
+    "Para a delegacia, em qualquer caso de tentativa.",
+    "Para o quartel do bombeiro."
+   ],
+   "correta": 0,
+   "resposta": "Para a RAPS ou hospital.",
+   "dica": "Atenção à saúde mental.",
+   "explicacao": "Após o APH, o CEC deve obrigatoriamente ser encaminhado à Rede de Atenção Psicossocial (RAPS), hospital ou clínica indicada pela família.",
+   "emOutrasPalavras": "Vai para tratamento, nunca para casa sozinho."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Encerramento e falhas",
+   "enunciado": "Por que é falha crítica encerrar a ocorrência entregando o CEC à família?",
+   "opcoes": [
+    "Porque a família não tem direito de vê-lo.",
+    "Porque a lei proíbe contato com familiares.",
+    "Porque ele precisa de avaliação médica e psiquiátrica.",
+    "Porque a imprensa precisa entrevistá-lo antes."
+   ],
+   "correta": 2,
+   "resposta": "Porque ele precisa de avaliação médica e psiquiátrica.",
+   "dica": "O risco não acaba com a desistência.",
+   "explicacao": "Entregar o CEC à família sem avaliação médica e psiquiátrica é falha crítica: a crise pode se repetir.",
+   "emOutrasPalavras": "Desistir agora não quer dizer que passou."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Encerramento e falhas",
+   "enunciado": "O CEC cometeu um homicídio antes da tentativa de suicídio. Após avaliação médica, ele deve:",
+   "opcoes": [
+    "ser liberado, pois desistiu do suicídio.",
+    "ir à autoridade policial.",
+    "ficar sob custódia do CBMPR até o julgamento.",
+    "ser entregue à família."
+   ],
+   "correta": 1,
+   "resposta": "ir à autoridade policial.",
+   "dica": "É a exceção policial.",
+   "explicacao": "Se o CEC cometeu crime anterior à tentativa, deve ser direcionado à autoridade competente, sob custódia, após avaliação médica.",
+   "emOutrasPalavras": "Se cometeu crime, vai para a polícia depois do médico."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Encerramento e falhas",
+   "enunciado": "Qual destas é uma falha crítica da PIC?",
+   "opcoes": [
+    "Manter o mesmo interventor durante toda a conversa com o CEC.",
+    "Pedir apoio da Central de Operações.",
+    "Afastar curiosos do ponto crítico.",
+    "Trocar sem motivo quem criou vínculo."
+   ],
+   "correta": 3,
+   "resposta": "Trocar sem motivo quem criou vínculo.",
+   "dica": "Quebra o rapport.",
+   "explicacao": "Substituir sem justificativa técnica quem está em contato com o CEC é falha crítica: destrói o vínculo construído.",
+   "emOutrasPalavras": "Não troque quem já está conversando bem."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Encerramento e falhas",
+   "enunciado": "Dizer ao CEC \"pula logo\" é exemplo de qual falha?",
+   "opcoes": [
+    "Contato sem concessões.",
+    "Isolar o ponto crítico.",
+    "Coletar informações.",
+    "Desafiar o CEC."
+   ],
+   "correta": 3,
+   "resposta": "Desafiar o CEC.",
+   "dica": "Está entre as falhas críticas.",
+   "explicacao": "Comunicar-se agressivamente, ameaçar, xingar ou desafiar o CEC (\"pula logo\") é falha crítica e limite inegociável.",
+   "emOutrasPalavras": "Desafiar é proibido."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Encerramento e falhas",
+   "enunciado": "Acreditar que \"ele não vai pular\" é a falha de:",
+   "opcoes": [
+    "agir de forma isolada.",
+    "subestimar o CEC.",
+    "exposição desnecessária.",
+    "troca injustificada."
+   ],
+   "correta": 1,
+   "resposta": "subestimar o CEC.",
+   "dica": "Ignorar o risco letal.",
+   "explicacao": "Subestimar o CEC é acreditar que ele não vai consumar o ato ou ignorar o risco letal do ambiente.",
+   "emOutrasPalavras": "Achar que ele não vai fazer é perigoso."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Encerramento e falhas",
+   "enunciado": "Qual é uma ação corretiva prevista no POP?",
+   "opcoes": [
+    "Aproximar todos os bombeiros do CEC.",
+    "Permitir familiares no ponto crítico.",
+    "Afastar quem se expõe sem missão.",
+    "Liberar a imprensa na zona morna para filmar o trabalho."
+   ],
+   "correta": 2,
+   "resposta": "Afastar quem se expõe sem missão.",
+   "dica": "Reduzir pessoas expostas.",
+   "explicacao": "As ações corretivas são afastar curiosos, familiares e imprensa do ponto crítico e afastar bombeiros e agentes sem missão definida que se exponham.",
+   "emOutrasPalavras": "Tira de perto quem não tem função lá."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Técnicas de contato",
+   "enunciado": "Qual é a regra de ouro da aproximação ao CEC?",
+   "opcoes": [
+    "Com cautela e alguém na segurança.",
+    "Aproximar-se rapidamente para surpreender o CEC.",
+    "Aproximar-se sozinho para não assustá-lo.",
+    "Aproximar-se só depois que ele parar de falar."
+   ],
+   "correta": 0,
+   "resposta": "Com cautela e alguém na segurança.",
+   "dica": "Nunca atue sozinho.",
+   "explicacao": "A regra de ouro é aproximar-se com cautela e sempre com alguém na segurança; o CEC pode agir com violência no momento do contato.",
+   "emOutrasPalavras": "Chegue devagar e com alguém te cobrindo."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Técnicas de contato",
+   "enunciado": "Qual é o objetivo central das estratégias de comunicação na PIC?",
+   "opcoes": [
+    "Diminuir o estresse e construir o rapport.",
+    "Convencer o CEC em menos de um minuto.",
+    "Obter uma confissão do CEC.",
+    "Distrair o CEC para a contenção física."
+   ],
+   "correta": 0,
+   "resposta": "Diminuir o estresse e construir o rapport.",
+   "dica": "Palavras e pausas são manobras de salvamento.",
+   "explicacao": "O objetivo técnico central é diminuir o estresse extremo e criar a base chamada rapport.",
+   "emOutrasPalavras": "Acalmar e criar conexão."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Técnicas de contato",
+   "enunciado": "O que o rapport NÃO é?",
+   "opcoes": [
+    "Uma ferramenta de influência.",
+    "Um canal seguro de troca de mensagens.",
+    "Amizade ou concordar com o ato suicida.",
+    "Um meio de levar à mudança de comportamento."
+   ],
+   "correta": 2,
+   "resposta": "Amizade ou concordar com o ato suicida.",
+   "dica": "Mantém a objetividade técnica.",
+   "explicacao": "Rapport é ferramenta de influência, mudança de comportamento e conexão estratégica; não é amizade, compaixão (chorar junto) nem concordância com o ato.",
+   "emOutrasPalavras": "Rapport é conexão técnica, não amizade."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Técnicas de contato",
+   "enunciado": "No protocolo P.R.I.M.E., o que é a paráfrase?",
+   "opcoes": [
+    "Repetir exatamente as últimas palavras do CEC.",
+    "Repetir a ideia central do que o CEC acabou de dizer.",
+    "Falar a partir da própria perspectiva.",
+    "Usar palavras curtas como \"aham\"."
+   ],
+   "correta": 1,
+   "resposta": "Repetir a ideia central do que o CEC acabou de dizer.",
+   "dica": "É a letra P.",
+   "explicacao": "Paráfrase é repetir a ideia central do que o CEC disse, demonstrando atenção. Repetir as últimas palavras é o reflexo/espelho.",
+   "emOutrasPalavras": "É dizer com suas palavras o que ele falou."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Técnicas de contato",
+   "enunciado": "Usar \"aham\", \"entendo\" durante a fala do CEC é a técnica de:",
+   "opcoes": [
+    "mensagem \"Eu\".",
+    "silêncio tático.",
+    "sumarização da história.",
+    "mínimos encorajamentos."
+   ],
+   "correta": 3,
+   "resposta": "mínimos encorajamentos.",
+   "dica": "É a letra M do PRIME.",
+   "explicacao": "Mínimos encorajamentos são pequenas palavras ou sons que mostram acompanhamento.",
+   "emOutrasPalavras": "É mostrar que está ouvindo."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Técnicas de contato",
+   "enunciado": "Por que usar a mensagem \"Eu\"?",
+   "opcoes": [
+    "Para mostrar que o interventor tem autoridade sobre o CEC.",
+    "Para mudar de assunto rapidamente.",
+    "Para repetir as palavras do CEC.",
+    "Para evitar o tom acusatório."
+   ],
+   "correta": 3,
+   "resposta": "Para evitar o tom acusatório.",
+   "dica": "É a letra I do PRIME.",
+   "explicacao": "A mensagem \"Eu\" fala a partir da própria perspectiva (\"eu estou preocupado\") e evita o tom acusatório.",
+   "emOutrasPalavras": "Fale \"eu sinto\" em vez de \"você fez\"."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Técnicas de contato",
+   "enunciado": "No protocolo S.O.S., o que é o silêncio?",
+   "opcoes": [
+    "Ausência de ação do interventor.",
+    "Uma técnica ativa.",
+    "Sinal de que a negociação fracassou.",
+    "Ordem para o CEC parar de falar e ouvir o interventor."
+   ],
+   "correta": 1,
+   "resposta": "Uma técnica ativa.",
+   "dica": "\"Não é ausência de ação\".",
+   "explicacao": "O silêncio tático dá tempo vital para o indivíduo processar as emoções e continuar falando: é uma técnica ativa.",
+   "emOutrasPalavras": "Ficar quieto na hora certa também é técnica."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Técnicas de contato",
+   "enunciado": "O que são perguntas abertas (open questions)?",
+   "opcoes": [
+    "Perguntas feitas a toda a equipe ao mesmo tempo.",
+    "Perguntas sobre o passado criminal do CEC.",
+    "Perguntas que exigem mais que \"sim\" ou \"não\".",
+    "Perguntas que só admitem uma resposta curta."
+   ],
+   "correta": 2,
+   "resposta": "Perguntas que exigem mais que \"sim\" ou \"não\".",
+   "dica": "Ex.: \"Como isso aconteceu?\"",
+   "explicacao": "Perguntas abertas exigem respostas elaboradas e mantêm o CEC falando e processando.",
+   "emOutrasPalavras": "Pergunta que faz a pessoa contar, não só dizer sim."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Técnicas de contato",
+   "enunciado": "Qual destes é um limite inegociável (proibido) na comunicação com o CEC?",
+   "opcoes": [
+    "Criticar a vida ou as decisões do CEC.",
+    "Validar os sentimentos do CEC.",
+    "Fazer silêncio tático.",
+    "Usar perguntas abertas."
+   ],
+   "correta": 0,
+   "resposta": "Criticar a vida ou as decisões do CEC.",
+   "dica": "São bloqueios táticos absolutos.",
+   "explicacao": "É proibido: ameaçar, xingar, comunicar-se agressivamente, criticar e desafiar o CEC.",
+   "emOutrasPalavras": "Nunca julgar a vida dele."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Técnicas de contato",
+   "enunciado": "Na comunicação não violenta (o escudo), qual é a ação central?",
+   "opcoes": [
+    "Observar sem julgar.",
+    "Convencer pela autoridade.",
+    "Falar o mínimo possível.",
+    "Desafiar as ideias do CEC."
+   ],
+   "correta": 0,
+   "resposta": "Observar sem julgar.",
+   "dica": "Foco no fato, não na percepção moral.",
+   "explicacao": "A comunicação não violenta tem como ação central observar sem julgar: relatar o fato visto, e não a percepção moral sobre o CEC.",
+   "emOutrasPalavras": "Descreve o que vê, sem julgar."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Técnicas de contato",
+   "enunciado": "O que são as \"âncoras\" na dinâmica de forças da crise?",
+   "opcoes": [
+    "Os pontos de ancoragem das cordas da guarnição.",
+    "As pessoas que o CEC culpa pela crise.",
+    "Fatores de proteção que prendem a pessoa à vida.",
+    "Os prazos fatais impostos pelo CEC."
+   ],
+   "correta": 2,
+   "resposta": "Fatores de proteção que prendem a pessoa à vida.",
+   "dica": "Ex.: filhos, religião, animais.",
+   "explicacao": "Âncoras são vínculos e razões que prendem a pessoa à vida; devem ser mapeadas e usadas como argumentos para que desista do ato.",
+   "emOutrasPalavras": "É o que segura a pessoa à vida."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Bombeiro em risco",
+   "enunciado": "Um colega bombeiro apresenta ideação suicida. O que fazer com essa informação?",
+   "opcoes": [
+    "Guardar segredo para proteger o colega.",
+    "Não manter em segredo e informar o superior.",
+    "Esperar que ele procure ajuda sozinho.",
+    "Comentar com os colegas para que o vigiem."
+   ],
+   "correta": 1,
+   "resposta": "Não manter em segredo e informar o superior.",
+   "dica": "Segredo isola.",
+   "explicacao": "A orientação é não manter o fato em segredo, informar o superior, conseguir ajuda imediatamente e convencer o colega a buscar ajuda especializada.",
+   "emOutrasPalavras": "Não guarde segredo: avise e busque ajuda."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Bombeiro em risco",
+   "enunciado": "Ao perguntar \"Você decidiu como fará isso?\" e o colega responder \"sim\", isso indica:",
+   "opcoes": [
+    "preocupação.",
+    "risco elevado.",
+    "ausência de risco.",
+    "perigo."
+   ],
+   "correta": 3,
+   "resposta": "perigo.",
+   "dica": "Já há um método.",
+   "explicacao": "As perguntas escalonam o risco: pensa em se matar = preocupação; decidiu como = perigo; já pensou quando = risco elevado.",
+   "emOutrasPalavras": "Já sabe como: perigo."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Bombeiro em risco",
+   "enunciado": "Se o colega já pensou quando irá se suicidar, o risco é:",
+   "opcoes": [
+    "baixo.",
+    "inexistente.",
+    "só de preocupação.",
+    "elevado."
+   ],
+   "correta": 3,
+   "resposta": "elevado.",
+   "dica": "Tem prazo definido.",
+   "explicacao": "Ter pensado em quando fará indica risco elevado, o grau mais alto da sequência de perguntas.",
+   "emOutrasPalavras": "Já tem data: risco elevado."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Bombeiro em risco",
+   "enunciado": "Qual destes serviços oferece atendimento psicológico 24 h e sigiloso?",
+   "opcoes": [
+    "Programa PRUMOS.",
+    "Escuta SUSP.",
+    "GOST.",
+    "ASSECOM."
+   ],
+   "correta": 1,
+   "resposta": "Escuta SUSP.",
+   "dica": "É do sistema de segurança pública.",
+   "explicacao": "A Escuta SUSP oferece atendimento psicológico 24 horas, sigiloso e acolhedor. PRUMOS e SAB também são canais de apoio.",
+   "emOutrasPalavras": "Escuta SUSP: 24 horas."
+  },
+  {
+   "tipo": "escolha",
+   "assunto": "Bombeiro em risco",
+   "enunciado": "Diante de um colega com ideação suicida, qual destas atitudes é correta?",
+   "opcoes": [
+    "Deixá-lo sozinho para refletir.",
+    "Criticar a decisão para que ele desista.",
+    "Retirar arma de fogo ou objeto que sirva como arma.",
+    "Mudar de assunto sempre que ele falar disso."
+   ],
+   "correta": 2,
+   "resposta": "Retirar arma de fogo ou objeto que sirva como arma.",
+   "dica": "Reduzir o acesso aos meios.",
+   "explicacao": "As orientações incluem intervir acolhendo, retirar arma ou objeto que sirva como arma, escutar sem julgar, não deixar sozinho e buscar ajuda.",
+   "emOutrasPalavras": "Tire a arma de perto e fique com ele."
+  }
+ ]
+};
+
+</script>
+<script>
+/*
+ * Motor de quiz do Estudos Fontana.
+ * Lê o banco carregado em window.QUIZ_DATA (ver data/*.js). Não depende do conteúdo:
+ * qualquer matéria nova usa o mesmo motor, só troca o arquivo de dados.
+ *
+ * Formato de cada questão:
+ *   tipo: "escolha" (opcoes + correta: índice) ou "texto" (aceitos: lista de respostas aceitas)
+ *   assunto, enunciado, resposta (texto exibido como correta)
+ *   alvo (opcional): { fig, s:[x,y], t:[x,y], vista?:[x,y,w,h] } para marcar a figura com seta
+ *   dica, explicacao, emOutrasPalavras
+ */
+(function () {
+  'use strict';
+
+  var app = document.getElementById('app');
+  var params = new URLSearchParams(location.search);
+  var mId = params.get('m');
+  // Modo offline: o arquivo baixado já traz tudo embutido (window.QUIZ_OFFLINE) e não tem links para o resto da plataforma.
+  var OFF = !!window.QUIZ_OFFLINE;
+  var M = OFF ? (window.MATERIAS || [])[0] : (mId && window.achaMateria ? window.achaMateria(mId) : null);
+
+  var D = null;       // dados carregados
+  var ordem = [];     // índices das questões em D.questoes, na ordem da rodada
+  var R = {};         // resposta por índice de questão: { estado, escolha, texto }
+  var dicaAberta = {};
+  var pos = 0;        // posição atual em ordem
+  var tela = 'inicio';
+  var rodada = 0;
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function embaralha(a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    // questões com `bizu` (assunto que o instrutor disse que cai) vêm primeiro, embaralhadas entre si;
+    // questões com `origem` (ex.: do instrutor) vão sempre para o fim, na ordem original
+    var vem = function (x) { return D.questoes[x] && D.questoes[x].origem; };
+    var biz = function (x) { return D.questoes[x] && D.questoes[x].bizu && !D.questoes[x].origem; };
+    return a.filter(biz).concat(a.filter(function (x) { return !vem(x) && !biz(x); }), a.filter(vem).sort(function (x, y) { return x - y; }));
+  }
+
+  // ---- comparação de respostas digitadas (sem acento, sem palavras de ligação)
+  var STOP = ['de', 'do', 'da', 'dos', 'das', 'ou', 'em', 'com', 'tipo', 'para', 'uma', 'nos', 'nas', 'por'];
+  function tokens(s) {
+    return String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase()
+      .split(/[^a-z0-9]+/).filter(function (t) { return t.length >= 3 && STOP.indexOf(t) < 0; });
+  }
+  function aceita(entrada, aliases) {
+    var inT = tokens(entrada);
+    if (!inT.length) return false;
+    return (aliases || []).some(function (a) {
+      var at = tokens(a);
+      return at.length && at.every(function (t) { return inT.indexOf(t) >= 0; });
+    });
+  }
+
+  // ---- figura com seta (coordenadas da imagem original)
+  function vistaDe(alvo, fig, cheia) {
+    if (cheia || alvo.fig !== 'f1') return [0, 0, fig.w, fig.h];
+    if (alvo.vista) return alvo.vista.slice();
+    var xs = [alvo.s[0], alvo.t[0]], ys = [alvo.s[1], alvo.t[1]];
+    var w = Math.max(480, Math.max.apply(null, xs) - Math.min.apply(null, xs) + 220), h = w * 0.62;
+    var cx = (Math.min.apply(null, xs) + Math.max.apply(null, xs)) / 2, cy = (Math.min.apply(null, ys) + Math.max.apply(null, ys)) / 2;
+    var x = Math.min(Math.max(0, cx - w / 2), fig.w - w), y = Math.min(Math.max(0, cy - h / 2), fig.h - h);
+    return [x, y, w, h];
+  }
+  function figuraSVG(alvo, cheia) {
+    var fig = D.figuras[alvo.fig];
+    var v = vistaDe(alvo, fig, cheia), vx = v[0], vy = v[1], vw = v[2], vh = v[3];
+    var sw = cheia ? vw / 220 : vw / 140, hl = sw * 3.4, hw = sw * 1.8;
+    var sx = alvo.s[0], sy = alvo.s[1], tx = alvo.t[0], ty = alvo.t[1];
+    var ux = tx - sx, uy = ty - sy, L = Math.hypot(ux, uy) || 1; ux /= L; uy /= L;
+    var Lmin = vw * 0.13;
+    if (L < Lmin) { sx = tx - ux * Lmin; sy = ty - uy * Lmin; }
+    var m = sw * 1.5;
+    sx = Math.min(vx + vw - m, Math.max(vx + m, sx)); sy = Math.min(vy + vh - m, Math.max(vy + m, sy));
+    var nx = -uy, ny = ux, bx = tx - ux * hl, by = ty - uy * hl;
+    var pts = tx + ',' + ty + ' ' + (bx + nx * hw) + ',' + (by + ny * hw) + ' ' + (bx - nx * hw) + ',' + (by - ny * hw);
+    return '<svg viewBox="' + vx + ' ' + vy + ' ' + vw + ' ' + vh + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Figura com seta apontando para a peça">' +
+      '<image href="' + fig.src + '" x="0" y="0" width="' + fig.w + '" height="' + fig.h + '" preserveAspectRatio="none"/>' +
+      '<circle class="pulso" cx="' + tx + '" cy="' + ty + '" r="' + (sw * 1.2) + '" fill="none" stroke="#e11d48" stroke-width="' + (sw * 0.6) + '"/>' +
+      '<line x1="' + sx + '" y1="' + sy + '" x2="' + bx + '" y2="' + by + '" stroke="#fff" stroke-width="' + (sw * 2.2) + '" stroke-linecap="round"/>' +
+      '<polygon points="' + pts + '" fill="#fff" stroke="#fff" stroke-width="' + (sw * 1.2) + '" stroke-linejoin="round"/>' +
+      '<line x1="' + sx + '" y1="' + sy + '" x2="' + bx + '" y2="' + by + '" stroke="#e11d48" stroke-width="' + sw + '" stroke-linecap="round"/>' +
+      '<polygon points="' + pts + '" fill="#e11d48"/>' +
+      '<circle cx="' + sx + '" cy="' + sy + '" r="' + (sw * 0.9) + '" fill="#e11d48" stroke="#fff" stroke-width="' + (sw * 0.4) + '"/>' +
+      '</svg>';
+  }
+  function abrirFigura(alvo) {
+    var ov = document.createElement('div');
+    ov.className = 'ov';
+    ov.setAttribute('role', 'dialog');
+    ov.setAttribute('aria-modal', 'true');
+    ov.innerHTML = '<div class="dicas">Figura inteira. Role para ver os detalhes.</div>' +
+      '<button class="btn fechar" type="button">Fechar ✕</button><div class="inner">' + figuraSVG(alvo, true) + '</div>';
+    function fecha() { ov.remove(); document.removeEventListener('keydown', tecla); }
+    function tecla(e) { if (e.key === 'Escape') fecha(); }
+    ov.querySelector('.fechar').addEventListener('click', fecha);
+    ov.addEventListener('click', function (e) { if (e.target === ov) fecha(); });
+    document.addEventListener('keydown', tecla);
+    document.body.appendChild(ov);
+    ov.querySelector('.fechar').focus();
+  }
+
+  // ---- estado
+  function novaRodada(indices) {
+    R = {};
+    dicaAberta = {};
+    ordem = indices.slice();
+    pos = 0;
+    rodada++;
+  }
+  function estadoDe(di) { return (R[di] && R[di].estado) || 'pendente'; }
+  function respondida(di) { var e = estadoDe(di); return e === 'certo' || e === 'errado'; }
+  function contagem() {
+    var c = { certo: 0, errado: 0, pulada: 0, pendente: 0 };
+    ordem.forEach(function (di) { c[estadoDe(di)]++; });
+    return c;
+  }
+
+  // ---- telas
+  function tituloQuiz() { return D ? D.titulo : (M ? M.nome : 'Quiz'); }
+  function cabecalho(extra) {
+    var crumb = OFF
+      ? '<span>' + esc(M.nome) + '</span><span class="sep">›</span><span>Quiz</span>'
+      : M
+      ? '<a href="index.html">Início</a><span class="sep">›</span><a href="materia.html?m=' + encodeURIComponent(M.id) + '">' + esc(M.nome) + '</a><span class="sep">›</span><span>Quiz</span>'
+      : '<a href="index.html">Início</a><span class="sep">›</span><span>Quiz</span>';
+    return '<header class="site-header"><div class="in">' +
+      (OFF ? '<span class="brand"><span class="logo">EF</span><span>Estudos Fontana</span></span>'
+           : '<a class="brand" href="index.html"><span class="logo">EF</span><span>Estudos Fontana</span></a>') +
+      (OFF ? '' : (extra || '<a class="nav-link" href="index.html">Todas as matérias</a>')) +
+      '</div></header>' +
+      '<nav class="crumbs" aria-label="Trilha">' + crumb + '</nav>';
+  }
+
+  function telaInicio() {
+    var escolha = D.questoes.filter(function (q) { return q.tipo === 'escolha'; }).length;
+    var texto = D.questoes.length - escolha;
+    var nomesAssuntos = [];
+    D.questoes.forEach(function (q) { if (q.assunto && nomesAssuntos.indexOf(q.assunto) < 0) nomesAssuntos.push(q.assunto); });
+    app.innerHTML = cabecalho() +
+      '<div class="qwrap"><section class="panel">' +
+      '<p class="eyebrow">Quiz</p>' +
+      '<h1>' + esc(D.titulo) + '</h1>' +
+      '<div class="stats">' +
+        '<div class="stat"><b>' + D.questoes.length + '</b><span>questões</span></div>' +
+        '<div class="stat"><b>' + nomesAssuntos.length + '</b><span>assuntos</span></div>' +
+        (texto
+          ? '<div class="stat"><b>' + texto + '</b><span>para digitar</span></div>'
+          : '<div class="stat"><b>A–D</b><span>objetivas</span></div>') +
+      '</div>' +
+      '<ul class="ul-clean">' +
+        '<li>Toque em <b>Dica</b> para receber uma pista, sem a resposta.</li>' +
+        '<li>Ao responder, veja a <b>explicação</b> e a versão <b>em outras palavras</b>.</li>' +
+        '<li>Use <b>Pular</b> para passar sem responder. As questões ficam marcadas no mapa.</li>' +
+        '<li>No teclado: setas para navegar, números para escolher e Enter para confirmar.</li>' +
+      '</ul>' +
+      (nomesAssuntos.length > 1 ? '<p class="eyebrow" style="margin-top:18px">Assuntos</p><div class="assuntos-lista">' +
+        nomesAssuntos.map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' : '') +
+      '<div class="btns" style="margin-top:20px"><button class="btn primary" id="comecar" type="button">Começar</button>' +
+      (M && !OFF ? '<a class="btn" href="materia.html?m=' + encodeURIComponent(M.id) + '">Voltar à matéria</a>' : '') +
+      (M && !OFF && M.quizOffline ? '<a class="btn" href="' + M.quizOffline + '" download>↓ Baixar quiz (.html)</a>' : '') + '</div>' +
+      '</section></div>';
+    document.getElementById('comecar').addEventListener('click', function () {
+      novaRodada(embaralha(D.questoes.map(function (_, i) { return i; })));
+      tela = 'quiz';
+      render();
+    });
+  }
+
+  var abas = {};      // aba de explicação aberta por questão ("exp" ou "simples")
+
+  function feedbackHTML(di) {
+    var q = D.questoes[di], r = R[di];
+    var aba = abas[di] || 'exp';
+    var h = '';
+    var letraCerta = q.tipo === 'escolha' ? String.fromCharCode(65 + q.correta) : '';
+    if (r.estado === 'certo') {
+      h += '<div class="fb ok"><span class="ic">✓</span><span>Resposta correta!' +
+        (q.tipo === 'escolha' ? '' : ' <span class="sub">' + esc(q.resposta) + '</span>') + '</span></div>';
+    } else if (q.tipo === 'escolha') {
+      h += '<div class="fb bad"><span class="ic">✗</span><span>Resposta incorreta. <span class="sub">Você marcou <b>' + String.fromCharCode(65 + r.escolha) +
+        '</b>; a correta é a <b>' + letraCerta + '</b>.</span></span></div>';
+    } else {
+      h += '<div class="fb bad"><span class="ic">✗</span><span>Resposta incorreta.' +
+        '<span class="resp" style="display:block">Você respondeu: ' + esc(r.texto) + '</span>' +
+        '<span class="resp" style="display:block">Correta: <b>' + esc(q.resposta) + '</b></span></span></div>';
+    }
+    h += '<div class="tabs" role="tablist">' +
+      '<button type="button" role="tab" data-aba="exp" aria-selected="' + (aba === 'exp') + '">Explicação</button>' +
+      '<button type="button" role="tab" data-aba="simples" aria-selected="' + (aba === 'simples') + '">Em outras palavras</button></div>';
+    h += '<div class="exps">';
+    h += '<div class="exp painel' + (aba === 'exp' ? ' ativo' : '') + '" data-painel="exp"><h3>Explicação</h3><p>' + esc(q.explicacao) + '</p></div>';
+    h += '<div class="exp simples painel' + (aba === 'simples' ? ' ativo' : '') + '" data-painel="simples"><h3>Em outras palavras</h3><p>' + esc(q.emOutrasPalavras) + '</p></div>';
+    return h + '</div>';
+  }
+
+  function opcoesHTML(di) {
+    var q = D.questoes[di], r = R[di], resp = respondida(di);
+    var h = '<ol class="opts" aria-label="Alternativas">';
+    q.opcoes.forEach(function (op, i) {
+      var cls = 'opt', marca = '';
+      if (resp) {
+        if (i === q.correta) { cls += ' certa'; marca = '<span class="marca">Correta</span>'; }
+        else if (i === r.escolha) { cls += ' errada'; marca = '<span class="marca">Sua resposta</span>'; }
+        else cls += ' apagada';
+      }
+      h += '<li' + (cls.indexOf('apagada') >= 0 ? ' class="apagada"' : cls.indexOf('errada') >= 0 ? ' class="errada"' : '') + '><button class="' + cls + '" type="button" data-op="' + i + '"' + (resp ? ' disabled' : '') + '>' +
+        '<span class="letra">' + (resp && i === q.correta ? '✓' : resp && i === r.escolha ? '✗' : String.fromCharCode(65 + i)) + '</span>' +
+        '<span class="txt">' + esc(op) + '</span>' + marca + '</button></li>';
+    });
+    return h + '</ol>';
+  }
+
+  function respostaHTML(di) {
+    var q = D.questoes[di];
+    if (q.tipo === 'escolha') return opcoesHTML(di) + (respondida(di) ? feedbackHTML(di) : '');
+    if (respondida(di)) return feedbackHTML(di);
+    return '<form class="txtform" id="formtexto" autocomplete="off"><input id="entrada" type="text" placeholder="Digite o nome da peça" ' +
+      'aria-label="Resposta" autocapitalize="sentences" spellcheck="false" enterkeyhint="done">' +
+      '<button class="btn primary" type="submit">Confirmar</button></form>';
+  }
+
+  // botão para abrir a norma (PDF) na página da tabela que a questão usa.
+  // Na questão: consulta: [{doc: 'npt009', onde: 'Anexo B', pag: 21}]; no banco: normas: {npt009: {nome, arq}}.
+  // No arquivo offline os PDFs não vão junto: mostra só onde consultar.
+  function consultaHTML(q) {
+    if (!q.consulta || !D.normas) return '';
+    var ICO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>';
+    return '<div class="normas"><span class="normas-t">' + (OFF ? 'Consulte' : 'Consultar') + '</span>' + q.consulta.map(function (c) {
+      var n = D.normas[c.doc]; if (!n) return '';
+      var onde = (c.onde ? c.onde : '') + (c.pag ? (c.onde ? ', ' : '') + 'p. ' + c.pag : '');
+      var tit = 'Consultar ' + n.nome + (onde ? ' (' + onde + ')' : '');
+      if (OFF) return '<span class="dicabtn normabtn off" title="' + esc(tit) + '">' + ICO + esc(n.nome) + (onde ? ' · ' + esc(onde) : '') + '</span>';
+      return '<a class="dicabtn normabtn" target="_blank" rel="noopener" href="' + esc(n.arq) + (c.pag ? '#page=' + c.pag : '') + '" title="' + esc(tit) + '" aria-label="' + esc(tit) + '">' + ICO + esc(n.nome) + (c.onde ? ' <small>' + esc(c.onde) + '</small>' : '') + '</a>';
+    }).join('') + '</div>';
+  }
+
+  function quizHTML(di) {
+    var q = D.questoes[di];
+    var resp = respondida(di);
+    var total = ordem.length, ultima = pos === total - 1;
+    var h = '<div class="qgrid' + (resp ? ' resp' : '') + (q.alvo ? '' : ' sem-fig') + '"><section class="qleft">';
+    var ICO_DICA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></svg>';
+    h += '<div class="qmeta"><span class="badge' + (q.origem ? ' instrutor' : q.bizu ? ' bizu' : '') + '"><span>' + (q.bizu && !q.origem ? '★ Cai na prova · ' : '') + esc(q.assunto) + '</span></span>' +
+      '<button class="dicabtn" type="button" aria-label="Mostrar dica" aria-expanded="' + (dicaAberta[di] ? 'true' : 'false') + '" data-dica="' + di + '">' + ICO_DICA + 'Dica</button></div>' +
+      consultaHTML(q);
+    if (q.alvo) {
+      h += '<div class="figwrap"><div class="figbox ' + (q.alvo.fig === 'f1' ? 'grande' : 'pequena') + '">' + figuraSVG(q.alvo, false) + '</div>' +
+        '<button class="figbtn" type="button" data-ampliar="' + di + '">🔍 Ver figura inteira</button></div>';
+    }
+    h += '<h2 class="enunc">' + esc(q.enunciado) + '</h2>';
+    h += '<div class="dica" id="dica-' + di + '"' + (dicaAberta[di] ? '' : ' hidden') + '><strong>Dica:</strong> ' + esc(q.dica) + '</div>';
+    h += '</section><section class="qright" aria-live="polite">' + respostaHTML(di) + '</section></div>';
+    return h;
+  }
+
+  function rodapeHTML() {
+    var di = ordem[pos], resp = respondida(di), ultima = pos === ordem.length - 1;
+    return '<div class="in"><button class="btn" type="button" id="ant"' + (pos === 0 ? ' disabled' : '') + '>← Anterior</button>' +
+      (resp
+        ? '<button class="btn primary" type="button" id="prox">' + (ultima ? 'Ver resultado' : 'Próxima →') + '</button>'
+        : '<button class="btn" type="button" id="pular">' + (ultima ? 'Pular e finalizar' : 'Pular →') + '</button>') + '</div>';
+  }
+
+  function telaQuiz() {
+    var c = contagem(), total = ordem.length;
+    var feitas = c.certo + c.errado;
+    var pct = total ? Math.round(feitas / total * 100) : 0;
+    var voltar = M ? 'materia.html?m=' + encodeURIComponent(M.id) : 'index.html';
+    var SVG = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+    var icoVoltar = SVG('<path d="M15 18l-6-6 6-6"/>');
+    var icoMapa = SVG('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>');
+    app.innerHTML =
+      '<div class="qapp"' + (M && M.cor ? ' style="--cor:' + esc(M.cor) + '"' : '') + '>' +
+      '<header class="qhead"><div class="in">' +
+        (OFF ? '<button class="iconbtn" type="button" id="sair" aria-label="Voltar ao início do quiz">' + icoVoltar + '</button>'
+             : '<a class="iconbtn" href="' + voltar + '" aria-label="Sair do quiz">' + icoVoltar + '</a>') +
+        '<div class="qprog"><div class="qinfo"><span><b>Questão ' + (pos + 1) + '</b> de ' + total + '</span>' +
+        '<span class="placar"><span class="c">✓ ' + c.certo + '</span><span class="e">✗ ' + c.errado + '</span></span></div>' +
+        '<div class="progress" aria-hidden="true"><i style="width:' + pct + '%"></i></div></div>' +
+        '<button class="iconbtn" type="button" id="abrirmapa" aria-label="Mapa de questões">' + icoMapa + '</button>' +
+        '<button class="iconbtn txt" type="button" id="finalizar">Encerrar</button>' +
+      '</div></header>' +
+      '<main class="qmain" id="qmain">' + quizHTML(ordem[pos]) + '</main>' +
+      '<footer class="qfoot" id="qfoot">' + rodapeHTML() + '</footer>' +
+      '</div>';
+    ligaEventosQuiz();
+    var m = document.getElementById('qmain'); if (m) m.scrollTop = 0;
+    compacta();
+  }
+
+  // se a questão não cabe na tela (dica aberta, explicação longa), aperta o layout em etapas.
+  // Respondida: as alternativas erradas ficam esmaecidas, mas nunca somem; se faltar altura, encolhem e a tela rola.
+  function compacta() {
+    var m = document.getElementById('qmain'), g = m && m.querySelector('.qgrid');
+    if (!g) return;
+    var niveis = ['compacta', 'compacta2', 'compacta3', 'compacta4'];
+    niveis.forEach(function (c) { g.classList.remove(c); });
+    for (var i = 0; i < niveis.length && m.scrollHeight > m.clientHeight + 1; i++) g.classList.add(niveis[i]);
+  }
+  var tReset;
+  window.addEventListener('resize', function () { clearTimeout(tReset); tReset = setTimeout(compacta, 120); });
+
+  function abrirMapa() {
+    var ov = document.createElement('div');
+    ov.className = 'ov sheet';
+    ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Mapa de questões');
+    var g = '';
+    ordem.forEach(function (di, k) {
+      g += '<button type="button" data-ir="' + k + '" class="' + estadoDe(di) + (k === pos ? ' atual' : '') + '" aria-label="Questão ' + (k + 1) + '">' + (k + 1) + '</button>';
+    });
+    ov.innerHTML = '<div class="sheetbox"><div class="sheethead"><b>Mapa de questões</b><button class="btn fechar" type="button">Fechar ✕</button></div>' +
+      '<div class="mapagrid">' + g + '</div>' +
+      '<div class="legenda"><span><i class="l-c"></i>acerto</span><span><i class="l-e"></i>erro</span><span><i class="l-p"></i>pulada</span><span><i></i>pendente</span></div></div>';
+    function fecha() { ov.remove(); document.removeEventListener('keydown', tecla); }
+    function tecla(e) { if (e.key === 'Escape') fecha(); }
+    ov.querySelector('.fechar').addEventListener('click', fecha);
+    ov.addEventListener('click', function (e) { if (e.target === ov) fecha(); });
+    ov.querySelectorAll('[data-ir]').forEach(function (b) {
+      b.addEventListener('click', function () { pos = parseInt(b.getAttribute('data-ir'), 10); fecha(); render(); });
+    });
+    document.addEventListener('keydown', tecla);
+    document.body.appendChild(ov);
+    ov.querySelector('.fechar').focus();
+  }
+
+  function ligaEventosQuiz() {
+    app.querySelectorAll('[data-op]').forEach(function (b) {
+      b.addEventListener('click', function () { escolhe(parseInt(b.getAttribute('data-op'), 10)); });
+    });
+    var form = document.getElementById('formtexto');
+    if (form) form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var v = document.getElementById('entrada').value;
+      if (!v.trim()) { document.getElementById('entrada').focus(); return; }
+      respondeTexto(v);
+    });
+    var pular = document.getElementById('pular');
+    if (pular) pular.addEventListener('click', pulaQuestao);
+    var prox = document.getElementById('prox');
+    if (prox) prox.addEventListener('click', proxima);
+    var ant = document.getElementById('ant');
+    if (ant) ant.addEventListener('click', anterior);
+    document.getElementById('finalizar').addEventListener('click', mostraResultado);
+    var sair = document.getElementById('sair');
+    if (sair) sair.addEventListener('click', function () { tela = 'inicio'; render(); });
+    document.getElementById('abrirmapa').addEventListener('click', abrirMapa);
+    app.querySelectorAll('[data-dica]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var k = parseInt(b.getAttribute('data-dica'), 10);
+        dicaAberta[k] = !dicaAberta[k];
+        b.setAttribute('aria-expanded', dicaAberta[k] ? 'true' : 'false');
+        var box = document.getElementById('dica-' + k);
+        if (box) box.hidden = !dicaAberta[k];
+        compacta();
+      });
+    });
+    app.querySelectorAll('[data-ampliar]').forEach(function (b) {
+      b.addEventListener('click', function () { abrirFigura(D.questoes[parseInt(b.getAttribute('data-ampliar'), 10)].alvo); });
+    });
+    app.querySelectorAll('[data-aba]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var di = ordem[pos], a = b.getAttribute('data-aba');
+        abas[di] = a;
+        app.querySelectorAll('[data-aba]').forEach(function (x) { x.setAttribute('aria-selected', String(x.getAttribute('data-aba') === a)); });
+        app.querySelectorAll('[data-painel]').forEach(function (x) { x.classList.toggle('ativo', x.getAttribute('data-painel') === a); });
+        compacta();
+      });
+    });
+    var entrada = document.getElementById('entrada');
+    if (entrada) entrada.focus({ preventScroll: true });
+  }
+
+  function escolhe(i) {
+    var di = ordem[pos];
+    var q = D.questoes[di];
+    if (respondida(di)) return;
+    var certo = i === q.correta;
+    R[di] = { estado: certo ? 'certo' : 'errado', escolha: i, texto: '' };
+    render();
+  }
+  function respondeTexto(v) {
+    var di = ordem[pos];
+    var q = D.questoes[di];
+    if (respondida(di)) return;
+    var certo = aceita(v, q.aceitos);
+    R[di] = { estado: certo ? 'certo' : 'errado', escolha: -1, texto: v };
+    render();
+  }
+  function pulaQuestao() {
+    var di = ordem[pos];
+    if (!respondida(di)) R[di] = { estado: 'pulada', escolha: -1, texto: '' };
+    proxima();
+  }
+  function proxima() {
+    if (pos < ordem.length - 1) { pos++; render(); }
+    else mostraResultado();
+  }
+  function anterior() {
+    if (pos > 0) { pos--; render(); }
+  }
+
+  function mostraResultado() {
+    tela = 'resultado';
+    document.body.classList.remove('modo-quiz');
+    var c = contagem(), total = ordem.length;
+    var pct = total ? Math.round(c.certo / total * 100) : 0;
+    var msg = pct >= 80 ? 'Muito bem! Seu domínio está forte.' : pct >= 60 ? 'Bom caminho. Revise os erros com as explicações.' : 'Vale revisar com calma. Use as explicações para entender cada ponto.';
+    // desempenho por assunto
+    var grupos = {};
+    ordem.forEach(function (di) {
+      var a = D.questoes[di].assunto;
+      grupos[a] = grupos[a] || { total: 0, certo: 0 };
+      grupos[a].total++;
+      if (estadoDe(di) === 'certo') grupos[a].certo++;
+    });
+    var assuntos = Object.keys(grupos).map(function (a) {
+      var g = grupos[a], p = g.total ? Math.round(g.certo / g.total * 100) : 0;
+      return '<div class="assunto"><div class="lin"><span>' + esc(a) + '</span><span>' + g.certo + ' de ' + g.total + '</span></div>' +
+        '<div class="barra"><i style="width:' + p + '%"></i></div></div>';
+    }).join('');
+    var erros = c.errado + c.pulada;
+    app.innerHTML = cabecalho() +
+      '<div class="qwrap"><section class="panel" style="text-align:center">' +
+      '<p class="eyebrow">Resultado</p>' +
+      '<div class="pct">' + pct + '%</div>' +
+      '<p style="margin:0 0 6px"><b>Você acertou ' + c.certo + ' de ' + total + '.</b></p>' +
+      '<p class="muted" style="margin:0 auto;max-width:48ch">' + msg + '</p>' +
+      '<div class="stats" style="margin-top:18px">' +
+        '<div class="stat"><b style="color:var(--ok)">' + c.certo + '</b><span>acertos</span></div>' +
+        '<div class="stat"><b style="color:var(--bad)">' + c.errado + '</b><span>erros</span></div>' +
+        '<div class="stat"><b>' + c.pulada + '</b><span>puladas</span></div>' +
+      '</div>' +
+      '<div style="text-align:left;margin-top:8px">' + assuntos + '</div>' +
+      '<div class="btns" style="justify-content:center;margin-top:18px">' +
+        '<button class="btn primary" type="button" id="refazer">Refazer quiz</button>' +
+        (erros ? '<button class="btn" type="button" id="revisar">Revisar erros e puladas (' + erros + ')</button>' : '') +
+        (M && !OFF ? '<a class="btn" href="materia.html?m=' + encodeURIComponent(M.id) + '">Voltar à matéria</a>' : '') +
+      '</div>' +
+      '</section></div>';
+    document.getElementById('refazer').addEventListener('click', function () {
+      novaRodada(embaralha(D.questoes.map(function (_, i) { return i; })));
+      tela = 'quiz'; render();
+    });
+    var rev = document.getElementById('revisar');
+    if (rev) rev.addEventListener('click', function () {
+      var ruins = ordem.filter(function (di) { return estadoDe(di) !== 'certo'; });
+      novaRodada(embaralha(ruins));
+      tela = 'quiz'; render();
+    });
+  }
+
+  function render() {
+    document.body.classList.toggle('modo-quiz', tela === 'quiz');
+    if (tela === 'inicio') telaInicio();
+    else if (tela === 'quiz') telaQuiz();
+    else if (tela === 'resultado') mostraResultado();
+  }
+
+  // ---- teclado (fora de campos de texto)
+  document.addEventListener('keydown', function (e) {
+    if (tela !== 'quiz' || document.querySelector('.ov')) return;
+    var ativo = document.activeElement;
+    if (ativo && (ativo.tagName === 'INPUT' || ativo.tagName === 'TEXTAREA')) return;
+    var di = ordem[pos];
+    if (e.key === 'ArrowRight') { proxima(); }
+    else if (e.key === 'ArrowLeft') { anterior(); }
+    else if (/^[1-4]$/.test(e.key) && di !== undefined && D.questoes[di].tipo === 'escolha') {
+      var op = app.querySelector('[data-op="' + (parseInt(e.key, 10) - 1) + '"]');
+      if (op && !op.disabled) escolhe(parseInt(e.key, 10) - 1);
+    }
+    else if (e.key === 'Enter' && respondida(di)) { proxima(); }
+  });
+
+  // ---- carregamento
+  function semQuiz(texto) {
+    app.innerHTML = cabecalho() + '<div class="qwrap"><section class="panel msg">' +
+      '<h1>' + esc(texto) + '</h1><p class="muted">Volte à matéria para ver as opções disponíveis.</p>' +
+      '<div class="btns" style="justify-content:center"><a class="btn primary" href="' + (M ? 'materia.html?m=' + encodeURIComponent(M.id) : 'index.html') + '">Voltar</a></div></section></div>';
+  }
+
+  if (!M) { semQuiz('Matéria não encontrada'); return; }
+  if (OFF && window.QUIZ_DATA) { D = window.QUIZ_DATA; tela = 'inicio'; render(); return; }
+  document.title = 'Quiz · ' + M.nome + ' · Estudos Fontana';
+  if (!M.quiz) { semQuiz('Quiz em breve'); return; }
+
+  app.innerHTML = cabecalho() + '<div class="qwrap"><div class="panel msg"><p class="muted">Carregando quiz…</p></div></div>';
+  var s = document.createElement('script');
+  s.src = M.quiz;
+  s.onload = function () {
+    if (!window.QUIZ_DATA || !window.QUIZ_DATA.questoes || !window.QUIZ_DATA.questoes.length) { semQuiz('Quiz indisponível'); return; }
+    D = window.QUIZ_DATA;
+    tela = 'inicio';
+    render();
+  };
+  s.onerror = function () { semQuiz('Não foi possível carregar o quiz'); };
+  document.head.appendChild(s);
+})();
+
+</script>
+</body>
+</html>

@@ -101,6 +101,17 @@ window.MATERIAS = [
     resumoPdf: 'resumo/comunicacao-social.pdf',
     quiz: 'data/comunicacao-social.js',
     quizOffline: 'offline/comunicacao-social-quiz.html'
+  },
+  {
+    id: 'pic',
+    nome: 'Primeira Intervenção em Crises (PIC)',
+    sigla: 'PIC',
+    descricao: 'Crises com suicida desarmado: Diretriz 002/2024, POP da PIC, perímetros, comportamento suicida e técnicas de contato.',
+    cor: '#be123c',
+    resumo: 'resumo/pic.html',
+    resumoPdf: 'resumo/pic.pdf',
+    quiz: 'data/pic.js',
+    quizOffline: 'offline/pic-quiz.html'
   }
 ];
 
