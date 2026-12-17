@@ -2016,11 +2016,11 @@ window.QUIZ_DATA = {
     "Facilitação de furto.",
     "Furto de uso, conduta atípica."
    ],
-   "correta": 1,
-   "resposta": "Peculato-furto.",
-   "dica": "Ele não tinha a posse do bem; usou a facilidade que o cargo dava.",
-   "explicacao": "Pelo art. 303 do CPM, comete peculato o militar que se apropria de bem que tem a posse em razão do cargo, ou o desvia. Quando o militar subtrai bem de que tem facilidade de acesso em razão da função, configura-se o peculato-furto, tratado como modalidade equiparada ao furto.",
-   "emOutrasPalavras": "Roubou da própria unidade usando o acesso que o cargo dava: peculato-furto."
+   "correta": 0,
+   "resposta": "Peculato.",
+   "dica": "Ele era o responsável pelo material: já tinha a posse dos bens em razão do cargo.",
+   "explicacao": "Pelo art. 303, caput, do CPM, comete peculato o militar que se apropria de bem, público ou particular, de que tem a posse em razão do cargo, ou o desvia. O soldado era encarregado do almoxarifado e responsável pelo material, portanto tinha a posse das motosserras. O peculato-furto (art. 303, § 2º) é de quem não tem a posse do bem e subtrai valendo-se apenas da facilidade que o cargo proporciona.",
+   "emOutrasPalavras": "Ele era o responsável pelo material e ficou com o que estava sob sua guarda: peculato. Peculato-furto seria para quem não cuida do material, mas aproveita o acesso do cargo para pegar."
   },
   {
    "tipo": "escolha",
