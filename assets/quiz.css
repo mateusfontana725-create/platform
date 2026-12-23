@@ -60,7 +60,7 @@ body.modo-quiz .wrap{padding:0;max-width:none;margin:0}
 .qgrid.resp.compacta3 .normas{display:none}
 
 .enunc-row{display:block}
-.enunc{font-size:clamp(1.05rem,2.3vw,1.28rem);font-weight:650;margin:0;line-height:1.38;letter-spacing:-.005em;text-wrap:pretty}
+.enunc{font-size:clamp(1.05rem,2.3vw,1.28rem);font-weight:650;margin:0;line-height:1.38;letter-spacing:-.005em;text-wrap:pretty;white-space:pre-line}
 .dica{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.4;margin-top:10px}
 .dica strong{color:color-mix(in srgb,var(--accent) 65%,var(--fg))}
 
@@ -68,6 +68,7 @@ body.modo-quiz .wrap{padding:0;max-width:none;margin:0}
 .figwrap{text-align:center;margin-bottom:10px}
 .figbox{background:#fff;border-radius:12px;border:1px solid var(--line);overflow:hidden;height:clamp(110px,27dvh,340px);width:100%}
 .figbox svg{display:block;width:100%;height:100%}
+.figbox.imagem img{display:block;width:100%;height:100%;object-fit:contain}
 .figbtn{font:inherit;font-size:12.5px;font-weight:650;color:var(--brand);background:none;border:0;padding:4px 2px;cursor:pointer}
 @keyframes pulso{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
 .pulso{transform-box:fill-box;transform-origin:center;animation:pulso 1.6s ease-out infinite}

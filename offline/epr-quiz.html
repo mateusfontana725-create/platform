@@ -236,7 +236,7 @@ body.modo-quiz .wrap{padding:0;max-width:none;margin:0}
 .qgrid.resp.compacta3 .normas{display:none}
 
 .enunc-row{display:block}
-.enunc{font-size:clamp(1.05rem,2.3vw,1.28rem);font-weight:650;margin:0;line-height:1.38;letter-spacing:-.005em;text-wrap:pretty}
+.enunc{font-size:clamp(1.05rem,2.3vw,1.28rem);font-weight:650;margin:0;line-height:1.38;letter-spacing:-.005em;text-wrap:pretty;white-space:pre-line}
 .dica{background:var(--accent-soft);border:1px solid color-mix(in srgb,var(--accent) 45%,var(--line));border-radius:10px;padding:9px 12px;font-size:14.5px;line-height:1.4;margin-top:10px}
 .dica strong{color:color-mix(in srgb,var(--accent) 65%,var(--fg))}
 
@@ -244,6 +244,7 @@ body.modo-quiz .wrap{padding:0;max-width:none;margin:0}
 .figwrap{text-align:center;margin-bottom:10px}
 .figbox{background:#fff;border-radius:12px;border:1px solid var(--line);overflow:hidden;height:clamp(110px,27dvh,340px);width:100%}
 .figbox svg{display:block;width:100%;height:100%}
+.figbox.imagem img{display:block;width:100%;height:100%;object-fit:contain}
 .figbtn{font:inherit;font-size:12.5px;font-weight:650;color:var(--brand);background:none;border:0;padding:4px 2px;cursor:pointer}
 @keyframes pulso{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(2.6)}}
 .pulso{transform-box:fill-box;transform-origin:center;animation:pulso 1.6s ease-out infinite}
@@ -2121,11 +2122,15 @@ window.QUIZ_DATA = {
     var q = D.questoes[di];
     var resp = respondida(di);
     var total = ordem.length, ultima = pos === total - 1;
-    var h = '<div class="qgrid' + (resp ? ' resp' : '') + (q.alvo ? '' : ' sem-fig') + '"><section class="qleft">';
+    var h = '<div class="qgrid' + (resp ? ' resp' : '') + (q.alvo || q.imagem ? '' : ' sem-fig') + '"><section class="qleft">';
     var ICO_DICA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></svg>';
     h += '<div class="qmeta"><span class="badge' + (q.origem ? ' instrutor' : q.bizu ? ' bizu' : '') + '"><span>' + (q.bizu && !q.origem ? '★ Cai na prova · ' : '') + esc(q.assunto) + '</span></span>' +
       '<button class="dicabtn" type="button" aria-label="Mostrar dica" aria-expanded="' + (dicaAberta[di] ? 'true' : 'false') + '" data-dica="' + di + '">' + ICO_DICA + 'Dica</button></div>' +
       consultaHTML(q);
+    if (q.imagem) {
+      // figura simples, sem seta (ex.: rótulo de risco, foto de um sistema)
+      h += '<div class="figwrap"><div class="figbox imagem"><img src="' + esc(q.imagem.src) + '" alt="' + esc(q.imagem.alt || 'Figura da questão') + '"></div></div>';
+    }
     if (q.alvo) {
       h += '<div class="figwrap"><div class="figbox ' + (q.alvo.fig === 'f1' ? 'grande' : 'pequena') + '">' + figuraSVG(q.alvo, false) + '</div>' +
         '<button class="figbtn" type="button" data-ampliar="' + di + '">🔍 Ver figura inteira</button></div>';

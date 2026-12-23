@@ -244,11 +244,15 @@
     var q = D.questoes[di];
     var resp = respondida(di);
     var total = ordem.length, ultima = pos === total - 1;
-    var h = '<div class="qgrid' + (resp ? ' resp' : '') + (q.alvo ? '' : ' sem-fig') + '"><section class="qleft">';
+    var h = '<div class="qgrid' + (resp ? ' resp' : '') + (q.alvo || q.imagem ? '' : ' sem-fig') + '"><section class="qleft">';
     var ICO_DICA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></svg>';
     h += '<div class="qmeta"><span class="badge' + (q.origem ? ' instrutor' : q.bizu ? ' bizu' : '') + '"><span>' + (q.bizu && !q.origem ? '★ Cai na prova · ' : '') + esc(q.assunto) + '</span></span>' +
       '<button class="dicabtn" type="button" aria-label="Mostrar dica" aria-expanded="' + (dicaAberta[di] ? 'true' : 'false') + '" data-dica="' + di + '">' + ICO_DICA + 'Dica</button></div>' +
       consultaHTML(q);
+    if (q.imagem) {
+      // figura simples, sem seta (ex.: rótulo de risco, foto de um sistema)
+      h += '<div class="figwrap"><div class="figbox imagem"><img src="' + esc(q.imagem.src) + '" alt="' + esc(q.imagem.alt || 'Figura da questão') + '"></div></div>';
+    }
     if (q.alvo) {
       h += '<div class="figwrap"><div class="figbox ' + (q.alvo.fig === 'f1' ? 'grande' : 'pequena') + '">' + figuraSVG(q.alvo, false) + '</div>' +
         '<button class="figbtn" type="button" data-ampliar="' + di + '">🔍 Ver figura inteira</button></div>';

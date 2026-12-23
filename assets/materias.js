@@ -112,6 +112,28 @@ window.MATERIAS = [
     resumoPdf: 'resumo/pic.pdf',
     quiz: 'data/pic.js',
     quizOffline: 'offline/pic-quiz.html'
+  },
+  {
+    id: 'provao-2022',
+    nome: 'Provão 2022',
+    sigla: 'P22',
+    descricao: 'Prova de Nivelamento Final do CFP (exame intelectual), com as 50 questões na ordem original e gabarito.',
+    cor: '#4338ca',
+    resumo: null,
+    resumoPdf: null,
+    quiz: 'data/provao-2022.js',
+    quizOffline: 'offline/provao-2022-quiz.html'
+  },
+  {
+    id: 'provao-2026',
+    nome: 'Provão 2026',
+    sigla: 'P26',
+    descricao: 'Em breve: resumo e quiz ainda não disponíveis.',
+    cor: '#0f766e',
+    resumo: null,
+    resumoPdf: null,
+    quiz: null,
+    quizOffline: null
   }
 ];
 
