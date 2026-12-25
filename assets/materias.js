@@ -143,7 +143,7 @@ window.MATERIAS = [
       { id: 'scip', nome: 'Segurança contra Incêndio e Pânico', resumo: 'resumo/scip.html', quiz: true },
       { id: 'pic', nome: 'Primeira Intervenção em Crises', resumo: 'resumo/pic.html', quiz: true },
       { id: 'espaco-confinado-silos', nome: 'Espaço Confinado e Silos', resumo: 'resumo/espaco-confinado-silos.html', quiz: false },
-      { id: 'incendio-urbano', nome: 'Combate a Incêndio Urbano', resumo: null, quiz: false },
+      { id: 'incendio-urbano', nome: 'Combate a Incêndio Urbano', resumo: 'resumo/incendio-urbano.html', quiz: true },
       { id: 'incendio-florestal', nome: 'Combate a Incêndio Florestal', resumo: null, quiz: false },
       { id: 'produtos-perigosos', nome: 'Produtos Perigosos', resumo: null, quiz: false },
       { id: 'salvamento-altura', nome: 'Salvamento em Altura', resumo: null, quiz: false },
