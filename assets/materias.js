@@ -134,6 +134,17 @@ window.MATERIAS = [
     resumoPdf: null,
     quiz: null,
     quizOffline: null
+  },
+  {
+    id: 'brec',
+    nome: 'Busca e Resgate em Estruturas Colapsadas (BREC)',
+    sigla: 'BREC',
+    descricao: 'SCO, segurança, danos e colapsos, triagem START, busca, remoção de cargas e escoramento.',
+    cor: '#92400e',
+    resumo: 'resumo/brec.html',
+    resumoPdf: 'resumo/brec.pdf',
+    quiz: 'data/brec.js',
+    quizOffline: 'offline/brec-quiz.html'
   }
 ];
 
