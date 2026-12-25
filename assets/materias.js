@@ -128,12 +128,28 @@ window.MATERIAS = [
     id: 'provao-2026',
     nome: 'Provão 2026',
     sigla: 'P26',
-    descricao: 'Em breve: resumo e quiz ainda não disponíveis.',
+    descricao: 'Prova geral das matérias operacionais: resumão, resumo de cada matéria e quiz à escolha.',
     cor: '#0f766e',
-    resumo: null,
-    resumoPdf: null,
-    quiz: null,
-    quizOffline: null
+    resumo: 'resumo/provao-2026.html',
+    resumoPdf: 'resumo/provao-2026.pdf',
+    quiz: 'data/provao-2026.js',
+    quizOffline: 'offline/provao-2026-quiz.html',
+    partes: [
+      { id: 'aph', nome: 'Atendimento Pré-Hospitalar', resumo: null, quiz: false },
+      { id: 'brec', nome: 'BREC', resumo: 'resumo/brec.html', quiz: true },
+      { id: 'salvamento-aquatico', nome: 'Salvamento Aquático', resumo: 'resumo/salvamento-aquatico.html', quiz: true },
+      { id: 'busca-terrestre', nome: 'Busca Terrestre', resumo: 'resumo/busca-terrestre.html', quiz: true },
+      { id: 'salvamento-veicular', nome: 'Salvamento Veicular', resumo: 'resumo/salvamento-veicular.html', quiz: true },
+      { id: 'scip', nome: 'Segurança contra Incêndio e Pânico', resumo: 'resumo/scip.html', quiz: true },
+      { id: 'pic', nome: 'Primeira Intervenção em Crises', resumo: 'resumo/pic.html', quiz: true },
+      { id: 'espaco-confinado-silos', nome: 'Espaço Confinado e Silos', resumo: 'resumo/espaco-confinado-silos.html', quiz: false },
+      { id: 'incendio-urbano', nome: 'Combate a Incêndio Urbano', resumo: null, quiz: false },
+      { id: 'incendio-florestal', nome: 'Combate a Incêndio Florestal', resumo: null, quiz: false },
+      { id: 'produtos-perigosos', nome: 'Produtos Perigosos', resumo: null, quiz: false },
+      { id: 'salvamento-altura', nome: 'Salvamento em Altura', resumo: null, quiz: false },
+      { id: 'salvamento-terrestre', nome: 'Salvamento Terrestre', resumo: null, quiz: false },
+      { id: 'busca-aquatica', nome: 'Busca Aquática', resumo: null, quiz: false }
+    ]
   },
   {
     id: 'brec',

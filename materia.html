@@ -23,6 +23,10 @@
 
   <h2 class="section-title">O que você quer fazer?</h2>
   <div class="modos" id="modos"></div>
+  <div id="bloco-partes" hidden>
+    <h2 class="section-title">Matérias desta prova</h2>
+    <div class="partes" id="partes"></div>
+  </div>
   <p class="muted small" id="dica-offline" hidden style="margin-top:14px">Para estudar sem internet, baixe o resumo em PDF e o quiz em um único arquivo .html. O quiz baixado abre direto no navegador do celular ou do computador.</p>
 </div>
 
@@ -62,6 +66,17 @@
   document.getElementById('modos').innerHTML =
     modo(m.resumo || '#', ICO.resumo, 'Resumo', 'Conteúdo organizado para estudar e revisar os principais pontos.', !!m.resumo, 'Resumo em breve.', m.resumoPdf, 'Baixar resumo (PDF)') +
     modo('quiz.html?m=' + encodeURIComponent(m.id), ICO.quiz, 'Quiz', 'Questões com dica, correção imediata e duas explicações.', !!m.quiz, 'Quiz em breve.', m.quizOffline, 'Baixar quiz (.html)');
+  // prova com várias matérias dentro (ex.: Provão): resumo e quiz de cada uma
+  if (m.partes) {
+    var btn = function (href, rot) { return '<a class="btn" href="' + href + '">' + rot + '</a>'; };
+    document.getElementById('partes').innerHTML = m.partes.map(function (p) {
+      var acoes = (p.resumo ? btn(p.resumo, 'Resumo') : '') +
+        (p.quiz ? btn('quiz.html?m=' + encodeURIComponent(m.id) + '&mat=' + encodeURIComponent(p.id), 'Quiz') : '');
+      return '<div class="parte' + (acoes ? '' : ' off') + '"><h3>' + p.nome + '</h3><div class="acoes">' + (acoes || '<span class="muted small">Em breve</span>') +
+        (acoes && !p.quiz ? '<span class="muted small">Quiz em breve</span>' : '') + '</div></div>';
+    }).join('');
+    document.getElementById('bloco-partes').hidden = false;
+  }
   if (m.resumo || m.quiz) {
     document.getElementById('dica-offline').hidden = false;
   }

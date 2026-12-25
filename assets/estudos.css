@@ -132,6 +132,11 @@ a.mode:hover{border-color:var(--line-2);box-shadow:var(--shadow-lg)}
 .mode p{margin:0;color:var(--muted);font-size:14.5px}
 .mode .ir{margin-top:auto;padding-top:6px;font-weight:700;font-size:14.5px;color:var(--brand)}
 .mode.off{opacity:.6;box-shadow:none;background:var(--surface-2)}
+.partes{display:grid;gap:10px}
+.parte{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px;display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;justify-content:space-between}
+.parte h3{margin:0;font-size:1rem}
+.parte .acoes{display:flex;gap:8px;flex-wrap:wrap}
+.parte.off{opacity:.6;background:var(--surface-2)}
 .btn.dl{font-size:14px;min-height:42px;padding:8px 12px;width:100%;background:transparent}
 
 /* busca */

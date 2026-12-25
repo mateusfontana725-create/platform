@@ -162,6 +162,11 @@ body.modo-quiz .wrap{padding:0;max-width:none;margin:0}
 .assuntos-lista{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
 .assuntos-lista span{font-size:12.5px;padding:3px 9px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
 
+button.mchip{font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:inherit;cursor:pointer}
+button.mchip small{color:var(--muted)}
+button.mchip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+button.mchip[aria-pressed="true"] small{color:#fff}
+
 /* ---------- tablet e computador ---------- */
 @media (min-width:600px){
   .figbox{height:clamp(160px,34dvh,420px)}

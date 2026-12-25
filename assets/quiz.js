@@ -26,6 +26,19 @@
   var pos = 0;        // posição atual em ordem
   var tela = 'inicio';
   var rodada = 0;
+  // banco com várias matérias (D.materias, ex.: Provão): o aluno escolhe quais entram na rodada
+  var escolhidas = null;   // ids marcados; null = todas
+
+  function temMaterias() { return !!(D && D.materias && D.materias.length > 1); }
+  function indicesDaEscolha() {
+    var idx = [];
+    D.questoes.forEach(function (q, i) { if (!temMaterias() || !escolhidas || escolhidas.indexOf(q.materia) >= 0) idx.push(i); });
+    return idx;
+  }
+  function nomeMateria(mid) {
+    var m = ((D && D.materias) || []).filter(function (x) { return x.id === mid; })[0];
+    return m ? m.nome : '';
+  }
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -159,16 +172,46 @@
         '<li>Use <b>Pular</b> para passar sem responder. As questões ficam marcadas no mapa.</li>' +
         '<li>No teclado: setas para navegar, números para escolher e Enter para confirmar.</li>' +
       '</ul>' +
-      (nomesAssuntos.length > 1 ? '<p class="eyebrow" style="margin-top:18px">Assuntos</p><div class="assuntos-lista">' +
+      (temMaterias() ? escolhaHTML() : nomesAssuntos.length > 1 ? '<p class="eyebrow" style="margin-top:18px">Assuntos</p><div class="assuntos-lista">' +
         nomesAssuntos.map(function (a) { return '<span>' + esc(a) + '</span>'; }).join('') + '</div>' : '') +
       '<div class="btns" style="margin-top:20px"><button class="btn primary" id="comecar" type="button">Começar</button>' +
       (M && !OFF ? '<a class="btn" href="materia.html?m=' + encodeURIComponent(M.id) + '">Voltar à matéria</a>' : '') +
       (M && !OFF && M.quizOffline ? '<a class="btn" href="' + M.quizOffline + '" download>↓ Baixar quiz (.html)</a>' : '') + '</div>' +
       '</section></div>';
     document.getElementById('comecar').addEventListener('click', function () {
-      novaRodada(embaralha(D.questoes.map(function (_, i) { return i; })));
+      novaRodada(embaralha(indicesDaEscolha()));
       tela = 'quiz';
       render();
+    });
+    if (temMaterias()) ligaEscolha();
+  }
+
+  function escolhaHTML() {
+    var chip = function (mid, nome, n) {
+      var on = mid === '' ? !escolhidas : !!escolhidas && escolhidas.indexOf(mid) >= 0;
+      return '<button type="button" class="mchip" data-mat="' + esc(mid) + '" aria-pressed="' + on + '">' + esc(nome) + ' <small>' + n + '</small></button>';
+    };
+    return '<p class="eyebrow" style="margin-top:18px">Escolha as matérias</p><div class="assuntos-lista">' +
+      chip('', 'Todas', D.questoes.length) +
+      D.materias.map(function (m) { return chip(m.id, m.nome, D.questoes.filter(function (q) { return q.materia === m.id; }).length); }).join('') +
+      '</div><p class="muted small" id="nsel" style="margin:8px 0 0">' + indicesDaEscolha().length + ' questões nesta rodada.</p>';
+  }
+  function ligaEscolha() {
+    app.querySelectorAll('[data-mat]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var mid = b.getAttribute('data-mat');
+        if (!mid) escolhidas = null;
+        else {
+          var l = (escolhidas || []).slice(), k = l.indexOf(mid);
+          if (k >= 0) l.splice(k, 1); else l.push(mid);
+          escolhidas = l.length ? l : null;
+        }
+        app.querySelectorAll('[data-mat]').forEach(function (x) {
+          var v = x.getAttribute('data-mat');
+          x.setAttribute('aria-pressed', String(v ? !!escolhidas && escolhidas.indexOf(v) >= 0 : !escolhidas));
+        });
+        document.getElementById('nsel').textContent = indicesDaEscolha().length + ' questões nesta rodada.';
+      });
     });
   }
 
@@ -246,7 +289,7 @@
     var total = ordem.length, ultima = pos === total - 1;
     var h = '<div class="qgrid' + (resp ? ' resp' : '') + (q.alvo || q.imagem ? '' : ' sem-fig') + '"><section class="qleft">';
     var ICO_DICA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.4 1 1.1 1 1.9V16h5v-.2c0-.8.4-1.5 1-1.9A6 6 0 0 0 12 3z"/></svg>';
-    h += '<div class="qmeta"><span class="badge' + (q.origem ? ' instrutor' : q.bizu ? ' bizu' : '') + '"><span>' + (q.bizu && !q.origem ? '★ Cai na prova · ' : '') + esc(q.assunto) + '</span></span>' +
+    h += '<div class="qmeta"><span class="badge' + (q.origem ? ' instrutor' : q.bizu ? ' bizu' : '') + '"><span>' + (q.bizu && !q.origem ? '★ Cai na prova · ' : '') + esc((temMaterias() ? nomeMateria(q.materia) + ' · ' : '') + q.assunto) + '</span></span>' +
       '<button class="dicabtn" type="button" aria-label="Mostrar dica" aria-expanded="' + (dicaAberta[di] ? 'true' : 'false') + '" data-dica="' + di + '">' + ICO_DICA + 'Dica</button></div>' +
       consultaHTML(q);
     if (q.imagem) {
@@ -418,7 +461,7 @@
     // desempenho por assunto
     var grupos = {};
     ordem.forEach(function (di) {
-      var a = D.questoes[di].assunto;
+      var a = temMaterias() ? nomeMateria(D.questoes[di].materia) : D.questoes[di].assunto;
       grupos[a] = grupos[a] || { total: 0, certo: 0 };
       grupos[a].total++;
       if (estadoDe(di) === 'certo') grupos[a].certo++;
@@ -448,7 +491,7 @@
       '</div>' +
       '</section></div>';
     document.getElementById('refazer').addEventListener('click', function () {
-      novaRodada(embaralha(D.questoes.map(function (_, i) { return i; })));
+      novaRodada(embaralha(indicesDaEscolha()));
       tela = 'quiz'; render();
     });
     var rev = document.getElementById('revisar');
@@ -499,6 +542,8 @@
   s.onload = function () {
     if (!window.QUIZ_DATA || !window.QUIZ_DATA.questoes || !window.QUIZ_DATA.questoes.length) { semQuiz('Quiz indisponível'); return; }
     D = window.QUIZ_DATA;
+    var mat = params.get('mat');
+    if (mat && nomeMateria(mat)) escolhidas = [mat];
     tela = 'inicio';
     render();
   };
