@@ -135,7 +135,7 @@ window.MATERIAS = [
     quiz: 'data/provao-2026.js',
     quizOffline: 'offline/provao-2026-quiz.html',
     partes: [
-      { id: 'aph', nome: 'Atendimento Pré-Hospitalar', resumo: null, quiz: false },
+      { id: 'aph', nome: 'Atendimento Pré-Hospitalar', resumo: 'resumo/aph.html', quiz: true },
       { id: 'brec', nome: 'BREC', resumo: 'resumo/brec.html', quiz: true },
       { id: 'salvamento-aquatico', nome: 'Salvamento Aquático', resumo: 'resumo/salvamento-aquatico.html', quiz: true },
       { id: 'busca-terrestre', nome: 'Busca Terrestre', resumo: 'resumo/busca-terrestre.html', quiz: true },
@@ -150,17 +150,6 @@ window.MATERIAS = [
       { id: 'salvamento-terrestre', nome: 'Salvamento Terrestre', resumo: null, quiz: false },
       { id: 'busca-aquatica', nome: 'Busca Aquática', resumo: null, quiz: false }
     ]
-  },
-  {
-    id: 'brec',
-    nome: 'Busca e Resgate em Estruturas Colapsadas (BREC)',
-    sigla: 'BREC',
-    descricao: 'SCO, segurança, danos e colapsos, triagem START, busca, remoção de cargas e escoramento.',
-    cor: '#92400e',
-    resumo: 'resumo/brec.html',
-    resumoPdf: 'resumo/brec.pdf',
-    quiz: 'data/brec.js',
-    quizOffline: 'offline/brec-quiz.html'
   }
 ];
 

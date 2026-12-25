@@ -7,10 +7,12 @@
  * estado do quiz (pergunta, dica aberta, respondida, digitada) cabe sem rolar.
  */
 const { chromium } = require('playwright');
-const id = process.argv[2] || 'epr';
+const arg = process.argv[2] || 'epr';
+// 'provao-2026:aph' testa só a matéria aph dentro do Provão
+const [id, parte] = arg.split(':');
 const offline = process.argv.includes('--offline');
 const base = (process.argv[3] && !process.argv[3].startsWith('--') ? process.argv[3] : 'http://127.0.0.1:8765/').replace(/\/?$/, '/');
-const quizUrl = offline ? 'file://' + require('path').resolve(__dirname, '..', 'offline', id + '-quiz.html') : base + 'quiz.html?m=' + id;
+const quizUrl = offline ? 'file://' + require('path').resolve(__dirname, '..', 'offline', id + '-quiz.html') : base + 'quiz.html?m=' + id + (parte ? '&mat=' + parte : '');
 const telas = [
   ['celular pequeno 360x640', 360, 640],
   ['celular 390x844', 390, 844],
